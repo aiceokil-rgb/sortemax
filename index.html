@@ -513,7 +513,7 @@ footer .warn{color:var(--t3)}
     <button class="tab" data-t="p-sim"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i="tab-sim">Simulador</span></button>
     <button class="tab" data-t="p-hist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i="tab-hist">Meus Jogos</span></button>
     <button class="tab" data-t="p-res"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i="tab-res">Resultados</span></button>
-    <button class="tab" data-t="p-cont"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i="tab-cont">Contato</span></button>
+    <button class="tab" data-t="p-cont"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i="tab-cont">Mais</span></button>
   </nav>
   <main class="tab-content">
     <div class="panel on" id="p-gen">
@@ -682,7 +682,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.4.4';
+var APP_VERSION='2.4.5';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -697,7 +697,7 @@ pt:{
 'w-free':'100% GRÁTIS','w-sub':'Gere seus jogos da Mega-Sena em segundos. Abra e use — sem cadastro.','w-chip1':'✓ Sem cadastro','w-chip2':'✓ Sem login','w-chip3':'✓ Sem e-mail',
 'wf1':'Gerador','wf1s':'Jogos aleatórios ou com estatística','wf2':'Fechamento','wf2s':'Combinações com cobertura matemática','wf3':'Simulador','wf3s':'Confira seu jogo no último sorteio','wf4':'Resultados','wf4s':'Todos os concursos, atualizados',
 'w-cta':'Começar grátis →','w-legal':'Ao continuar, você confirma ter 18+ anos e entende que o SorteMax é entretenimento e auxílio estatístico: não garante prêmios e não tem vínculo com a Caixa Econômica Federal. Jogue com responsabilidade.',
-'tab-gen':'Gerador','tab-fech':'Fechamento','tab-sim':'Simulador','tab-hist':'Meus Jogos','tab-res':'Resultados','tab-cont':'Contato',
+'tab-gen':'Gerador','tab-fech':'Fechamento','tab-sim':'Simulador','tab-hist':'Meus Jogos','tab-res':'Resultados','tab-cont':'Mais',
 'gen-title':'Opções de Geração','gen-sub':'Escolha seu método e filtros','help-gen-title':'Como usar o Gerador?','help-gen-body':'Escolha Surpresinha (aleatório), Inteligente (filtros estatísticos) ou Sorte (numerologia). Defina a quantidade e toque em Gerar Jogos.',
 'mode-random':'Surpresinha','mode-random-sub':'100% aleatória','mode-smart':'Gerador Inteligente','mode-smart-sub':'Aplica estatísticas','mode-lucky':'Gerador da Sorte','mode-lucky-sub':'Numerologia pessoal',
 'qty-lbl':'Quantidade de jogos:','filt-title':'Filtros Avançados','filt-oe':'Equilíbrio Par/Ímpar','filt-cons':'Sem 3 números seguidos','filt-sum':'Soma Otimizada (150–220)','filt-freq':'Viés estatístico',
@@ -728,7 +728,7 @@ es:{
 'w-free':'100% GRATIS','w-sub':'Genera tus juegos de la Mega-Sena en segundos. Abre y usa — sin registro.','w-chip1':'✓ Sin registro','w-chip2':'✓ Sin login','w-chip3':'✓ Sin e-mail',
 'wf1':'Generador','wf1s':'Juegos aleatorios o con estadística','wf2':'Combinación','wf2s':'Combinaciones con cobertura matemática','wf3':'Simulador','wf3s':'Verifica tu juego en el último sorteo','wf4':'Resultados','wf4s':'Todos los concursos, actualizados',
 'w-cta':'Empezar gratis →','w-legal':'Al continuar, confirmas tener 18+ años y entiendes que SorteMax es entretenimiento y ayuda estadística: no garantiza premios y no tiene vínculo con la Caixa Econômica Federal. Juega con responsabilidad.',
-'tab-gen':'Generador','tab-fech':'Combinar','tab-sim':'Simulador','tab-hist':'Mis Juegos','tab-res':'Resultados','tab-cont':'Contacto',
+'tab-gen':'Generador','tab-fech':'Combinar','tab-sim':'Simulador','tab-hist':'Mis Juegos','tab-res':'Resultados','tab-cont':'Más',
 'gen-title':'Opciones de Generación','gen-sub':'Elige tu método y filtros','help-gen-title':'¿Cómo usar el Generador?','help-gen-body':'Elige Sorpresa (aleatorio), Inteligente (filtros estadísticos) o Suerte (numerología). Define la cantidad y toca Generar Juegos.',
 'mode-random':'Sorpresa','mode-random-sub':'100% aleatoria','mode-smart':'Generador Inteligente','mode-smart-sub':'Aplica estadísticas','mode-lucky':'Generador de la Suerte','mode-lucky-sub':'Numerología personal',
 'qty-lbl':'Cantidad de juegos:','filt-title':'Filtros Avanzados','filt-oe':'Equilibrio Par/Impar','filt-cons':'Sin 3 números seguidos','filt-sum':'Suma Optimizada (150–220)','filt-freq':'Sesgo estadístico',
@@ -759,7 +759,7 @@ en:{
 'w-free':'100% FREE','w-sub':'Create your Mega-Sena games in seconds. Just open and play — no sign-up.','w-chip1':'✓ No sign-up','w-chip2':'✓ No login','w-chip3':'✓ No e-mail',
 'wf1':'Generator','wf1s':'Random or stats-based games','wf2':'Wheeling','wf2s':'Combinations with math coverage','wf3':'Simulator','wf3s':'Check your game against the last draw','wf4':'Results','wf4s':'Every draw, always up to date',
 'w-cta':'Start for free →','w-legal':'By continuing, you confirm you are 18+ and understand SorteMax is entertainment and a statistics aid: it does not guarantee prizes and is not affiliated with Caixa Econômica Federal. Play responsibly.',
-'tab-gen':'Generator','tab-fech':'Wheeling','tab-sim':'Simulator','tab-hist':'My Games','tab-res':'Results','tab-cont':'Contact',
+'tab-gen':'Generator','tab-fech':'Wheeling','tab-sim':'Simulator','tab-hist':'My Games','tab-res':'Results','tab-cont':'More',
 'gen-title':'Generation Options','gen-sub':'Choose your method and filters','help-gen-title':'How to use the Generator?','help-gen-body':'Choose Quick Pick (random), Smart (statistical filters) or Lucky (numerology). Set the quantity and tap Generate Games.',
 'mode-random':'Quick Pick','mode-random-sub':'100% random','mode-smart':'Smart Generator','mode-smart-sub':'Uses statistics','mode-lucky':'Lucky Generator','mode-lucky-sub':'Personal numerology',
 'qty-lbl':'Number of games:','filt-title':'Advanced Filters','filt-oe':'Even/Odd balance','filt-cons':'No 3 numbers in a row','filt-sum':'Optimized sum (150–220)','filt-freq':'Statistical bias',
@@ -790,7 +790,7 @@ ko:{
 'w-free':'100% 무료','w-sub':'메가세나 번호를 몇 초 만에 만들어 보세요. 가입 없이 바로 사용하세요.','w-chip1':'✓ 가입 없음','w-chip2':'✓ 로그인 없음','w-chip3':'✓ 이메일 없음',
 'wf1':'번호 생성','wf1s':'무작위 또는 통계 기반 번호','wf2':'조합(휠링)','wf2s':'수학적으로 짜인 조합','wf3':'시뮬레이터','wf3s':'최근 추첨 결과와 비교','wf4':'당첨 결과','wf4s':'모든 회차, 항상 최신',
 'w-cta':'무료로 시작하기 →','w-legal':'계속하면 만 18세 이상임을 확인하며, SorteMax는 오락·통계 참고용으로 당첨을 보장하지 않고 Caixa Econômica Federal과 관련이 없음을 이해한 것으로 봅니다. 책임감 있게 즐기세요.',
-'tab-gen':'생성','tab-fech':'조합','tab-sim':'시뮬','tab-hist':'내 번호','tab-res':'결과','tab-cont':'문의',
+'tab-gen':'생성','tab-fech':'조합','tab-sim':'시뮬','tab-hist':'내 번호','tab-res':'결과','tab-cont':'더 보기',
 'gen-title':'생성 옵션','gen-sub':'방법과 필터를 고르세요','help-gen-title':'번호 생성은 어떻게 쓰나요?','help-gen-body':'자동(무작위), 스마트(통계 필터), 행운(수비학) 중 하나를 고르고 개수를 정한 뒤 번호 생성을 누르세요.',
 'mode-random':'자동 번호','mode-random-sub':'100% 무작위','mode-smart':'스마트 생성','mode-smart-sub':'통계 적용','mode-lucky':'행운 생성','mode-lucky-sub':'개인 수비학',
 'qty-lbl':'게임 수:','filt-title':'고급 필터','filt-oe':'짝/홀 균형','filt-cons':'연속 3개 번호 제외','filt-sum':'합계 최적화 (150–220)','filt-freq':'통계 가중치',
@@ -856,7 +856,7 @@ LANG.zh={
 'w-free':'100% 免费','w-sub':'几秒钟生成你的 Mega-Sena 号码。打开就能用,无需注册。','w-chip1':'✓ 无需注册','w-chip2':'✓ 无需登录','w-chip3':'✓ 无需邮箱',
 'wf1':'选号','wf1s':'随机或按统计生成号码','wf2':'组合','wf2s':'有数学覆盖的组合','wf3':'模拟器','wf3s':'用最近一期开奖核对你的号码','wf4':'开奖结果','wf4s':'所有期数,随时更新',
 'w-cta':'免费开始 →','w-legal':'继续即表示你确认已年满 18 岁,并了解 SorteMax 仅供娱乐和统计参考:不保证中奖,与 Caixa Econômica Federal 无关。请理性购彩。',
-'tab-gen':'选号','tab-fech':'组合','tab-sim':'模拟','tab-hist':'我的号码','tab-res':'结果','tab-cont':'联系',
+'tab-gen':'选号','tab-fech':'组合','tab-sim':'模拟','tab-hist':'我的号码','tab-res':'结果','tab-cont':'更多',
 'gen-title':'选号方式','gen-sub':'选择方法和筛选条件','help-gen-title':'怎么用选号?','help-gen-body':'选择机选(随机)、智能(统计筛选)或幸运(数字命理),设定注数,点“生成号码”。注意:开奖时每个号码的机会都一样,筛选只是避开少见的号码组合。',
 'mode-random':'机选','mode-random-sub':'100% 随机','mode-smart':'智能选号','mode-smart-sub':'使用统计','mode-lucky':'幸运选号','mode-lucky-sub':'个人数字命理',
 'qty-lbl':'注数:','filt-title':'高级筛选','filt-oe':'单双平衡','filt-cons':'不出现 3 个连号','filt-sum':'和值优化 (150–220)','filt-freq':'统计加权',
@@ -1110,7 +1110,7 @@ function scheduleNotifs(){
 var HOUSE_FALLBACK=[
  {id:'yt-duriup',live:true,name:'Duriup',url:'https://www.youtube.com/@Duriup',icon:'/icons/duriup-yt.png',line:{pt:'Cripto, ações e mercados financeiros',es:'Cripto, acciones y mercados financieros',en:'Crypto, stocks and financial markets',ko:'코인·주식·금융 시장',zh:'加密货币、股票和金融市场'}},
  {id:'yt-sogno',live:true,name:"Sogno d'Argento",url:'https://www.youtube.com/@sognodargento',icon:'https://yt3.ggpht.com/YJG6FUluNtYyUiEe6lu3ceB7Sw0NM9IWGizTJePffpjFCkbCMTJQi2Dl6_mvqUMd-9IKGGfW7A=s600-c-k-c0x00ffffff-no-rj-rp-mo',line:{pt:'Música italiana vintage dos anos 60',es:'Música italiana vintage de los años 60',en:'Vintage 1960s Italian music',ko:'60년대 이탈리아 옛 노래',zh:'60年代意大利复古音乐'}},
- {id:'yt-cine',live:true,name:'Cinema Ballad',url:'https://www.youtube.com/@CinemaBallad',icon:'/icons/cinema-ballad.jpg',line:{pt:'Trilhas sonoras do cinema',es:'Bandas sonoras del cine',en:'Movie soundtracks',ko:'영화 음악',zh:'电影原声'}}
+ {id:'yt-cine',live:true,name:'Cinema Ballad (YouTube)',url:'https://www.youtube.com/@CinemaBallad',icon:'/icons/cinema-ballad.jpg',line:{pt:'Trilhas sonoras do cinema',es:'Bandas sonoras del cine',en:'Movie soundtracks',ko:'영화 음악',zh:'电影原声'}}
 ];
 function kitInit(){
   if(!window.DuriupKit)return;
