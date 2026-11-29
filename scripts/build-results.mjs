@@ -161,6 +161,9 @@ const lastD = det[last] && parseD(det[last].d) ? iso(parseD(det[last].d)) : new 
 const urls = [
   [`${SITE}/`, lastD], [`${SITE}/baixar/`, '2026-11-03'], [`${SITE}/privacidade/`, '2026-10-31'],
   [`${SITE}/resultado/`, lastD],
+  // Mega da Virada 볼량·확률(scripts/build-virada.mjs) [1128]
+  [`${SITE}/bolao/`, '2026-11-28'], [`${SITE}/probabilidade/`, '2026-11-28'],
+  ...Array.from({ length: 15 }, (_, i) => [`${SITE}/probabilidade/${i + 6}-numeros/`, '2026-11-28']),
   ...Array.from({ length: pages - 1 }, (_, i) => [`${SITE}/resultado/p/${i + 2}/`, lastD]),
   ...nums.slice().reverse().map(n => { const d = det[n] && parseD(det[n].d); return [`${SITE}/resultado/${n}/`, d ? iso(d) : lastD]; }),
 ];
