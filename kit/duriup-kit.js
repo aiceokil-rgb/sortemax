@@ -1,9 +1,10 @@
 /* Duriup 웹앱 공용 부품 v1.1 [SorteMax 1127·1128, 기획부 1127 웹배포 공동지시]
- * 한 파일로 네 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
+ * 한 파일로 다섯 가지를 붙인다 (5개 언어 pt·es·en·ko·zh, 바깥 라이브러리 없음):
  *  1) 서로 광고 띠  — 공용 자체광고.json 목록에서 자기 앱을 뺀 live 항목을 한 줄 띠로 돌려 보임 + "우리 앱 더 보기" 화면
  *  2) 의견 보내기    — 짧은 폼(Formspree 같은 JSON POST 주소) / WhatsApp 링크 / 이메일 중 있는 것만
  *  3) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
+ *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128]
  * 쓰는 법: README.md. 원본은 AppDev\_공용\웹부품\ — 앱에는 복사해 쓰고, 고칠 것은 원본에 고쳐 다시 복사.
  */
 (function(){
@@ -354,13 +355,37 @@ function mountMais(opt){
 }
 function maisNotifyDone(){var b=MC.mount&&MC.mount.querySelector('.dk-m-ntf');if(b)b.classList.add('done');}
 
+/* ── 5) 방문 통계 + 꼬리표 ?src= [1128 홍보 첫 주] ──
+ * Google Analytics 4(무료). 기본은 두리업 공용 측정 ID 하나 — 앱은 주소(호스트)로 나뉘어 보임.
+ * 링크 끝 ?src=yt-duriup 처럼 오면 GA 의 "세션 소스"에 그 이름이 찍히게 utm 으로 바꿔 보내고, src_visit 이벤트도 남김.
+ * 켜는 법: init({stats:true}) 또는 더 일찍 잡으려면 <head> 에서 kit 를 defer 없이 읽고 DuriupKit.stats({app:'…'}). 앱 처리방침에 GA 한 줄 필요. */
+var GA_DEFAULT='G-7KKRM14D7Y'; // 두리업 앱 공용(처음 SorteMax 에서 만든 속성). 바꿀 때는 여기 한 곳
+var SRC_MED={'yt-duriup':'video','yt-cine':'video','yt-sogno':'video','ig':'social','fb':'social','threads':'social','blog':'blog','wa':'whatsapp'};
+var statsOn=false;
+function stats(opt){
+ if(statsOn)return;opt=opt||{};statsOn=true;
+ var id=opt.ga||GA_DEFAULT,app=opt.app||C.app||location.hostname.split('.')[0];
+ var src='';try{var q=new URLSearchParams(location.search);src=(q.get('src')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30);}catch(e){}
+ window.dataLayer=window.dataLayer||[];
+ if(typeof window.gtag!=='function'){window.gtag=function(){window.dataLayer.push(arguments);};}
+ window.gtag('js',new Date());
+ var cfg={app_name:app};
+ if(src){try{var u=new URL(location.href);u.searchParams.delete('src');u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium',SRC_MED[src]||'link');u.searchParams.set('utm_campaign','duriup-'+app);cfg.page_location=u.toString();}catch(e){}
+  try{localStorage.setItem('dk_src_last',src);if(!localStorage.getItem('dk_src_first'))localStorage.setItem('dk_src_first',src);}catch(e){}}
+ window.gtag('config',id,cfg);
+ if(src){window.gtag('event','src_visit',{src:src,app:app});
+  try{var v=new URL(location.href);v.searchParams.delete('src');history.replaceState(history.state,'',v.pathname+v.search+v.hash);}catch(e){}} // 주소창에서 꼬리표를 지워 퍼 나르기에 안 섞이게
+ if(!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;(document.head||document.documentElement).appendChild(s);}
+}
+
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.1.1',
+ version:'1.2.0',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
   if(typeof C.fbMount==='string')C.fbMount=document.querySelector(C.fbMount);
+  if(C.stats)stats(typeof C.stats==='object'?C.stats:{app:C.app});
   css();loadAds();renderFbButton();iosNudge();
   clearInterval(timer);timer=setInterval(rotate,C.rotateMs);
   document.addEventListener('click',function(e){
@@ -370,7 +395,7 @@ window.DuriupKit={
   });
  },
  relang:function(){renderStrip();renderFbButton();renderMais();},
- mountMais:mountMais,maisNotifyDone:maisNotifyDone,
+ mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
  isIOS:isIOS,isStandalone:standalone,strings:T
 };
