@@ -141,6 +141,6 @@ API 키·토큰은 없다. 코드·설정에 `D:\ZZ-Channel\…` 절대 경로�
   - 두리업 @Duriup(코인·주식, 브라질)
 
 ## [1126] 폴더 옮김
-- 앱 폴더 `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax` (옛 `D:\ZZ-Local\앱개발\SorteMax` 는 연결 폴더라 그대로 열림). 공통 규칙은 `D:\ZZ-Local\DuriupGrp\AppDev\CLAUDE.md`. 우편함 `D:\ZZ-Local\앱개발\_교환\SorteMax\`·공용 `D:\ZZ-Local\AppDev\_공용\` 은 그대로.
+- 앱 폴더 `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax` (옛 `D:\ZZ-Local\앱개발\SorteMax` 는 연결 폴더라 그대로 열림). 공통 규칙은 `D:\ZZ-Local\DuriupGrp\AppDev\CLAUDE.md`. 우편함 `D:\ZZ-Local\DuriupGrp\_교환\SorteMax\`(1130 옮김), 공용 `D:\ZZ-Local\AppDev\_공용\` 은 그대로.
 - 시각을 정해 두고 할 일은 방 안 예약 대신 **윈도우 예약 작업 + 스크립트**(`_로컬\예약\`) [KIL 1126].
 - 하던 일: Play 2차 비공개 테스트(11/20 "추가 테스트 필요" → 빠르면 12/4 재신청). 1.0.2(vc3, 앱 바로가기) 11/21 검토 제출. 기록 `_로컬\Play제출차테스트-기록.md`.

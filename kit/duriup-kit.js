@@ -25,6 +25,12 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(C.storePrefix+
 function tr(ev,p){try{C.track(ev,p||{});}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function line(a){return (a.line&&(a.line[L()]||a.line.pt))||'';}
+/* 보내기(POST JSON) — 시간 제한 [기획부 1130]: 망이 멈춰도 TIMEOUT 뒤 실패로 끝나 버튼이 다시 눌림 */
+var TIMEOUT=12000;
+function postJ(url,body){var ac=null,tm=null;try{ac=new AbortController();}catch(e){}
+ var p=fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ac?ac.signal:undefined});
+ var to=new Promise(function(_,rej){tm=setTimeout(function(){var er=new Error('timeout');er.timeout=true;rej(er);try{ac&&ac.abort();}catch(e){}},C.sendTimeout||TIMEOUT);});
+ return Promise.race([p,to]).then(function(r){clearTimeout(tm);if(!r.ok)throw new Error(r.status);return r;},function(e){clearTimeout(tm);throw e;});}
 function okUrl(u){return typeof u==='string'&&/^https:\/\//.test(u);}
 
 /* ── 모양: 앱의 색 변수가 있으면 따르고, 없으면 기본값 ── */
@@ -152,10 +158,10 @@ function openFeedback(from){
   if(sb)sb.onclick=function(){
    var v=cur();if(v.length<3){msg.textContent=t('fbEmpty');ta.focus();return;}
    sb.disabled=true;msg.textContent='…';
-   fetch(C.formUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({_subject:(C.appName||C.app)+' — opinião / feedback',tipo:'feedback',app:C.app,mensagem:v,idioma:L(),pagina:location.pathname+location.search,instalado:standalone()?'sim':'nao'})})
-   .then(function(r){if(!r.ok)throw new Error(r.status);msg.textContent=t('fbOk');ta.value='';ta.disabled=true;sb.style.display='none';tr('feedback_sent',{lang:L()});})
-   .catch(function(){msg.textContent=t('fbFail');sb.disabled=false;tr('feedback_fail',{});});
+   postJ(C.formUrl,
+    {_subject:(C.appName||C.app)+' — opinião / feedback',tipo:'feedback',app:C.app,mensagem:v,idioma:L(),pagina:location.pathname+location.search,instalado:standalone()?'sim':'nao'})
+   .then(function(){msg.textContent=t('fbOk');ta.value='';ta.disabled=true;sb.style.display='none';tr('feedback_sent',{lang:L()});})
+   .catch(function(e){msg.textContent=t('fbFail');sb.disabled=false;tr('feedback_fail',{why:e&&e.timeout?'timeout':'error'});});
   };
  });
 }
@@ -328,9 +334,9 @@ function bindMais(m){
   var send=function(){var mail=(inp.value||'').trim();
    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail)){mtoast(tm('ntBad'),true);inp.focus();return;}
    btn.disabled=true;
-   fetch(MC.notifyUrl||C.formUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:mail,_subject:(C.appName||C.app)+' — avisos de novidades',origem:'app',app:C.app,idioma:L()})})
-   .then(function(r){if(!r.ok)throw new Error(r.status);setNotified();box.classList.add('done');tr('notify_signup',{lang:L()});if(MC.onNotify)try{MC.onNotify();}catch(e){}})
-   .catch(function(){mtoast(tm('ntFail'),true);}).then(function(){btn.disabled=false;});};
+   postJ(MC.notifyUrl||C.formUrl,{email:mail,_subject:(C.appName||C.app)+' — avisos de novidades',origem:'app',app:C.app,idioma:L()})
+   .then(function(){setNotified();box.classList.add('done');tr('notify_signup',{lang:L()});if(MC.onNotify)try{MC.onNotify();}catch(e){}})
+   .catch(function(e){mtoast(tm('ntFail'),true);tr('notify_fail',{why:e&&e.timeout?'timeout':'error'});}).then(function(){btn.disabled=false;});};
   btn.onclick=send;inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
   var show=function(){var v=(inp.value||'').trim().replace(/\s/g,''),at=v.indexOf('@'),lo=at<0?v:v.slice(0,at),dom=at<0?'':v.slice(at+1).toLowerCase();
    sug.innerHTML='';if(!lo||DOMS.indexOf(dom)>=0){sug.classList.remove('on');return;}
@@ -409,7 +415,7 @@ function navTab(t){if(!NAV.on||NAV.inPop||!t||t===NAV.cur)return;NAV.cur=t;try{h
 
 /* ── 밖에서 부르는 것 ── */
 window.DuriupKit={
- version:'1.3.0',
+ version:'1.3.1',
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
   if(typeof C.stripMount==='string')C.stripMount=document.querySelector(C.stripMount);
