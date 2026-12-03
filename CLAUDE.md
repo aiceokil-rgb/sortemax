@@ -6,11 +6,11 @@
 ## 이 앱
 - **SorteMax Mega**: 브라질 Mega-Sena 번호 생성·통계·조합(fechamento)·모의추첨 무료 PWA. 5개 언어(포·스·영·한·중 간체), Duriup 브랜드.
 - 사이트 https://sortemax.duriup.com.br (GitHub Pages 자동 배포). 소개와 설치 안내는 `/baixar/`.
-- 앱 폴더 `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax`. 우편함 `D:\ZZ-Local\DuriupGrp\_교환\SorteMax\`, 공용 `D:\ZZ-Local\AppDev\_공용\`.
+- 앱 폴더 `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax`. 우편함 `D:\ZZ-Local\DuriupGrp\_교환\SorteMax\`, 공용 `D:\ZZ-Local\DuriupGrp\AppDev\_공용\`.
 
 ## 지금 상태
-- 웹앱 v2.4.10 운영 중(sw 캐시 v32). 결과는 자동 갱신(최근 3093회).
-  - 뒤로 가기 = 전 단계(kit 1.3 nav). 공용 부품 `kit/duriup-kit.js`(1.3.1, 의견·새 소식 보내기 12초 시간 제한): 탭마다 서로 광고 띠·앱 더 보기·의견 보내기·아이폰 그림 안내, 맨 끝 탭 Mais = kit `mountMais`. GA 는 kit `DuriupKit.stats`(head, defer 없음)·꼬리표 `?src=`. 의견 WhatsApp 번호는 kit 기본값 한 곳 — 앱 설정에 넣지 않음.
+- 웹앱 v2.4.11 운영 중(sw 캐시 v33). 결과는 자동 갱신(최근 3093회).
+  - 뒤로 가기 = 전 단계(kit 1.3 nav). 공용 부품 `kit/duriup-kit.js`(1.3.2, 의견·새 소식 보내기 12초 시간 제한, 꼬리표 tiktok·kwai): 탭마다 서로 광고 띠·앱 더 보기·의견 보내기·아이폰 그림 안내, 맨 끝 탭 Mais = kit `mountMais`. GA 는 kit `DuriupKit.stats`(head, defer 없음)·꼬리표 `?src=`. 의견 WhatsApp 번호는 kit 기본값 한 곳 — 앱 설정에 넣지 않음.
   - Mega da Virada 볼량·확률 페이지 `/bolao/`·`/probabilidade/` = `scripts/build-virada.mjs`. 회차별 결과 페이지 `/resultado/`.
 - Android 앱(TWA): 1.0.1(versionCode 2, minSdk 24) 비공개 테스트(Alpha) 게시(테스터 14명, 국가 브라질·대한민국). 참여 링크 https://play.google.com/apps/testing/br.com.duriup.sortemax. 데이터 보안에 이메일 주소(선택)를 더한 변경 1개가 검토 제출 대기. 1.0.2(vc3, 앱 바로가기) 11/21 검토 제출.
 - Play 2차 비공개 테스트: "추가 테스트 필요" → 빠르면 12/4 재신청. 기록 `_로컬\Play제출\2차테스트-기록.md`.
@@ -77,8 +77,8 @@
 - Play 개발자 계정은 개인 계정, 소노 계정 aiceokil@gmail.com. 수익화 질문에는 "아직 모름" [KIL 1009].
 - 서명키와 Play 파일은 Drive `확장프로그램/SorteMax` 에 저장 [KIL 1009].
 - 홍보 영상 첫 묶음 8편(숏츠 P01~P06, 롱폼 L01·L02)을 @Duriup 에 올린다. 기획표·완성본 `_로컬/홍보영상/`, 작업 도구(녹화 cast.js·음성 voice.py·렌더 render.py) `D:\ZZ-Local\작업\SorteMax-홍보\`. 끝 화면 A(사이트 주소)는 시험용, 올리는 것은 B(Google Play)판만 정식 공개 뒤. P01 시험본 KIL ok 뒤 나머지를 만든다 [KIL 1105].
-- 첫 화면 배너 = 자체 광고 [KIL 1118 공동 지시]: `house-ads.json`(= `D:\ZZ-Local\AppDev\_공용\자체광고.json` 사본)에서 `live:true` 이고 `sortemax` 가 아닌 것만(5개 언어 `line`, GA `house_ad_click`). 못 받으면 HTML 안 채널 3개 그대로. 공용 파일이 바뀌면 이 사본도 같이 고쳐 올린다(sw 는 이 파일을 캐시 안 함). 다른 앱도 `https://sortemax.duriup.com.br/house-ads.json` 을 읽는다.
-- Play 테스터는 공용 명단 `D:\ZZ-Local\AppDev\_공용\_로컬\Play-테스터.md`, 절차 한 장 `D:\ZZ-Local\AppDev\_공용\Play-비공개테스트-프로덕션-절차.md`(프로덕션 신청 뒤 6장 갱신). 승인되면 `DuriupGrp\_기획부\SorteMax-현황.md` 에 "승인" — Câmbio 시작 신호 [KIL 1118].
+- 첫 화면 배너 = 자체 광고 [KIL 1118 공동 지시]: `house-ads.json`(= `D:\ZZ-Local\DuriupGrp\AppDev\_공용\자체광고.json` 사본)에서 `live:true` 이고 `sortemax` 가 아닌 것만(5개 언어 `line`, GA `house_ad_click`). 못 받으면 HTML 안 채널 3개 그대로. 공용 파일이 바뀌면 이 사본도 같이 고쳐 올린다(sw 는 이 파일을 캐시 안 함). 다른 앱도 `https://sortemax.duriup.com.br/house-ads.json` 을 읽는다.
+- Play 테스터는 공용 명단 `D:\ZZ-Local\DuriupGrp\AppDev\_공용\_로컬\Play-테스터.md`, 절차 한 장 `D:\ZZ-Local\DuriupGrp\AppDev\_공용\Play-비공개테스트-프로덕션-절차.md`(프로덕션 신청 뒤 6장 갱신). 승인되면 `DuriupGrp\_기획부\SorteMax-현황.md` 에 "승인" — Câmbio 시작 신호 [KIL 1118].
 
 ## Play 제출 참고
 - 앱 이름 "SorteMax Mega: Gerador Grátis", pt-BR, 앱, 무료. 콘텐츠 등급 "다른 모든 앱", 온라인 콘텐츠 = 예(TWA), 나머지·도박 관련 = 아니오.
