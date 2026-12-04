@@ -388,8 +388,8 @@ footer .warn{color:var(--t3)}
 .vir-spark{position:absolute;border-radius:50%;background:#ffd24a;opacity:.7;animation:drift 6s ease-in-out infinite alternate}
 .vir-globe{position:relative;width:200px;height:200px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35) 0%,rgba(255,215,90,.10) 35%,rgba(60,40,5,.25) 100%);border:3px solid #e0a812;box-shadow:inset 0 -12px 30px rgba(0,0,0,.25),0 10px 30px rgba(200,132,0,.25);overflow:hidden}
 .vir-globe i{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe9a0 0%,#c88400 90%);color:#2a1c02;font-style:normal;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:transform .5s ease}
-.vir-globe.spin i{animation:vjig .32s ease-in-out infinite alternate}
-@keyframes vjig{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
+.vir-globe.spin i{animation:vjig .22s ease-in-out infinite alternate}.vir-globe.spin{animation:vglow .6s ease-in-out infinite alternate}@keyframes vglow{to{box-shadow:inset 0 -12px 30px rgba(0,0,0,.25),0 0 40px rgba(255,200,40,.75)}}
+@keyframes vjig{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(calc(var(--dx)*-1),var(--dy)) rotate(-25deg)}100%{transform:translate(var(--dx),calc(var(--dy)*-1)) rotate(25deg)}}
 .vir-modes{display:grid;gap:8px;margin:4px 0 12px}
 .vir-mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:11px 14px;min-height:52px;border-radius:14px;border:1.5px solid var(--bd);background:var(--surf2);color:var(--t1);font:inherit;cursor:pointer}
 .vir-mode b{font-size:.98rem}.vir-mode span{font-size:.8rem;color:var(--t2)}
@@ -499,6 +499,7 @@ footer .warn{color:var(--t3)}
     <button class="nd-bell" id="bellBtn">🔔 <span id="bell-txt">Lembrar</span></button>
   </div>
   <div class="dash" id="dash">
+      <button class="vir-entry" id="virEntry" type="button"><span class="ve-ic">✨</span><span><b data-i="vir-entry-t">Especial Mega da Virada</b><span class="ve-s" data-i="vir-entry-s">Gerador feito só com os números das Viradas</span></span><span class="ve-go">→</span></button>
     <div class="card">
       <div class="w-hdr"><span class="badge-live" data-i="lbl-last">ÚLTIMO RESULTADO</span><span class="c-meta" id="cMeta">--</span></div>
       <div class="balls-row" id="cBalls">
@@ -558,7 +559,6 @@ footer .warn{color:var(--t3)}
   </nav>
   <main class="tab-content">
     <div class="panel on" id="p-gen">
-      <button class="vir-entry" id="virEntry" type="button"><span class="ve-ic">✨</span><span><b data-i="vir-entry-t">Especial Mega da Virada</b><span class="ve-s" data-i="vir-entry-s">Gerador feito só com os números das Viradas</span></span><span class="ve-go">→</span></button>
       <div class="layout">
         <div class="card ctrl-card">
           <div class="title-row"><h3 data-i="gen-title">Opções de Geração</h3><button class="help-btn" data-help="h-gen" aria-label="?">?</button></div>
@@ -764,7 +764,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.0';
+var APP_VERSION='2.5.1';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1425,7 +1425,7 @@ function genVir(mode){
 }
 function virGlobe(){
   var gl=el('virGlobe');if(!gl||gl.childNodes.length)return;var S=virStats();
-  for(var i=0;i<22;i++){var b=document.createElement('i'),n=S.seen[rnd(S.seen.length)]||rnd(60)+1;b.textContent=pad(n);var ang=rnd(628)/100,rad=rnd(70);b.style.left=(87+Math.cos(ang)*rad)+'px';b.style.top=(87+Math.sin(ang)*rad)+'px';b.style.setProperty('--dx',(rnd(17)-8)+'px');b.style.setProperty('--dy',(rnd(17)-8)+'px');b.style.animationDelay=(rnd(30)/100)+'s';gl.appendChild(b);}
+  for(var i=0;i<22;i++){var b=document.createElement('i'),n=S.seen[rnd(S.seen.length)]||rnd(60)+1;b.textContent=pad(n);var ang=rnd(628)/100,rad=rnd(70);b.style.left=(87+Math.cos(ang)*rad)+'px';b.style.top=(87+Math.sin(ang)*rad)+'px';b.style.setProperty('--dx',(rnd(29)-14)+'px');b.style.setProperty('--dy',(rnd(29)-14)+'px');b.style.animationDelay=(rnd(30)/100)+'s';gl.appendChild(b);}
 }
 function renderVirStatic(){
   if(!VIRADA.length)return;var S=virStats(),a=VIRADA[0].y,b=VIRADA[VIRADA.length-1].y;
