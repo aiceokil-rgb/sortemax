@@ -80,11 +80,11 @@ const bolaoBody = `<p>Some o dinheiro do grupo, escolha quantos números cada jo
 <p>Veja a tabela completa de <a href="/probabilidade/">probabilidade por quantidade de números</a>.</p>
 <h2>Perguntas frequentes</h2>
 <details><summary>É melhor fazer muitos jogos de 6 ou poucos jogos com mais números?</summary><p>Com o mesmo dinheiro, a chance da Sena é a mesma: um jogo de 7 números custa 7 apostas e vale 7 combinações. O que muda é a organização e as chances de Quina e Quadra.</p></details>
-<details><summary>Quando é o sorteio da Mega da Virada?</summary><p>No dia 31 de dezembro, à noite. O prêmio não acumula: se ninguém acertar os 6 números, ele vai para quem acertar 5. Confira data e horário no site da Caixa.</p></details>
+<details><summary>Quando é o sorteio da Mega da Virada?</summary><p>Na edição de 2026, a Caixa marcou as apostas até as 22h de 31 de dezembro e o sorteio para 1º de janeiro, às 11h (horário de Brasília). O prêmio não acumula: se ninguém acertar os 6 números, ele vai para quem acertar 5. Confira data e horário no site da Caixa.</p></details>
 <details><summary>Esta calculadora aumenta a chance de ganhar?</summary><p>Não. Ela só mostra a conta: quantos jogos o dinheiro compra e qual é a chance matemática. Nenhum método garante prêmio.</p></details>`;
 const faqB = [
   ['É melhor fazer muitos jogos de 6 ou poucos jogos com mais números?', 'Com o mesmo dinheiro, a chance da Sena é a mesma: um jogo de 7 números custa 7 apostas e vale 7 combinações. O que muda é a organização e as chances de Quina e Quadra.'],
-  ['Quando é o sorteio da Mega da Virada?', 'No dia 31 de dezembro, à noite. O prêmio não acumula: se ninguém acertar os 6 números, ele vai para quem acertar 5. Confira data e horário no site da Caixa.'],
+  ['Quando é o sorteio da Mega da Virada?', 'Na edição de 2026, a Caixa marcou as apostas até as 22h de 31 de dezembro e o sorteio para 1º de janeiro, às 11h (horário de Brasília). O prêmio não acumula: se ninguém acertar os 6 números, ele vai para quem acertar 5. Confira data e horário no site da Caixa.'],
   ['Esta calculadora aumenta a chance de ganhar?', 'Não. Ela só mostra a conta: quantos jogos o dinheiro compra e qual é a chance matemática. Nenhum método garante prêmio.'],
 ];
 const bolaoJs = `<script>

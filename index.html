@@ -374,6 +374,48 @@ footer .warn{color:var(--t3)}
 @media (max-width:420px){.tab{font-size:.6rem;letter-spacing:-.02em;padding:6px 0}.num-grid{grid-template-columns:repeat(6,1fr);gap:6px}.num-btn{font-size:.95rem;border-radius:11px}.ball{width:42px;height:42px;font-size:1rem}.w-title{font-size:2.1rem}}
 @media (max-width:350px){.ball{width:38px;height:38px}.gball{width:34px;height:34px;font-size:.88rem}.tab{font-size:.56rem}.hdr-logo h1{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Especial Mega da Virada (p-vir) [KIL 1204] ===== */
+.vir-entry{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border-radius:18px;border:1px solid #e0a812;background:linear-gradient(135deg,#1a1203 0%,#3a2806 60%,#1a1203 100%);color:#ffe28a;cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 8px 24px rgba(200,132,0,.25);position:relative;overflow:hidden}
+.vir-entry::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,226,138,.35),transparent);animation:shine 3.2s ease-in-out infinite}
+.vir-entry .ve-ic{font-size:1.8rem;flex:none}.vir-entry b{display:block;font-family:'Outfit',sans-serif;font-size:1.05rem;color:#ffd24a;letter-spacing:.3px}.vir-entry span.ve-s{display:block;font-size:.82rem;color:#f3dfa6;margin-top:2px}.vir-entry .ve-go{margin-left:auto;font-size:1.3rem;color:#ffd24a;flex:none}
+#p-vir .card{border-color:rgba(224,168,18,.45)}
+.vir-hero{border-radius:22px;padding:22px 18px 20px;margin-bottom:14px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 0%,#5a3d06 0%,#1b1303 60%,#0d0902 100%);border:1px solid #e0a812;position:relative;overflow:hidden}
+.vir-hero .vh-back{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.35);color:#ffe28a;border:1px solid rgba(255,226,138,.4);border-radius:12px;padding:8px 12px;min-height:40px;font:inherit;font-size:.85rem;cursor:pointer}
+.vir-hero .vh-badge{display:inline-block;margin-top:26px;font-size:.72rem;font-weight:800;letter-spacing:2px;color:#1b1303;background:#ffd24a;border-radius:8px;padding:3px 10px}
+.vir-hero h2{font-family:'Outfit',sans-serif;font-size:2.1rem;line-height:1.05;margin:10px 0 6px;color:#ffd24a;text-shadow:0 2px 18px rgba(255,190,40,.45)}
+.vir-hero p{margin:0 auto;max-width:420px;color:#f3e6c2;font-size:.92rem}
+.vir-spark{position:absolute;border-radius:50%;background:#ffd24a;opacity:.7;animation:drift 6s ease-in-out infinite alternate}
+.vir-globe{position:relative;width:200px;height:200px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35) 0%,rgba(255,215,90,.10) 35%,rgba(60,40,5,.25) 100%);border:3px solid #e0a812;box-shadow:inset 0 -12px 30px rgba(0,0,0,.25),0 10px 30px rgba(200,132,0,.25);overflow:hidden}
+.vir-globe i{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe9a0 0%,#c88400 90%);color:#2a1c02;font-style:normal;font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:transform .5s ease}
+.vir-globe.spin i{animation:vjig .32s ease-in-out infinite alternate}
+@keyframes vjig{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
+.vir-modes{display:grid;gap:8px;margin:4px 0 12px}
+.vir-mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:11px 14px;min-height:52px;border-radius:14px;border:1.5px solid var(--bd);background:var(--surf2);color:var(--t1);font:inherit;cursor:pointer}
+.vir-mode b{font-size:.98rem}.vir-mode span{font-size:.8rem;color:var(--t2)}
+.vir-mode.on{border-color:#e0a812;background:var(--goldT);box-shadow:0 0 0 3px rgba(224,168,18,.18)}
+.btn-vir{background:linear-gradient(135deg,#ffd24a 0%,#c88400 100%)!important;color:#1b1303!important}
+.gball.vg{background:radial-gradient(circle at 30% 30%,#ffe9a0 0%,#c88400 90%);color:#2a1c02}
+.gball.vg.hot{box-shadow:0 0 0 3px rgba(255,210,74,.55)}
+.gball.vpop{animation:vpop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes vpop{0%{transform:translateY(-60px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.tag.vt{background:var(--goldT);color:var(--gold)}
+#p-vir .tags .tag{white-space:nowrap}
+.vir-bars{display:grid;gap:6px;margin-top:6px}
+.vir-bar{display:grid;grid-template-columns:38px 1fr 34px;align-items:center;gap:8px;font-size:.85rem}
+.vir-bar .gball{width:34px;height:34px;font-size:.85rem}
+.vir-bar .vb{height:12px;border-radius:6px;background:linear-gradient(90deg,#ffd24a,#c88400)}
+.vir-bar em{font-style:normal;color:var(--t2);text-align:right}
+.vir-never{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vir-never .mball{border-style:dashed}
+.vir-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.vir-kv div{background:var(--surf2);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}.vir-kv span{display:block;font-size:.75rem;color:var(--t2)}.vir-kv strong{font-size:1rem}
+.vir-row{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--bd);align-items:center}
+.vir-row:last-child{border-bottom:none}
+.vir-row .vy{font-family:'Outfit',sans-serif;font-weight:800;color:var(--gold);font-size:1.05rem;grid-row:span 2}
+.vir-row .vbs{display:flex;gap:4px;flex-wrap:wrap}.vir-row .vbs .mball{width:30px;height:30px;font-size:.78rem}
+.vir-row small{color:var(--t2);font-size:.78rem}
+.vir-note{font-size:.8rem;color:var(--t2);text-align:center;margin:6px 4px 0;line-height:1.45}
 </style>
 </head>
 <body>
@@ -516,6 +558,7 @@ footer .warn{color:var(--t3)}
   </nav>
   <main class="tab-content">
     <div class="panel on" id="p-gen">
+      <button class="vir-entry" id="virEntry" type="button"><span class="ve-ic">✨</span><span><b data-i="vir-entry-t">Especial Mega da Virada</b><span class="ve-s" data-i="vir-entry-s">Gerador feito só com os números das Viradas</span></span><span class="ve-go">→</span></button>
       <div class="layout">
         <div class="card ctrl-card">
           <div class="title-row"><h3 data-i="gen-title">Opções de Geração</h3><button class="help-btn" data-help="h-gen" aria-label="?">?</button></div>
@@ -624,6 +667,46 @@ footer .warn{color:var(--t3)}
       </div>
     </div>
     <div class="panel" id="p-cont"><div id="dkMais"></div></div><!-- Mais 탭 = 공용 부품 kit mountMais [1128] -->
+    <div class="panel" id="p-vir"><!-- Especial Mega da Virada [KIL 1204] — dados: bloco VIRADA (scripts/build-virada-data.mjs) -->
+      <div class="vir-hero" id="virHero">
+        <button class="vh-back" id="virBack" type="button" data-i="vir-back">← Voltar</button>
+        <span class="vh-badge" data-i="vir-badge">ESPECIAL</span>
+        <h2>MEGA DA<br>VIRADA</h2>
+        <p id="virSub">--</p>
+      </div>
+      <div class="layout">
+        <div class="card ctrl-card">
+          <h3 data-i="vir-gen-t">Globo da Virada</h3>
+          <div class="vir-globe" id="virGlobe"></div>
+          <div class="vir-modes" id="virModes">
+            <button class="vir-mode on" type="button" data-vm="hot"><b data-i="vir-m1">Quentes da Virada</b><span data-i="vir-m1s">--</span></button>
+            <button class="vir-mode" type="button" data-vm="profile"><b data-i="vir-m2">Perfil da Virada</b><span data-i="vir-m2s">--</span></button>
+            <button class="vir-mode" type="button" data-vm="only"><b data-i="vir-m3">Só números da Virada</b><span data-i="vir-m3s">--</span></button>
+          </div>
+          <div class="sg"><label data-i="qty-lbl">Quantidade de jogos:</label><div class="qty"><button class="qty-btn" id="vMinus" aria-label="-">−</button><input type="number" id="vQty" value="1" min="1" max="5" readonly><button class="qty-btn" id="vPlus" aria-label="+">+</button></div></div>
+          <button class="btn-p btn-vir" id="btnVir"><span data-i="vir-btn">Sortear com a Virada</span></button>
+        </div>
+        <div class="card out-card">
+          <div class="out-hdr"><h3 data-i="gen-out-title">Jogos Gerados</h3><div class="out-acts hidden" id="virActs"><button class="btn-s" id="btnCopyVir" data-i="btn-copy">Copiar</button></div></div>
+          <div class="empty" id="virEmpty"><p data-i="vir-empty">Escolha um modo e toque em Sortear com a Virada.</p></div>
+          <div class="game-list" id="virList"></div>
+          <p class="cost hidden" id="virCost" style="margin-top:10px"></p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3 data-i="vir-xray-t">Raio-X das Viradas</h3>
+        <p class="sub" data-i="vir-hot-t">Mais sorteados nas Viradas</p>
+        <div class="vir-bars" id="virBars"></div>
+        <p class="sub" style="margin-top:14px" data-i="vir-never-t">Nunca saíram numa Virada</p>
+        <div class="vir-never" id="virNever"></div>
+        <div class="vir-kv"><div><span data-i="vir-sum-t">Soma das dezenas</span><strong id="virSum">--</strong></div><div><span data-i="vir-oe-t">Par/ímpar mais comum</span><strong id="virOE">--</strong></div></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3 data-i="vir-list-t">Todas as Viradas</h3>
+        <div id="virRows"></div>
+      </div>
+      <p class="vir-note" data-i="vir-note">--</p>
+    </div>
     <div id="dkStrip"></div>
   </main>
   <footer>
@@ -681,7 +764,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.4.12';
+var APP_VERSION='2.5.0';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -841,6 +924,12 @@ Object.assign(LANG.ko,{"ft-priv": "개인정보"});
 Object.assign(LANG.pt,{"ft-res": "Resultados de todos os concursos","ft-bolao":"Bolão da Mega da Virada","ft-fb":"Enviar opinião"});
 Object.assign(LANG.es,{"ft-res": "Resultados de todos los sorteos","ft-bolao":"Bolão de la Mega da Virada (calculadora)","ft-fb":"Enviar opinión"});
 Object.assign(LANG.en,{"ft-res": "All draw results","ft-bolao":"Mega da Virada pool calculator","ft-fb":"Send feedback"});
+// [KIL 1204] Especial Mega da Virada (p-vir) — 5 idiomas. Sem promessa de prêmio: "cada sorteio é independente".
+Object.assign(LANG.pt,{"vir-entry-t":"Especial Mega da Virada","vir-entry-s":"Gerador feito só com os números das Viradas","vir-back":"← Voltar","vir-badge":"ESPECIAL","vir-sub":"Um gerador feito só com os resultados oficiais das {n} Mega da Virada ({a}–{b}).","vir-gen-t":"Globo da Virada","vir-m1":"Quentes da Virada","vir-m1s":"Mais peso para as dezenas que mais saíram nas Viradas","vir-m2":"Perfil da Virada","vir-m2s":"Soma e par/ímpar parecidos com os das Viradas","vir-m3":"Só números da Virada","vir-m3s":"Só dezenas que já saíram em alguma Virada","vir-btn":"Sortear com a Virada","vir-empty":"Escolha um modo e toque em Sortear com a Virada.","vir-why-hot":"🔥 {k} de 6 já saíram em Viradas","vir-xray-t":"Raio-X das Viradas","vir-hot-t":"Mais sorteados nas Viradas","vir-never-t":"Nunca saíram numa Virada","vir-never-none":"Todas as dezenas já saíram em alguma Virada.","vir-sum-t":"Soma das 6 dezenas","vir-sum-v":"média {m} ({a}–{b})","vir-oe-t":"Par/ímpar mais comum","vir-oe-v":"{e} pares e {o} ímpares · {k}×","vir-list-t":"Todas as Viradas","vir-conc":"Concurso {c} · {d}","vir-win":"{g} ganhador(es) da Sena · {v} cada","vir-acc":"Ninguém acertou a Sena (acumulou)","vir-note":"Curiosidade feita só com os resultados oficiais das Viradas (fonte: Caixa). Cada sorteio é independente: isso não muda a chance de nenhum número e não é promessa de prêmio. +18 · Sem vínculo com a Caixa."});
+Object.assign(LANG.es,{"vir-entry-t":"Especial Mega da Virada","vir-entry-s":"Generador hecho solo con los números de las Viradas","vir-back":"← Volver","vir-badge":"ESPECIAL","vir-sub":"Un generador hecho solo con los resultados oficiales de las {n} Mega da Virada ({a}–{b}).","vir-gen-t":"Globo de la Virada","vir-m1":"Calientes de la Virada","vir-m1s":"Más peso a los números que más salieron en las Viradas","vir-m2":"Perfil de la Virada","vir-m2s":"Suma y par/impar parecidos a los de las Viradas","vir-m3":"Solo números de la Virada","vir-m3s":"Solo números que ya salieron en alguna Virada","vir-btn":"Sortear con la Virada","vir-empty":"Elige un modo y toca Sortear con la Virada.","vir-why-hot":"🔥 {k} de 6 ya salieron en Viradas","vir-xray-t":"Radiografía de las Viradas","vir-hot-t":"Más sorteados en las Viradas","vir-never-t":"Nunca salieron en una Virada","vir-never-none":"Todos los números ya salieron en alguna Virada.","vir-sum-t":"Suma de los 6 números","vir-sum-v":"promedio {m} ({a}–{b})","vir-oe-t":"Par/impar más común","vir-oe-v":"{e} pares y {o} impares · {k}×","vir-list-t":"Todas las Viradas","vir-conc":"Concurso {c} · {d}","vir-win":"{g} ganador(es) de la Sena · {v} cada uno","vir-acc":"Nadie acertó la Sena (acumuló)","vir-note":"Curiosidad hecha solo con los resultados oficiales de las Viradas (fuente: Caixa). Cada sorteo es independiente: esto no cambia la probabilidad de ningún número y no es promesa de premio. +18 · Sin vínculo con la Caixa."});
+Object.assign(LANG.en,{"vir-entry-t":"Mega da Virada Special","vir-entry-s":"A generator built only from the Virada numbers","vir-back":"← Back","vir-badge":"SPECIAL","vir-sub":"A generator built only from the official results of the {n} Mega da Virada draws ({a}–{b}).","vir-gen-t":"Virada Globe","vir-m1":"Virada Hot Numbers","vir-m1s":"More weight to the numbers drawn most in Viradas","vir-m2":"Virada Profile","vir-m2s":"Sum and even/odd similar to past Viradas","vir-m3":"Virada Numbers Only","vir-m3s":"Only numbers that have come up in a Virada","vir-btn":"Draw with the Virada","vir-empty":"Pick a mode and tap Draw with the Virada.","vir-why-hot":"🔥 {k} of 6 came up in Viradas","vir-xray-t":"Virada X-ray","vir-hot-t":"Most drawn in Viradas","vir-never-t":"Never drawn in a Virada","vir-never-none":"Every number has come up in some Virada.","vir-sum-t":"Sum of the 6 numbers","vir-sum-v":"average {m} ({a}–{b})","vir-oe-t":"Most common even/odd","vir-oe-v":"{e} even and {o} odd · {k}×","vir-list-t":"All Viradas","vir-conc":"Draw {c} · {d}","vir-win":"{g} jackpot winner(s) · {v} each","vir-acc":"No jackpot winner (rolled over)","vir-note":"A curiosity built only from the official Virada results (source: Caixa). Every draw is independent: this does not change any number's chance and is not a promise of a prize. 18+ · Not affiliated with Caixa."});
+Object.assign(LANG.ko,{"vir-entry-t":"Mega da Virada 특집","vir-entry-s":"역대 Virada 번호로만 만드는 생성기","vir-back":"← 돌아가기","vir-badge":"특집","vir-sub":"역대 Mega da Virada {n}회({a}–{b}) 공식 결과로만 만든 생성기예요.","vir-gen-t":"Virada 추첨기","vir-m1":"Virada 단골 번호","vir-m1s":"Virada 에서 많이 나온 번호에 무게를 더 줘요","vir-m2":"Virada 모양","vir-m2s":"합계·짝홀이 역대 Virada 와 비슷하게","vir-m3":"Virada 번호만","vir-m3s":"Virada 에서 한 번이라도 나온 번호만","vir-btn":"Virada 로 뽑기","vir-empty":"방식을 고르고 Virada 로 뽑기를 누르세요.","vir-why-hot":"🔥 6개 중 {k}개가 Virada 에 나온 번호","vir-xray-t":"Virada 엑스레이","vir-hot-t":"Virada 에서 많이 나온 번호","vir-never-t":"Virada 에서 한 번도 안 나온 번호","vir-never-none":"모든 번호가 Virada 에 한 번 이상 나왔어요.","vir-sum-t":"6개 번호 합계","vir-sum-v":"평균 {m} ({a}–{b})","vir-oe-t":"가장 흔한 짝홀","vir-oe-v":"짝수 {e} · 홀수 {o} · {k}번","vir-list-t":"역대 Virada 전부","vir-conc":"{c}회 · {d}","vir-win":"1등 {g}명 · 각 {v}","vir-acc":"1등 없음(이월)","vir-note":"역대 Virada 공식 결과(출처: Caixa)로만 만든 재미용 기능이에요. 추첨은 매번 독립이라 어떤 번호의 확률도 바뀌지 않고, 당첨 약속도 아니에요. 만 18세 이상 · Caixa 와 관련 없음."});
+
 Object.assign(LANG.ko,{"ft-res": "전체 회차 결과","ft-bolao":"메가 다 비라다 공동 구매 계산기","ft-fb":"의견 보내기"});
 Object.assign(LANG.pt,{"nt-title": "🔔 Avisos de novidades", "nt-sub": "Quer saber quando sair uma versão nova ou uma novidade do SorteMax? Deixe seu e-mail uma vez só.", "nt-ph": "seu@email.com", "nt-btn": "Quero avisos", "nt-note": "Opcional. Só avisos de novidades do app, sem spam. Para sair, escreva para contato@duriup.com.br.", "nt-done": "✅ Pronto! Vamos te avisar das novidades.", "nt-bad": "Confira o e-mail digitado.", "nt-fail": "Não foi possível enviar agora. Verifique a internet e tente de novo."});
 Object.assign(LANG.es,{"nt-title": "🔔 Avisos de novedades", "nt-sub": "¿Quieres saber cuándo sale una nueva versión o novedad de SorteMax? Deja tu correo una sola vez.", "nt-ph": "tu@email.com", "nt-btn": "Quiero avisos", "nt-note": "Opcional. Solo avisos de novedades de la app, sin spam. Para salir, escribe a contato@duriup.com.br.", "nt-done": "✅ ¡Listo! Te avisaremos de las novedades.", "nt-bad": "Revisa el correo que escribiste.", "nt-fail": "No se pudo enviar ahora. Revisa tu internet e inténtalo de nuevo."});
@@ -890,6 +979,7 @@ LANG.zh={
 'nt-title':'🔔 新消息通知','nt-sub':'想知道 SorteMax 出了新版本或新功能吗?留一次邮箱就行。','nt-ph':'你的邮箱','nt-btn':'我要通知','nt-note':'可选。只发 App 的新消息,不发垃圾邮件。不想再收,请写信到 contato@duriup.com.br。','nt-done':'✅ 好了!有新消息我们会通知你。','nt-bad':'请检查你输入的邮箱。','nt-fail':'现在发送不了。请检查网络后再试。',
 'plan-l1':'{n} 个号码 → {k}','plan-l2':'{g} 注 · {c}','plan-sel':'选择','plan-on':'✓ 已选择'
 };
+Object.assign(LANG.zh,{"vir-entry-t":"Mega da Virada 特别版","vir-entry-s":"只用历届跨年大奖号码的选号器","vir-back":"← 返回","vir-badge":"特别版","vir-sub":"只用 {n} 届 Mega da Virada ({a}–{b}) 官方结果做的选号器。","vir-gen-t":"跨年摇奖球","vir-m1":"跨年热号","vir-m1s":"在跨年大奖里出现越多的号码,权重越高","vir-m2":"跨年形态","vir-m2s":"总和与单双和历届跨年大奖相近","vir-m3":"只用跨年号码","vir-m3s":"只用在跨年大奖里出现过的号码","vir-btn":"用跨年大奖摇号","vir-empty":"选一种方式,再点“用跨年大奖摇号”。","vir-why-hot":"🔥 6 个里有 {k} 个在跨年大奖出现过","vir-xray-t":"跨年大奖透视","vir-hot-t":"跨年大奖里最常出现","vir-never-t":"跨年大奖里从未出现","vir-never-none":"所有号码都在跨年大奖里出现过。","vir-sum-t":"6 个号码总和","vir-sum-v":"平均 {m} ({a}–{b})","vir-oe-t":"最常见的单双","vir-oe-v":"双 {e} 单 {o} · {k} 次","vir-list-t":"历届跨年大奖","vir-conc":"第 {c} 期 · {d}","vir-win":"头奖 {g} 注 · 每注 {v}","vir-acc":"无人中头奖(累积)","vir-note":"只用历届跨年大奖官方结果(来源:Caixa)做的趣味功能。每次开奖都是独立的:不会改变任何号码的机会,也不是中奖承诺。仅限 18 岁以上 · 与 Caixa 无关。"});
 var curLang='pt';
 function t(k,v){var s=(LANG[curLang]&&LANG[curLang][k]);if(s===undefined)s=LANG.pt[k];if(s===undefined)return k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
 function applyLang(lang){
@@ -1118,7 +1208,7 @@ function kitInit(){
     stripMount:'#dkStrip',storePrefix:'sm_dk_',iosGuide:false,
     // 뒤로 가기 = 바로 전 단계: 열린 창(회차 보기·설정·경고·kit 창)을 닫고, 없으면 전 탭으로 [KIL 1130]
     nav:{tab:(document.querySelector('.tab.on')||{dataset:{}}).dataset.t,overlays:['#modal','#setSheet','#warnModal'],
-      showTab:function(t){var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 아이폰 안내는 SorteMax 설치 배너가 이미 띄움 → 배너 버튼이 부품의 그림 안내를 엶
+      showTab:function(t){if(t==='p-vir'){openVir();return;}var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 아이폰 안내는 SorteMax 설치 배너가 이미 띄움 → 배너 버튼이 부품의 그림 안내를 엶
   // Mais(Contato) 탭 = 공용 틀. 앱이 주는 것은 이름·링크·초대글뿐 [1128]
   DuriupKit.mountMais({mount:'#dkMais',shareUrl:SHARE_URL,shareQr:'icons/qr-baixar.svg',shareText:shareText,shareTitle:'SorteMax Mega',
     notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[],
@@ -1127,8 +1217,8 @@ function kitInit(){
 function tabInit(){
   document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');if(tg==='p-hist')renderHist();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
   // 앱 바로가기·링크로 탭 바로 열기: ?tab=gen|fech|sim|hist|res|cont [1121, Play 1.0.2 바로가기]
-  try{var qtab=new URLSearchParams(location.search).get('tab');var qb=qtab&&document.querySelector('.tab[data-t="p-'+qtab.replace(/[^a-z]/g,'')+'"]');if(qb){qb.click();track('shortcut_open',{tab:qtab});}}catch(e){}
-  el('dash').classList.add('on');
+  try{var qtab=new URLSearchParams(location.search).get('tab');var qb=qtab&&document.querySelector('.tab[data-t="p-'+qtab.replace(/[^a-z]/g,'')+'"]');if(qb){qb.click();track('shortcut_open',{tab:qtab});}else if(qtab==='vir'){openVir();track('shortcut_open',{tab:qtab});}}catch(e){}
+  el('dash').classList.toggle('on',!!document.querySelector('.tab.on[data-t="p-gen"]'));
 }
 function helpInit(){
   document.querySelectorAll('.help-btn').forEach(function(btn){btn.onclick=function(e){e.stopPropagation();var box=el(btn.dataset.help);if(box)box.classList.toggle('on');};});
@@ -1308,6 +1398,88 @@ function renderGen(){
   });
   el('genCost').classList.remove('hidden');
   el('genCost').innerHTML=t('cost',{n:genGames.length,p:brl(PRICE),t:'<b>'+brl(genGames.length*PRICE)+'</b>'})+'<br><span style="color:var(--t3)">'+t('odds')+'</span>';
+}
+
+/* ===== Especial Mega da Virada [KIL 1204] — só resultados das Viradas (bloco gerado por scripts/build-virada-data.mjs) ===== */
+/*VIRADA:START*/var VIRADA=[{"c":1035,"y":2008,"d":"31/12/2008","n":[1,11,26,51,59,60],"w":0,"p":0},{"c":1140,"y":2009,"d":"31/12/2009","n":[10,27,40,46,49,58],"w":2,"p":72450747.46},{"c":1245,"y":2010,"d":"31/12/2010","n":[2,10,34,37,43,50],"w":4,"p":48598800.01},{"c":1350,"y":2011,"d":"31/12/2011","n":[3,4,29,36,45,55],"w":5,"p":35523497.52},{"c":1455,"y":2012,"d":"31/12/2012","n":[14,32,33,36,41,52],"w":3,"p":81594699.72},{"c":1560,"y":2013,"d":"31/12/2013","n":[20,30,36,38,47,53],"w":4,"p":56169465.02},{"c":1665,"y":2014,"d":"31/12/2014","n":[1,5,11,16,20,56],"w":4,"p":65823888.16},{"c":1775,"y":2015,"d":"31/12/2015","n":[2,18,31,42,51,56],"w":6,"p":41088919.05},{"c":1890,"y":2016,"d":"31/12/2016","n":[5,11,22,24,51,53],"w":6,"p":36824758.22},{"c":2000,"y":2017,"d":"31/12/2017","n":[3,6,10,17,34,37],"w":17,"p":18042279.04},{"c":2110,"y":2018,"d":"31/12/2018","n":[5,10,12,18,25,33],"w":52,"p":5818007.36},{"c":2220,"y":2019,"d":"31/12/2019","n":[3,35,38,40,57,58],"w":4,"p":76053459.66},{"c":2330,"y":2020,"d":"31/12/2020","n":[17,20,22,35,41,42],"w":2,"p":162625108.22},{"c":2440,"y":2021,"d":"31/12/2021","n":[12,15,23,32,33,46],"w":2,"p":189062363.74},{"c":2550,"y":2022,"d":"31/12/2022","n":[4,5,10,34,58,59],"w":5,"p":108393993.26},{"c":2670,"y":2023,"d":"31/12/2023","n":[21,24,33,41,48,56],"w":5,"p":117778204.25},{"c":2810,"y":2024,"d":"31/12/2024","n":[1,17,19,29,50,57],"w":8,"p":79435770.67},{"c":2955,"y":2025,"d":"01/01/2026","n":[9,13,21,32,33,59],"w":6,"p":181892881.09}];/*VIRADA:END*/
+var VMODE='hot',virGames=[],VST=null;
+function virStats(){
+  if(VST)return VST;
+  var f=new Array(61).fill(0),sums=[],oe={};
+  VIRADA.forEach(function(v){v.n.forEach(function(n){f[n]++;});sums.push(v.n.reduce(function(a,b){return a+b;},0));var e=v.n.filter(function(n){return n%2===0;}).length;oe[e]=(oe[e]||0)+1;});
+  var ss=sums.slice().sort(function(a,b){return a-b;}),q=function(p){return ss[Math.min(ss.length-1,Math.floor(p*(ss.length-1)))];};
+  var okE=Object.keys(oe).map(Number).filter(function(e){return oe[e]>=2;});
+  var topE=Object.keys(oe).map(Number).sort(function(a,b){return oe[b]-oe[a]||a-b;})[0];
+  var seen=[];for(var i=1;i<=60;i++)if(f[i])seen.push(i);
+  VST={f:f,min:ss[0],max:ss[ss.length-1],avg:Math.round(sums.reduce(function(a,b){return a+b;},0)/sums.length),lo:q(.2),hi:q(.8),oe:oe,okE:okE,topE:topE,seen:seen};
+  return VST;
+}
+function virPick(pool,w){var p=pool.slice(),ww=w?w.slice():null,g=[];while(g.length<6&&p.length){var i;if(ww){var tot=ww.reduce(function(a,b){return a+b;},0),r=rnd(1e6)/1e6*tot;for(i=0;i<p.length-1;i++){r-=ww[i];if(r<0)break;}}else i=rnd(p.length);g.push(p.splice(i,1)[0]);if(ww)ww.splice(i,1);}return g.sort(function(a,b){return a-b;});}
+function genVir(mode){
+  var S=virStats(),all=Array.from({length:60},function(_,i){return i+1;});
+  if(mode==='hot')return virPick(all,all.map(function(n){return 1+3*S.f[n];}));
+  if(mode==='only')return virPick(S.seen,null);
+  for(var a=0;a<5000;a++){var g=genRandom(),e=g.filter(function(n){return n%2===0;}).length,s=g.reduce(function(x,y){return x+y;},0);
+    if(S.okE.indexOf(e)<0||s<S.lo||s>S.hi)continue;var run=1,mx=1;for(var k=0;k<5;k++){if(g[k+1]===g[k]+1){run++;mx=Math.max(mx,run);}else run=1;}if(mx>=3)continue;return g;}
+  return genRandom();
+}
+function virGlobe(){
+  var gl=el('virGlobe');if(!gl||gl.childNodes.length)return;var S=virStats();
+  for(var i=0;i<22;i++){var b=document.createElement('i'),n=S.seen[rnd(S.seen.length)]||rnd(60)+1;b.textContent=pad(n);var ang=rnd(628)/100,rad=rnd(70);b.style.left=(87+Math.cos(ang)*rad)+'px';b.style.top=(87+Math.sin(ang)*rad)+'px';b.style.setProperty('--dx',(rnd(17)-8)+'px');b.style.setProperty('--dy',(rnd(17)-8)+'px');b.style.animationDelay=(rnd(30)/100)+'s';gl.appendChild(b);}
+}
+function renderVirStatic(){
+  if(!VIRADA.length)return;var S=virStats(),a=VIRADA[0].y,b=VIRADA[VIRADA.length-1].y;
+  el('virSub').textContent=t('vir-sub',{n:VIRADA.length,a:a,b:b});
+  var top=[];for(var i=1;i<=60;i++)top.push({n:i,c:S.f[i]});top.sort(function(x,y){return y.c-x.c||x.n-y.n;});
+  var mx=top[0].c;el('virBars').innerHTML='';
+  top.slice(0,8).forEach(function(x){var r=document.createElement('div');r.className='vir-bar';r.innerHTML='<span class="gball vg">'+pad(x.n)+'</span><div><div class="vb" style="width:'+Math.max(8,Math.round(x.c/mx*100))+'%"></div></div><em>'+x.c+'×</em>';el('virBars').appendChild(r);});
+  var nv=top.filter(function(x){return!x.c;}).map(function(x){return x.n;}).sort(function(x,y){return x-y;});
+  el('virNever').innerHTML=nv.length?nv.map(function(n){return'<span class="mball c">'+pad(n)+'</span>';}).join(''):'<span class="sub">'+t('vir-never-none')+'</span>';
+  el('virSum').textContent=t('vir-sum-v',{m:S.avg,a:S.min,b:S.max});
+  el('virOE').textContent=t('vir-oe-v',{e:S.topE,o:6-S.topE,k:S.oe[S.topE]});
+  el('virRows').innerHTML=VIRADA.slice().reverse().map(function(v){
+    return '<div class="vir-row"><span class="vy">'+v.y+'</span><div class="vbs">'+v.n.map(function(n){return'<span class="mball">'+pad(n)+'</span>';}).join('')+'</div><small>'+t('vir-conc',{c:v.c,d:v.d})+' · '+(v.w?t('vir-win',{g:v.w,v:brl(v.p)}):t('vir-acc'))+'</small></div>';}).join('');
+  virGlobe();
+}
+function renderVir(anim){
+  var S=virStats();el('virEmpty').classList.add('hidden');el('virActs').classList.remove('hidden');el('virList').innerHTML='';
+  var hotCut=Math.max(3,S.f.slice().sort(function(a,b){return b-a;})[9]);
+  virGames.forEach(function(game,idx){
+    var row=document.createElement('div');row.className='game-row';
+    var lbl=document.createElement('span');lbl.className='game-lbl';lbl.textContent=t('game',{n:idx+1}).toUpperCase();
+    var balls=document.createElement('div');balls.className='gballs';
+    game.forEach(function(n,j){var b=document.createElement('span');b.className='gball vg'+(S.f[n]>=hotCut?' hot':'')+(anim?' vpop':'');if(anim)b.style.animationDelay=(idx===0?j*.38:2.3+idx*.15+j*.04)+'s';b.textContent=pad(n);b.title=S.f[n]+'×';balls.appendChild(b);});
+    var tags=document.createElement('div');tags.className='tags';
+    var k=game.filter(function(n){return S.f[n]>0;}).length,ev=game.filter(function(n){return n%2===0;}).length,sm=game.reduce(function(a,b){return a+b;},0);
+    var add=function(txt,cls){var x=document.createElement('span');x.className='tag'+(cls||'');x.textContent=txt;tags.appendChild(x);};
+    add(t('vir-why-hot',{k:k}),' vt');add('Σ '+sm,(sm>=S.lo&&sm<=S.hi)?' vt':'');add(t('eo',{e:ev,o:6-ev}),S.okE.indexOf(ev)>=0?' vt':'');
+    if(ST.pastSet&&ST.pastSet.size){var nw=!ST.pastSet.has(game.join(','));add(nw?'✓ '+t('new-combo'):'⚠ '+t('old-combo'),nw?' hi':'');}
+    var sv=document.createElement('button');sv.className='btn-s';sv.textContent='💾 '+t('save');
+    sv.onclick=function(){quickSave(game);sv.textContent='✅';sv.disabled=true;toast(t('saved-for',{n:nextConc()}));track('vir_save',{mode:VMODE});};
+    row.appendChild(lbl);row.appendChild(sv);row.appendChild(balls);row.appendChild(tags);el('virList').appendChild(row);
+  });
+  el('virCost').classList.remove('hidden');
+  el('virCost').innerHTML=t('cost',{n:virGames.length,p:brl(PRICE),t:'<b>'+brl(virGames.length*PRICE)+'</b>'})+'<br><span style="color:var(--t3)">'+t('odds')+'</span>';
+}
+function openVir(){
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+  el('p-vir').classList.add('on');el('dash').classList.remove('on');if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab('p-vir');
+  renderVirStatic();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:'p-vir'});
+}
+function virInit(){
+  el('virEntry').onclick=function(){track('vir_entry');openVir();};
+  el('virBack').onclick=function(){var b=document.querySelector('.tab[data-t="p-gen"]');if(b)b.click();};
+  document.querySelectorAll('#virModes .vir-mode').forEach(function(m){m.onclick=function(){document.querySelectorAll('#virModes .vir-mode').forEach(function(x){x.classList.remove('on');});m.classList.add('on');VMODE=m.dataset.vm;};});
+  el('vMinus').onclick=function(){var v=el('vQty');v.value=Math.max(1,parseInt(v.value)-1);};
+  el('vPlus').onclick=function(){var v=el('vQty');v.value=Math.min(5,parseInt(v.value)+1);};
+  el('btnVir').onclick=function(){
+    if(!VIRADA.length)return;var q=parseInt(el('vQty').value)||1,btn=el('btnVir'),gl=el('virGlobe');
+    virGames=[];for(var i=0;i<q;i++)virGames.push(genUnique(function(){return genVir(VMODE);},virGames));
+    btn.disabled=true;gl.classList.add('spin');
+    setTimeout(function(){gl.classList.remove('spin');renderVir(true);btn.disabled=false;var r=el('virList');if(r&&r.getBoundingClientRect().top>innerHeight*.7)r.scrollIntoView({behavior:'smooth',block:'center'});},1300);
+    track('vir_generate',{mode:VMODE,qty:q});
+  };
+  el('btnCopyVir').onclick=function(){copyTxt(virGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
 }
 function buildGrid(containerId,selArr,cntId,tgtId,btnId,maxFn){
   var container=el(containerId);container.innerHTML='';
@@ -1507,6 +1679,7 @@ window.onload=function(){
   el('qPlus').onclick=function(){var q=parseInt(el('qVal').value);if(q<10)el('qVal').value=q+1;};
   el('lBirth').oninput=function(){var q=this.value.replace(/\D/g,'');if(q.length>=3)q=q.slice(0,2)+'/'+q.slice(2);if(q.length>=6)q=q.slice(0,5)+'/'+q.slice(5,9);this.value=q;};
   el('btnGen').onclick=function(){var mode=document.querySelector('input[name="gMode"]:checked').value,qty=parseInt(el('qVal').value);if(mode==='lucky'){var n=el('lName').value.trim(),b=el('lBirth').value;if(!n||!b){toast(t('fill-lucky'));return;}genGames=[genLucky(n,b)];}else{genGames=[];for(var i=0;i<qty;i++)genGames.push(genUnique(mode==='smart'?genSmart:genRandom,genGames));}renderGen();el('genList').scrollIntoView({behavior:'smooth',block:'nearest'});track('generate_games',{mode:mode,qty:genGames.length});};
+  virInit();
   el('btnCopyGen').onclick=function(){copyTxt(genGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
   el('btnDlGen').onclick=function(){dlTxt(genGames.map(function(g,i){return t('game',{n:i+1})+': '+g.map(pad).join(' - ');}).join('\n'),'sortemax-jogos.txt');};
   el('wForm').onchange=function(){resetGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);updGuar();renderPlanCards();};
