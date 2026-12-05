@@ -764,7 +764,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.2';
+var APP_VERSION='2.5.3';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1211,7 +1211,7 @@ function kitInit(){
       showTab:function(t){if(t==='p-vir'){openVir();return;}var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 아이폰 안내는 SorteMax 설치 배너가 이미 띄움 → 배너 버튼이 부품의 그림 안내를 엶
   // Mais(Contato) 탭 = 공용 틀. 앱이 주는 것은 이름·링크·초대글뿐 [1128]
   DuriupKit.mountMais({mount:'#dkMais',shareUrl:SHARE_URL,shareQr:'icons/qr-baixar.svg',shareText:shareText,shareTitle:'SorteMax Mega',
-    notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[],
+    notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[{icon:'ℹ️',href:'https://duriup.com.br/apps/sortemax/?utm_source=sortemax&utm_medium=app',label:{pt:'Sobre o SorteMax',es:'Sobre SorteMax',en:'About SorteMax',ko:'SorteMax 소개',zh:'关于 SorteMax'},sub:{pt:'Página do app: recursos, perguntas e vídeos',es:'Página de la app: funciones, preguntas y videos',en:'App page: features, FAQ and videos',ko:'앱 소개 페이지: 기능·자주 묻는 질문·영상',zh:'应用介绍页：功能、常见问题和视频'}}],
     toast:function(m,long){(long?toastLong:toast)(m);}});
 }
 function tabInit(){
