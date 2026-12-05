@@ -666,7 +666,7 @@ footer .warn{color:var(--t3)}
         <div class="pag"><button class="btn-s" id="btnPrev" disabled data-i="btn-prev">Anterior</button><span class="pag-info" id="pagInfo">--</span><button class="btn-s" id="btnNext" disabled data-i="btn-next">Próximo</button></div>
       </div>
     </div>
-    <div class="panel" id="p-cont"><div id="dkMais"></div></div><!-- Mais 탭 = 공용 부품 kit mountMais [1128] -->
+    <div class="panel" id="p-cont"><div id="dkMais"></div><div class="dk-m" style="margin-top:14px"><div class="dk-m-card"><h3 data-i="sobre-t">Sobre o app</h3><p class="dk-m-sub" data-i="sobre-s">Página do SorteMax: o que ele faz, perguntas frequentes e vídeos.</p><a class="dk-m-row" id="sobreLink" href="https://duriup.com.br/apps/sortemax/?src=sortemax-mais"><div class="dk-m-ic">ℹ️</div><div><strong data-i="sobre-btn">Abrir a página do app</strong><span>duriup.com.br/apps/sortemax</span></div><span class="dk-m-go">›</span></a></div></div></div><!-- Mais 탭 = 공용 부품 kit mountMais [1128] -->
     <div class="panel" id="p-vir"><!-- Especial Mega da Virada [KIL 1204] — dados: bloco VIRADA (scripts/build-virada-data.mjs) -->
       <div class="vir-hero" id="virHero">
         <button class="vh-back" id="virBack" type="button" data-i="vir-back">← Voltar</button>
@@ -712,7 +712,7 @@ footer .warn{color:var(--t3)}
   <footer>
     <p>&copy; 2026 SorteMax Mega · <span id="ftVer">v0</span></p>
     <p class="warn" data-i="footer-warn">Sem vínculo com a Caixa Econômica Federal. Aposte com responsabilidade.</p>
-    <p><button class="link-btn" id="btnShowWelcome" data-i="ft-welcome">Ver tela inicial</button> · <a class="link-btn" href="/baixar/" data-i="ft-install">Como instalar o app</a> · <a class="link-btn" href="#" data-dk-feedback data-i="ft-fb">Enviar opinião</a> · <a class="link-btn" href="/privacidade/" data-i="ft-priv">Privacidade</a> · <a class="link-btn" href="/resultado/" data-i="ft-res">Resultados de todos os concursos</a> · <a class="link-btn" href="/bolao/" data-i="ft-bolao">Bolão da Mega da Virada</a></p>
+    <p><button class="link-btn" id="btnShowWelcome" data-i="ft-welcome">Ver tela inicial</button> · <a class="link-btn" href="/baixar/" data-i="ft-install">Como instalar o app</a> · <a class="link-btn" href="#" data-dk-feedback data-i="ft-fb">Enviar opinião</a> · <a class="link-btn" href="/privacidade/" data-i="ft-priv">Privacidade</a> · <a class="link-btn" href="/resultado/" data-i="ft-res">Resultados de todos os concursos</a> · <a class="link-btn" href="/bolao/" data-i="ft-bolao">Bolão da Mega da Virada</a> · <a class="link-btn sobre-ln" id="ftSobre" href="https://duriup.com.br/apps/sortemax/?src=sortemax-mais" data-i="ft-sobre">Sobre o app</a></p>
   </footer>
 </div>
 
@@ -764,7 +764,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.3';
+var APP_VERSION='2.5.4';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -980,6 +980,12 @@ LANG.zh={
 'plan-l1':'{n} 个号码 → {k}','plan-l2':'{g} 注 · {c}','plan-sel':'选择','plan-on':'✓ 已选择'
 };
 Object.assign(LANG.zh,{"vir-entry-t":"Mega da Virada 特别版","vir-entry-s":"只用历届跨年大奖号码的选号器","vir-back":"← 返回","vir-badge":"特别版","vir-sub":"只用 {n} 届 Mega da Virada ({a}–{b}) 官方结果做的选号器。","vir-gen-t":"跨年摇奖球","vir-m1":"跨年热号","vir-m1s":"在跨年大奖里出现越多的号码,权重越高","vir-m2":"跨年形态","vir-m2s":"总和与单双和历届跨年大奖相近","vir-m3":"只用跨年号码","vir-m3s":"只用在跨年大奖里出现过的号码","vir-btn":"用跨年大奖摇号","vir-empty":"选一种方式,再点“用跨年大奖摇号”。","vir-why-hot":"🔥 6 个里有 {k} 个在跨年大奖出现过","vir-xray-t":"跨年大奖透视","vir-hot-t":"跨年大奖里最常出现","vir-never-t":"跨年大奖里从未出现","vir-never-none":"所有号码都在跨年大奖里出现过。","vir-sum-t":"6 个号码总和","vir-sum-v":"平均 {m} ({a}–{b})","vir-oe-t":"最常见的单双","vir-oe-v":"双 {e} 单 {o} · {k} 次","vir-list-t":"历届跨年大奖","vir-conc":"第 {c} 期 · {d}","vir-win":"头奖 {g} 注 · 每注 {v}","vir-acc":"无人中头奖(累积)","vir-note":"只用历届跨年大奖官方结果(来源:Caixa)做的趣味功能。每次开奖都是独立的:不会改变任何号码的机会,也不是中奖承诺。仅限 18 岁以上 · 与 Caixa 无关。"});
+Object.assign(LANG.pt,{'sobre-t':'Sobre o app','sobre-s':'Página do SorteMax: o que ele faz, perguntas frequentes e vídeos.','sobre-btn':'Abrir a página do app','ft-sobre':'Sobre o app'});
+Object.assign(LANG.es,{'sobre-t':'Sobre la app','sobre-s':'Página de SorteMax: qué hace, preguntas frecuentes y videos (en portugués).','sobre-btn':'Abrir la página de la app','ft-sobre':'Sobre la app'});
+Object.assign(LANG.en,{'sobre-t':'About the app','sobre-s':'SorteMax page: what it does, FAQ and videos (in Portuguese).','sobre-btn':'Open the app page','ft-sobre':'About the app'});
+Object.assign(LANG.ko,{'sobre-t':'앱 소개','sobre-s':'SorteMax 소개 페이지: 기능·자주 묻는 질문·영상(포르투갈어).','sobre-btn':'앱 소개 페이지 열기','ft-sobre':'앱 소개'});
+Object.assign(LANG.zh,{'sobre-t':'关于本应用','sobre-s':'SorteMax 介绍页：功能、常见问题和视频（葡萄牙语）。','sobre-btn':'打开应用介绍页','ft-sobre':'关于本应用'});
+(function(){var twa=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{twa=twa||!!sessionStorage.getItem('sm_twa');}catch(e){}if(!twa)return;document.addEventListener('DOMContentLoaded',function(){['sobreLink','ftSobre'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=a.href.replace('src=sortemax-mais','src=sortemax-app');});});})(); // 소개 페이지 꼬리표: 웹 sortemax-mais / Play 앱 sortemax-app [기획부 1205]
 var curLang='pt';
 function t(k,v){var s=(LANG[curLang]&&LANG[curLang][k]);if(s===undefined)s=LANG.pt[k];if(s===undefined)return k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
 function applyLang(lang){
@@ -1211,7 +1217,7 @@ function kitInit(){
       showTab:function(t){if(t==='p-vir'){openVir();return;}var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 아이폰 안내는 SorteMax 설치 배너가 이미 띄움 → 배너 버튼이 부품의 그림 안내를 엶
   // Mais(Contato) 탭 = 공용 틀. 앱이 주는 것은 이름·링크·초대글뿐 [1128]
   DuriupKit.mountMais({mount:'#dkMais',shareUrl:SHARE_URL,shareQr:'icons/qr-baixar.svg',shareText:shareText,shareTitle:'SorteMax Mega',
-    notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[{icon:'ℹ️',href:'https://duriup.com.br/apps/sortemax/?utm_source=sortemax&utm_medium=app',label:{pt:'Sobre o SorteMax',es:'Sobre SorteMax',en:'About SorteMax',ko:'SorteMax 소개',zh:'关于 SorteMax'},sub:{pt:'Página do app: recursos, perguntas e vídeos',es:'Página de la app: funciones, preguntas y videos',en:'App page: features, FAQ and videos',ko:'앱 소개 페이지: 기능·자주 묻는 질문·영상',zh:'应用介绍页：功能、常见问题和视频'}}],
+    notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[],
     toast:function(m,long){(long?toastLong:toast)(m);}});
 }
 function tabInit(){

@@ -9,10 +9,10 @@
 - 앱 폴더 `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax`. 우편함 `D:\ZZ-Local\DuriupGrp\_교환\SorteMax\`, 공용 `D:\ZZ-Local\DuriupGrp\AppDev\_공용\`.
 
 ## 지금 상태
-- 웹앱 v2.5.3 운영 중(sw 캐시 v38). 결과는 자동 갱신(최근 3093회).
+- 웹앱 v2.5.4 운영 중(sw 캐시 v39). 결과는 자동 갱신(최근 3093회).
   - 뒤로 가기 = 전 단계(kit 1.3 nav). 공용 부품 `kit/duriup-kit.js`(1.3.2, 의견·새 소식 보내기 12초 시간 제한, 꼬리표 tiktok·kwai): 탭마다 서로 광고 띠·앱 더 보기·의견 보내기·아이폰 그림 안내, 맨 끝 탭 Mais = kit `mountMais`. GA 는 kit `DuriupKit.stats`(head, defer 없음)·꼬리표 `?src=`. 의견 WhatsApp 번호는 kit 기본값 한 곳 — 앱 설정에 넣지 않음.
   - **Especial Mega da Virada**(앱 안 패널 `p-vir`, 입구 = 첫 화면(Gerador 탭) 다음 추첨 상자 아래 금색 띠, 주소 `?tab=vir`) [KIL 1204]: 역대 Virada(2008~, 31/12 또는 1/1 추첨) 결과로만 만드는 생성기 3방식(Quentes·Perfil·Só números da Virada)과 추첨기 애니메이션, Raio-X·전체 목록. 회차 표는 `index.html` 의 `/*VIRADA:START*/…/*VIRADA:END*/` = `scripts/build-virada-data.mjs` 가 `data/detalhes.json` 에서 만든다. **새 Virada 결과가 나오면(1/1) 이 스크립트를 돌리고 sw 를 올린다.** "cada sorteio é independente·당첨 약속 아님" 문구를 지킨다.
-  - 앱 소개 페이지 https://duriup.com.br/apps/sortemax/ (게시·본문은 홍보실) [1205]: Mais 탭 앱 고유 칸(2번) "Sobre o SorteMax" = mountMais `settings` 의 href.
+  - 앱 소개 페이지 https://duriup.com.br/apps/sortemax/ (게시·본문은 홍보실) [1205]: 앱 안에만 링크 — Mais 탭 맨 아래 "Sobre o app" 카드(#sobreLink)·바닥글 "Sobre o app"(#ftSobre). 꼬리표 웹 `?src=sortemax-mais`, Play 앱(TWA) `sortemax-app`. 자체광고.json 의 이 앱 url 은 앱 주소 그대로 [기획부 1205 고침].
   - Mega da Virada 볼량·확률 페이지 `/bolao/`·`/probabilidade/` = `scripts/build-virada.mjs`. 회차별 결과 페이지 `/resultado/`.
 - Android 앱(TWA): 1.0.1(versionCode 2, minSdk 24) 비공개 테스트(Alpha) 게시(테스터 14명, 국가 브라질·대한민국). 참여 링크 https://play.google.com/apps/testing/br.com.duriup.sortemax. 데이터 보안에 이메일 주소(선택)를 더한 변경 1개가 검토 제출 대기. 1.0.2(vc3, 앱 바로가기) 11/21 검토 제출.
 - Play 2차 비공개 테스트: "추가 테스트 필요" → 빠르면 12/4 재신청. 기록 `_로컬\Play제출\2차테스트-기록.md`.
