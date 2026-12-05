@@ -275,7 +275,11 @@ footer .warn{color:var(--t3)}
 .opt-grid.three{grid-template-columns:repeat(3,1fr)}
 .opt{min-height:50px;border-radius:14px;background:var(--surf2);border:1.5px solid var(--bd);color:var(--t1);font-size:.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:var(--tf)}
 .opt.on{border-color:var(--green);background:var(--greenT);color:var(--green)}
-.toast{position:fixed;left:50%;bottom:calc(84px + var(--sab));transform:translate(-50%,20px);background:var(--t1);color:var(--bg);font-size:.84rem;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:all .25s;z-index:3000;max-width:90vw;text-align:center}
+/* 서로 광고 띠: 모든 탭에서 탭바 바로 위에 늘 보이게 [KIL 1205] */
+#dkStrip{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--tabh,64px);width:100%;max-width:480px;padding:0 10px 6px;z-index:999;pointer-events:none}
+#dkStrip .dk-strip{margin:0;background:var(--bg2);box-shadow:0 -4px 18px rgba(0,0,0,.12);pointer-events:auto}
+.wrap{padding-bottom:calc(var(--tabh,64px) + var(--striph,0px) + 24px)}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabh,64px) + var(--striph,0px) + 10px);transform:translate(-50%,20px);background:var(--t1);color:var(--bg);font-size:.84rem;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:all .25s;z-index:3000;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .alert{display:flex;align-items:flex-start;gap:10px;border-radius:16px;padding:12px 14px;border:1.5px solid var(--gold);background:var(--goldT);color:var(--t1)}
 .alert.err{border-color:var(--red);background:var(--redT)}
@@ -549,6 +553,7 @@ footer .warn{color:var(--t3)}
       <p class="notify-done" data-i="nt-done">✅ Pronto! Vamos te avisar das novidades.</p>
     </div>
   </div>
+  <div id="dkStrip"></div>
   <nav class="tabs">
     <button class="tab on" data-t="p-gen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38"/></svg><span data-i="tab-gen">Gerador</span></button>
     <button class="tab" data-t="p-fech"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg><span data-i="tab-fech">Fechamento</span></button>
@@ -707,7 +712,6 @@ footer .warn{color:var(--t3)}
       </div>
       <p class="vir-note" data-i="vir-note">--</p>
     </div>
-    <div id="dkStrip"></div>
   </main>
   <footer>
     <p>&copy; 2026 SorteMax Mega · <span id="ftVer">v0</span></p>
@@ -764,7 +768,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.4';
+var APP_VERSION='2.5.5';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1207,6 +1211,10 @@ var HOUSE_FALLBACK=[
  {id:'yt-sogno',live:true,name:"Sogno d'Argento",url:'https://www.youtube.com/@sognodargento',icon:'https://yt3.ggpht.com/YJG6FUluNtYyUiEe6lu3ceB7Sw0NM9IWGizTJePffpjFCkbCMTJQi2Dl6_mvqUMd-9IKGGfW7A=s600-c-k-c0x00ffffff-no-rj-rp-mo',line:{pt:'Música italiana vintage dos anos 60',es:'Música italiana vintage de los años 60',en:'Vintage 1960s Italian music',ko:'60년대 이탈리아 옛 노래',zh:'60年代意大利复古音乐'}},
  {id:'yt-cine',live:true,name:'Cinema Ballad (YouTube)',url:'https://www.youtube.com/@CinemaBallad',icon:'/icons/cinema-ballad.jpg',line:{pt:'Trilhas sonoras do cinema',es:'Bandas sonoras del cine',en:'Movie soundtracks',ko:'영화 음악',zh:'电影原声'}}
 ];
+// 띠·탭바 높이를 재서 본문 아래 여백·토스트 자리를 맞춘다 [KIL 1205]
+function sizeStrip(){var t=document.querySelector('.tabs'),d=document.getElementById('dkStrip');if(!t||!d)return;var r=document.documentElement.style;r.setProperty('--tabh',t.offsetHeight+'px');r.setProperty('--striph',d.offsetHeight+'px');}
+window.addEventListener('resize',sizeStrip);window.addEventListener('load',sizeStrip);
+if(window.ResizeObserver)try{new ResizeObserver(sizeStrip).observe(document.getElementById('dkStrip'));new ResizeObserver(sizeStrip).observe(document.querySelector('.tabs'));}catch(e){}
 function kitInit(){
   if(!window.DuriupKit)return;
   DuriupKit.init({app:'sortemax',appName:'SorteMax',lang:function(){return curLang;},track:track,
