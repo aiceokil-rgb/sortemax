@@ -768,7 +768,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.6';
+var APP_VERSION='2.5.7';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1280,7 +1280,7 @@ function loadDB(manual){
   // 2) Caixa 공식 서버(브라질 접속에서 가장 최신)
   var pCaixa=fetchJSON(CAIXA_API,9000).then(function(d){takeLatest(fromCaixa(d),'caixa');});
   Promise.all([pFile.then(function(){return true;},function(){return false;}),pCaixa.then(function(){return true;},function(){return false;})]).then(function(r){
-    return fillGaps().then(function(){return r;});
+    return fetchNext().then(fillGaps).then(function(){return r;});
   }).then(function(r){
     loading=false;
     ST.netOk=r[0]||r[1];
@@ -1288,6 +1288,12 @@ function loadDB(manual){
     if(ST.netOk)saveCache();
     renderAll();
   });
+}
+// 추첨 시각이 지났는데 결과가 그대로면 다음 회차를 Caixa 회차별 주소에서 직접 받음 — Caixa "최신" 주소·결과 파일이 몇 시간 늦을 때가 있다 [KIL 1206, 3095회 실측]
+function fetchNext(){
+  var l=ST.latest;if(!l||!l.proximo||!isOverdue(l))return Promise.resolve();
+  var n=l.proximo.concurso||l.concurso+1;
+  return fetchJSON(CAIXA_API+'/'+n,9000).then(function(d){var x=fromCaixa(d);if(x.concurso===n)takeLatest(x,'caixa');},function(){});
 }
 // 결과 파일보다 Caixa 가 더 최신이면 사이 회차를 Caixa 에서 채움
 function fillGaps(){

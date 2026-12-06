@@ -9,7 +9,7 @@
 - 앱 폴더 `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax`. 우편함 `D:\ZZ-Local\DuriupGrp\_교환\SorteMax\`, 공용 `D:\ZZ-Local\DuriupGrp\AppDev\_공용\`.
 
 ## 지금 상태
-- 웹앱 v2.5.6 운영 중(sw 캐시 v41). 결과는 자동 갱신(최근 3093회).
+- 웹앱 v2.5.7 운영 중(sw 캐시 v42). 결과는 자동 갱신(최근 3095회). 봇은 GitHub 에서 Caixa·guidi 가 막혀(403) heroku 로 받는다 — heroku 가 늦으면 앱이 추첨 시각 지난 뒤 Caixa 회차별 주소에서 다음 회차를 직접 받는다(`fetchNext`) [1206].
   - 뒤로 가기 = 전 단계(kit 1.3 nav). 공용 부품 `kit/duriup-kit.js`(1.3.3, 처음 꼬리표 `DuriupKit.src()`, 의견·새 소식 보내기 12초 시간 제한, 꼬리표 tiktok·kwai): 서로 광고 띠(모든 탭에서 탭바 바로 위에 고정 `#dkStrip`, 높이는 `sizeStrip()` 이 재서 본문 아래 여백·토스트 자리를 맞춤 [KIL 1205])·앱 더 보기·의견 보내기·아이폰 그림 안내, 맨 끝 탭 Mais = kit `mountMais`. GA 는 kit `DuriupKit.stats`(head, defer 없음)·꼬리표 `?src=`. 의견 WhatsApp 번호는 kit 기본값 한 곳 — 앱 설정에 넣지 않음.
   - **Especial Mega da Virada**(앱 안 패널 `p-vir`, 입구 = 첫 화면(Gerador 탭) 다음 추첨 상자 아래 금색 띠, 주소 `?tab=vir`) [KIL 1204]: 역대 Virada(2008~, 31/12 또는 1/1 추첨) 결과로만 만드는 생성기 3방식(Quentes·Perfil·Só números da Virada)과 추첨기 애니메이션, Raio-X·전체 목록. 회차 표는 `index.html` 의 `/*VIRADA:START*/…/*VIRADA:END*/` = `scripts/build-virada-data.mjs` 가 `data/detalhes.json` 에서 만든다. **새 Virada 결과가 나오면(1/1) 이 스크립트를 돌리고 sw 를 올린다.** "cada sorteio é independente·당첨 약속 아님" 문구를 지킨다.
   - 앱 소개 페이지 https://duriup.com.br/apps/sortemax/ (게시·본문은 홍보실) [1205]: 앱 안에만 링크 — Mais 탭 맨 아래 "Sobre o app" 카드(#sobreLink)·바닥글 "Sobre o app"(#ftSobre). 꼬리표 웹 `?src=sortemax-mais`, Play 앱(TWA) `sortemax-app`. 자체광고.json 의 이 앱 url 은 앱 주소 그대로 [기획부 1205 고침].
