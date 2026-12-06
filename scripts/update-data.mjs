@@ -79,8 +79,16 @@ async function main() {
     hist.draws = {};
     for (const [k, v] of Object.entries(seed)) hist.draws[k] = v.map(Number).sort((a, b) => a - b);
   }
-  const latest = await fetchDraw(0);
+  let latest = await fetchDraw(0);
   console.log(`último concurso: ${latest.concurso} (${latest.data}) via ${latest.fonte}`);
+  // Caixa 의 "최신" 주소는 몇 시간 늦게 바뀔 때가 있다 — 회차별 주소에는 먼저 나오므로 다음 번호도 직접 물어본다 [KIL 1206, 3095회 실측]
+  for (let k = 0; k < 3; k++) {
+    try {
+      const nx = await fetchDraw(latest.concurso + 1);
+      console.log(`  concurso seguinte já publicado: ${nx.concurso} (${nx.data}) via ${nx.fonte}`);
+      latest = nx;
+    } catch { break; }
+  }
   const have = Object.keys(hist.draws).map(Number);
   const maxHave = have.length ? Math.max(...have) : 0;
   let added = 0, failed = [];
