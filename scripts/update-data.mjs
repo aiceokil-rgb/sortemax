@@ -87,7 +87,7 @@ async function main() {
       const nx = await fetchDraw(latest.concurso + 1);
       console.log(`  concurso seguinte já publicado: ${nx.concurso} (${nx.data}) via ${nx.fonte}`);
       latest = nx;
-    } catch { break; }
+    } catch (e) { console.log('  seguinte ainda não:', e.message); break; }
   }
   const have = Object.keys(hist.draws).map(Number);
   const maxHave = have.length ? Math.max(...have) : 0;
