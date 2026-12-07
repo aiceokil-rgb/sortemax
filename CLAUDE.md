@@ -100,7 +100,7 @@
 
 ## 공용 자원을 건드리는 것
 1. GitHub 저장소 https://github.com/aiceokil-rgb/sortemax (공개). 브랜치 main: 사이트 / android-build: 서명 없는 AAB / play-release: 서명한 AAB와 스토어 zip
-2. 결과 갱신 봇: `update-data.yml` 이 UTC 기준 하루 10회 `data/` 를 push 한다.
+2. 결과 갱신 봇: `update-data.yml` 이 UTC 기준 하루 10회 `data/` 를 push 한다. PC 예약 작업도 같은 일을 한다(아래).
 3. 도메인·DNS: duriup.com.br 는 Hostinger. CNAME `sortemax` → `aiceokil-rgb.github.io`(바꾸지 않는다).
 4. 이메일: contato@duriup.com.br 는 Hostinger 사서함, aiceokil@gmail.com 으로 사본 전달. 새 소식 알림 신청(Formspree, 받는 주소 info@mixmania.blog → aiceokil@gmail.com)은 Gmail 필터가 받은편지함을 건너뛰고 라벨 "SorteMax 알림신청"에 모은다. 이 메일들이 알림 명단 원본이니 지우지 않는다.
 5. 외부 데이터: Caixa API `servicebus2.caixa.gov.br/portaldeloterias/api/megasena`. 예비로 guidi·heroku 미러.
@@ -108,7 +108,7 @@
 7. 서명키 `sortemax-upload.jks` 와 비밀번호 안내 txt: `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax\_로컬\서명키\`(git 제외), 백업 Drive `확장프로그램/SorteMax`. 저장소에는 없다.
 8. Google Play Console: 개발자 계정 aiceokil@gmail.com, 패키지 `br.com.duriup.sortemax`.
 9. 다른 채널 폴더를 계속 읽는 곳은 없다(`icons/duriup-yt.png` 는 두리업 로고 사본).
-- API 키·토큰·Windows 예약 작업(결과 갱신용)은 없다. 코드·설정에 `D:\ZZ-Channel\…` 절대 경로도 없다.
+- API 키·토큰은 없다. Windows 예약 작업 "SorteMax-결과갱신"(매일 08:50·12:50·16:50·21:50·22:50·23:50 브라질 시각, `_로컬\예약esults-update.ps1`, 기록 `results-update.log`)이 PC 에서 같은 갱신 스크립트를 돌려 data·resultado 를 올린다(커밋 "dados: concurso N (PC)") — GitHub 봇은 Caixa 403 이라 heroku 가 멈추면 못 받음 [KIL 1207]. PC 가 꺼져 있으면 켜질 때 한 번 돈다. 코드·설정에 `D:\ZZ-Channel\…` 절대 경로도 없다.
 
 ## 채널 정보가 바뀔 때
 - 3채널(소노·시네·두리업) 이름·주제·로고가 바뀌면 같이 고친다: 앱 배너, 채널 목록(5개 언어), `/baixar/` 페이지, 공유 문구.
