@@ -16,6 +16,7 @@
   - Mega da Virada 볼량·확률 페이지 `/bolao/`·`/probabilidade/` = `scripts/build-virada.mjs`. 회차별 결과 페이지 `/resultado/`.
 - Android 앱(TWA): 1.0.1(versionCode 2, minSdk 24) 비공개 테스트(Alpha) 게시(테스터 14명, 국가 브라질·대한민국). 참여 링크 https://play.google.com/apps/testing/br.com.duriup.sortemax. 데이터 보안에 이메일 주소(선택)를 더한 변경 1개가 검토 제출 대기. 1.0.2(vc3, 앱 바로가기) 11/21 검토 제출.
 - Play 2차 비공개 테스트: "추가 테스트 필요" → 빠르면 12/4 재신청. 기록 `_로컬\Play제출\2차테스트-기록.md`.
+- Play 프로덕션 신청 가능 [1207]: Play 대시보드 3조건(비공개 테스트 게시·12명 이상 참여·14일 진행) 모두 충족, "프로덕션 신청" 버튼 열림. 신청은 KIL 결정 대기(아직 안 누름).
 - Play 개발자 계정 신원·전화·이메일 인증 끝. Play 앱 ID 4975761106023721567. 앱 설정·스토어 등록정보 저장(콘텐츠 등급 전체이용가·PEGI 3).
 
 ## 폴더 구조
