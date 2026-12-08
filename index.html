@@ -770,7 +770,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.10';
+var APP_VERSION='2.5.11';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1152,6 +1152,8 @@ function setApp(on){DKI_OFF=on;document.documentElement.classList.toggle('sm-app
 // 크롬은 앱이 안 깔렸을 때만 설치 신호를 준다 → 신호가 오면 "앱 있음" 표시를 지우고 띠를 다시 보임(앱을 지운 폰).
 // 듣기만 한다 — 신호를 막거나(preventDefault) 쓰는 것은 kit 한 곳 [KIL 1207 실측]
 window.addEventListener('beforeinstallprompt',function(){if(PLAY_LIVE||inTwa())return;try{localStorage.removeItem('sm_app');}catch(e){}if(DKI_OFF)setApp(false);});
+// 설치가 끝나면 바로 "앱 있음" — 열려 있던 크롬 화면·링크 화면에서도 띠·설치 줄을 거둔다 [KIL 1207 실측: 설치 뒤에도 "설치하기"가 남음]
+window.addEventListener('appinstalled',function(){try{localStorage.setItem('sm_app','pwa|'+Date.now());}catch(e){}setApp(true);});
 function pwaInit(){
   if(hasApp()){setApp(true);return;} // 앱이 있는 폰: 첫 화면 띠·Mais 설치 줄 숨김
   if((PLAY_LIVE||/[?&]play=1/.test(location.search))&&/Android/i.test(navigator.userAgent)){
