@@ -23,7 +23,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){try{var t=localStorage.getItem('sm_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
-<script src="/kit/duriup-kit.js?v=11"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=12"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -276,7 +276,6 @@ footer .warn{color:var(--t3)}
 .opt{min-height:50px;border-radius:14px;background:var(--surf2);border:1.5px solid var(--bd);color:var(--t1);font-size:.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:var(--tf)}
 .opt.on{border-color:var(--green);background:var(--greenT);color:var(--green)}
 /* 서로 광고 띠: 모든 탭에서 탭바 바로 위에 늘 보이게 [KIL 1205] */
-.sm-app .dk-l-inst{display:none} /* 앱이 있는 폰은 Mais 설치 줄 숨김 [KIL 1207] */
 #dkStrip{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--tabh,64px);width:100%;max-width:480px;padding:0 10px 6px;z-index:999;pointer-events:none}
 #dkStrip .dk-strip{margin:0;background:var(--bg2);box-shadow:0 -4px 18px rgba(0,0,0,.12);pointer-events:auto}
 .wrap{padding-bottom:calc(var(--tabh,64px) + var(--striph,0px) + 24px)}
@@ -770,7 +769,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.11';
+var APP_VERSION='2.5.12';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1136,28 +1135,13 @@ function settingsInit(){
 
 // [KIL 1103] Play 정식 공개 날 PLAY_LIVE 를 true 로 바꾸면 안드로이드(앱 밖, 옛 웹앱 포함)에 웹 설치 대신 Play 스토어 배너를 띄운다. ?play=1 로 미리 보기.
 var PLAY_LIVE=false,PLAY_URL='https://play.google.com/store/apps/details?id=br.com.duriup.sortemax&referrer=utm_source%3Dsite%26utm_medium%3Dbanner';
-// 설치는 공용 kit 1.4 가 맡는다(신호 받기·크롬으로 열기·아이폰 안내) — 앱은 설치 신호를 잡지 않는다 [기획부·KIL 1207]
-var DKI_OFF=false; // true 면 첫 화면 kit 설치 띠를 숨김(Play 앱 안·Play 공개 날 배너)
-function inTwa(){var t=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{if(t)sessionStorage.setItem('sm_twa','1');else t=!!sessionStorage.getItem('sm_twa');}catch(e){}return t;}
-// 이 폰에 앱(Play 앱 ?source=play · 웹 설치 ?source=pwa)이 있는지 — 아이콘으로 열 때 30일 표시를 남긴다.
-// 앱이 깔린 폰은 유튜브 등의 링크가 크롬 대신 앱으로 열리는데, 그 안에서는 kit 가 "설치됨"을 못 알아채 설치 띠가 떴다 [KIL 1207 실측]
-function hasApp(){
-  if(/[?&]dkenv=/.test(location.search))return false; // kit 견본 확인용 주소는 그대로
-  var q=location.search,st=false;try{st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){}
-  var k=(/[?&]source=play/.test(q)||inTwa())?'play':(/[?&]source=pwa/.test(q)||st)?'pwa':'';
-  try{if(k)localStorage.setItem('sm_app',k+'|'+Date.now());var v=(localStorage.getItem('sm_app')||'').split('|');return !!v[0]&&Date.now()-(+v[1]||0)<30*864e5;}catch(e){return !!k;}
-}
-// 설치 띠·Mais 설치 줄 켜고 끄기(kit 는 늘 #dkInstall 에 그리고, 앱은 hidden 으로만 가린다)
-function setApp(on){DKI_OFF=on;document.documentElement.classList.toggle('sm-app',on);var di=el('dkInstall');if(di)di.hidden=on||!document.querySelector('.tab.on[data-t="p-gen"]');}
-// 크롬은 앱이 안 깔렸을 때만 설치 신호를 준다 → 신호가 오면 "앱 있음" 표시를 지우고 띠를 다시 보임(앱을 지운 폰).
-// 듣기만 한다 — 신호를 막거나(preventDefault) 쓰는 것은 kit 한 곳 [KIL 1207 실측]
-window.addEventListener('beforeinstallprompt',function(){if(PLAY_LIVE||inTwa())return;try{localStorage.removeItem('sm_app');}catch(e){}if(DKI_OFF)setApp(false);});
-// 설치가 끝나면 바로 "앱 있음" — 열려 있던 크롬 화면·링크 화면에서도 띠·설치 줄을 거둔다 [KIL 1207 실측: 설치 뒤에도 "설치하기"가 남음]
-window.addEventListener('appinstalled',function(){try{localStorage.setItem('sm_app','pwa|'+Date.now());}catch(e){}setApp(true);});
+// 설치는 공용 kit 1.4.1 이 맡는다(신호 받기·크롬으로 열기·아이폰 안내·"설치됨" 판별·설치 중 안내) — 앱은 설치 신호를 듣지 않는다 [기획부·KIL 1207·1208]
+var DKI_OFF=false; // true 면 첫 화면 kit 설치 띠를 숨김(Play 공개 날 자체 Play 배너를 쓸 때만)
+function inTwa(){var t=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{if(t)sessionStorage.setItem('sm_twa','1');else t=!!sessionStorage.getItem('sm_twa');}catch(e){}return t;} // 소개 페이지 꼬리표(sortemax-app)용
 function pwaInit(){
-  if(hasApp()){setApp(true);return;} // 앱이 있는 폰: 첫 화면 띠·Mais 설치 줄 숨김
+  if(inTwa())return; // Play 앱 안: 설치 안내는 kit 가 playPackage 로 끔, Play 배너도 필요 없음
   if((PLAY_LIVE||/[?&]play=1/.test(location.search))&&/Android/i.test(navigator.userAgent)){
-    setApp(true);document.documentElement.classList.remove('sm-app');
+    DKI_OFF=true;var di=el('dkInstall');if(di)di.hidden=true;
     var pb=el('pwaBanner');
     pb.querySelector('[data-i="pwa-txt"]').setAttribute('data-i','play-txt');
     pb.querySelector('[data-i="pwa-txt2"]').setAttribute('data-i','play-txt2');
@@ -1223,9 +1207,11 @@ window.addEventListener('resize',sizeStrip);window.addEventListener('load',sizeS
 if(window.ResizeObserver)try{new ResizeObserver(sizeStrip).observe(document.getElementById('dkStrip'));new ResizeObserver(sizeStrip).observe(document.querySelector('.tabs'));}catch(e){}
 function kitInit(){
   if(!window.DuriupKit)return;
+  // 옛 "앱 있음" 표시(v2.5.9~2.5.11 의 sm_app)를 kit 칸으로 옮김 — 이미 설치한 폰이 링크 화면에서 띠를 다시 보지 않게 [본부·기획부 1208]
+  try{var v=localStorage.getItem('sm_app');if(v){localStorage.setItem('sm_dk_app',v);localStorage.removeItem('sm_app');}}catch(e){}
   DuriupKit.init({app:'sortemax',appName:'SorteMax',lang:function(){return curLang;},track:track,
     houseUrl:'/house-ads.json',houseFallback:HOUSE_FALLBACK,formUrl:NOTIFY_URL,email:'contato@duriup.com.br',
-    stripMount:'#dkStrip',storePrefix:'sm_dk_',iosGuide:false,installMount:'#dkInstall',icon:'icons/icon-192.png',
+    stripMount:'#dkStrip',storePrefix:'sm_dk_',installMount:'#dkInstall',icon:'icons/icon-192.png',appStart:'source=pwa',playPackage:'br.com.duriup.sortemax',
     // 뒤로 가기 = 바로 전 단계: 열린 창(회차 보기·설정·경고·kit 창)을 닫고, 없으면 전 탭으로 [KIL 1130]
     nav:{tab:(document.querySelector('.tab.on')||{dataset:{}}).dataset.t,overlays:['#modal','#setSheet','#warnModal'],
       showTab:function(t){if(t==='p-vir'){openVir();return;}var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 설치 띠·안내는 kit installMount
