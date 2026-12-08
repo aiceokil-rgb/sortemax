@@ -56,6 +56,7 @@ h1 .gr{background:linear-gradient(135deg,#00e676,#ffd54a);-webkit-background-cli
 .btn-main:active{transform:scale(.98)}
 .btn-ghost{background:rgba(255,255,255,.08);color:#f2f7f4;border:1px solid rgba(255,255,255,.2);min-height:50px;font-size:1rem}
 .meta{font-size:.76rem;color:#9dbfae;margin-top:4px}
+.txt-link{display:inline-block;padding:12px 4px;font-size:.88rem;color:#9dbfae;text-decoration:underline;text-underline-offset:3px}
 .phone{justify-self:center;width:250px;border-radius:34px;padding:9px;background:linear-gradient(160deg,#1b2b22,#0a130e);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08);transform:rotate(-3deg)}
 .phone img{display:block;width:100%;border-radius:26px}
 section{padding:34px 16px}
@@ -153,9 +154,9 @@ footer .ch img{width:28px;height:28px;border-radius:50%;background:#fff}
         <div class="chips"><span class="chip" data-i="c1">✓ Sem cadastro</span><span class="chip" data-i="c2">✓ Sem login</span><span class="chip" data-i="c3">✓ Leve: menos de 1 MB</span><span class="chip" data-i="c4">✓ Resultados oficiais</span></div>
         <div class="cta">
           <button class="btn btn-main" id="installBtn">📲 <span id="installTxt" data-i="install">Instalar grátis</span></button>
-          <a class="btn btn-ghost" href="/" id="openBtn" data-i="open">Abrir no navegador →</a>
+          <a class="txt-link" href="/" id="openBtn" data-i="open">Abrir no navegador →</a>
           <a class="btn btn-ghost" href="#" id="playAlt" style="display:none" target="_blank" rel="noopener" data-i="play-alt">Android: baixar na Google Play →</a>
-          <p class="meta"><span data-i="meta">Android · iPhone · Computador</span> · <span id="ver">v2.4</span></p>
+          <p class="meta"><span data-i="meta">Android · iPhone · Computador</span> · <span id="ver">v2.5.14</span></p>
         </div>
       </div>
       <div class="phone"><img src="img/tela-1.webp" alt="SorteMax" width="540" height="1169"></div>
@@ -297,28 +298,6 @@ footer .ch img{width:28px;height:28px;border-radius:50%;background:#fff}
   <p style="margin-top:8px"><a href="/privacidade/">Privacidade / Privacy</a> · <a href="/resultado/">Resultados da Mega-Sena</a></p>
   <p style="margin-top:8px">© 2026 SorteMax Mega · Duriup</p>
 </footer>
-<div class="ov" id="ovAndroid" role="dialog" aria-modal="true">
-  <div class="ov-box">
-    <div style="font-size:2.4rem">📲</div>
-    <h3 data-i="ov-t">Quase pronto!</h3>
-    <p data-i="ov-p">Toque no botão abaixo e depois em “Instalar”.</p>
-    <button class="btn btn-main" id="ovBtn"><span id="ovBtnTxt" data-i="ov-btn">Instalar agora</span></button>
-    <p id="ovFail" style="display:none;margin-top:12px" data-i="ov-fail">Se nada aparecer: toque no menu ⋮ do navegador (no alto, à direita) e escolha “Instalar app”.</p>
-    <button class="ov-close" data-close data-i="close">Fechar</button>
-  </div>
-</div>
-<div class="ov" id="ovIOS" role="dialog" aria-modal="true">
-  <div class="ov-box">
-    <h3 data-i="ios-t">Instalar no iPhone</h3>
-    <div class="ov-steps">
-      <div><span class="num">1</span><span data-i="ios-1">Toque em Compartilhar ⬆︎ (na barra de baixo)</span></div>
-      <div><span class="num">2</span><span data-i="ios-2">Escolha “Adicionar à Tela de Início”</span></div>
-      <div><span class="num">3</span><span data-i="ios-3">Toque em “Adicionar”</span></div>
-    </div>
-    <div class="ios-arrow">⬇︎</div>
-    <button class="ov-close" data-close data-i="close">Fechar</button>
-  </div>
-</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -460,7 +439,12 @@ q8:'Mega da Virada 也能用吗?',r8:'能。Mega da Virada 是规则一样的 Me
 q9:'保存的号码在哪里?',r9:'只在你的手机里。SorteMax 没有账号,也没有号码服务器。如果清除 App 数据或换手机,保存的号码不会跟着走。',
 'play-btn':'在 Google Play 下载','play-alt':'安卓:在 Google Play 下载 →','how-s-play':'安卓手机请从 Google Play 下载。iPhone 和电脑直接从网站安装 — 是同一个 App。','end-s-play':'完全免费:安卓用 Google Play,iPhone 和电脑直接从网站安装。',
 pl1:'点“在 Google Play 下载”',pl1s:'会打开 Google Play 上 SorteMax 的官方页面。',pl2:'点“安装”',pl2s:'下载很小,免费。',pl3:'完成!',pl3s:'从主屏幕打开 SorteMax,和其他 App 一样。'});
-var cur='pt',deferred=null,showSam=false;
+L.pt['install-ios']='Adicionar à Tela de Início';
+L.es['install-ios']='Agregar a pantalla de inicio';
+L.en['install-ios']='Add to Home Screen';
+L.ko['install-ios']='홈 화면에 추가';
+L.zh['install-ios']='添加到主屏幕';
+var cur='pt',showSam=false;
 var $=function(s){return document.querySelector(s);};
 var ua=navigator.userAgent||'';
 var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -470,7 +454,6 @@ var isSamsung=/SamsungBrowser/i.test(ua);
 var canInstallHere=isAndroid&&/Chrome\/\d/.test(ua)&&!/SamsungBrowser|OPR|MiuiBrowser|YaBrowser|Firefox|UCBrowser|HuaweiBrowser|HeyTapBrowser|; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua);
 var needsChrome=isAndroid&&!canInstallHere;
 var qs=new URLSearchParams(location.search);
-var CHROME_INTENT='intent://sortemax.duriup.com.br/baixar/?auto=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://sortemax.duriup.com.br/baixar/?semchrome=1')+';end';
 // [KIL 1103] Play 정식 공개 날 PLAY_LIVE 를 true 로 바꾸면 안드로이드는 웹 설치 대신 Google Play 로 보낸다(아이폰·컴퓨터는 웹 설치 그대로). ?play=1 로 미리 보기.
 var PLAY_LIVE=false,PLAY_URL='https://play.google.com/store/apps/details?id=br.com.duriup.sortemax&referrer=utm_source%3Dsite%26utm_medium%3Dbaixar';
 var playMode=PLAY_LIVE||qs.get('play')==='1',playAndroid=playMode&&isAndroid;
@@ -484,6 +467,7 @@ function setLang(l){
   document.querySelectorAll('.lang').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l);});
   document.title=tr('title');
   updBtn();
+  if(window.DuriupKit&&DuriupKit.relang)try{DuriupKit.relang();}catch(e){}
   try{localStorage.setItem('sm_lang',l);}catch(e){}
 }
 function toast(m){var x=$('#toast');x.textContent=m;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){x.classList.remove('on');},3200);}
@@ -494,52 +478,35 @@ function showOS(os){
   $('#qrBox').style.display=os==='pc'?'flex':'none';
   $('#samBox').classList.toggle('on',!playMode&&os==='android'&&(isSamsung||showSam));
 }
+function hasApp(){return standalone||(window.DuriupKit&&DuriupKit.hasApp&&DuriupKit.hasApp());}
 function updBtn(){
-  var t=standalone?tr('installed'):playAndroid?tr('play-btn'):tr('install');
+  var t=hasApp()?tr('installed'):playAndroid?tr('play-btn'):isIOS?tr('install-ios'):tr('install');
   document.querySelectorAll('#installTxt,.instTxt').forEach(function(e){e.textContent=t;});
 }
 function ga(n,p){if(typeof gtag==='function')gtag('event',n,p||{});}
-function openOv(id){document.getElementById(id).classList.add('on');}
-function androidOverlay(){
-  openOv('ovAndroid');
-  var t0=Date.now();
-  (function wait(){
-    if(deferred){$('#ovBtnTxt').textContent=tr('ov-btn');return;}
-    if(Date.now()-t0>6000){$('#ovFail').style.display='block';$('#ovBtnTxt').textContent=tr('ov-btn');return;}
-    $('#ovBtnTxt').textContent=tr('ov-wait');setTimeout(wait,300);
-  })();
-}
+// 설치 = 공용 kit 설치 창 [기획부 1208]: 앱 첫 화면 띠와 같은 판별·문구(크롬 신호→설치 창 / 인앱·유튜브→크롬으로 / 아이폰 안내 / 이미 설치).
+// 친구 QR 은 늘 이 페이지로 오므로 kit 를 고치면 여기도 같이 바뀐다.
 function install(){
-  if(standalone){location.href='/';return;}
+  if(hasApp()){location.href='/';return;}
   if(playAndroid){ga('play_click',{from:'baixar'});location.href=PLAY_URL;return;}
-  // 크롬이 아닌 안드로이드 브라우저: 버튼 한 번으로 크롬을 열어 설치 화면으로
-  if(needsChrome){ga('install_open_chrome',{ua:isSamsung?'samsung':'other'});location.href=CHROME_INTENT;return;}
-  if(isIOS){openOv('ovIOS');ga('install_ios_guide');return;}
-  if(deferred){deferred.prompt();deferred.userChoice.then(function(r){if(typeof gtag==='function')gtag('event',r.outcome==='accepted'?'pwa_install':'pwa_install_dismiss',{from:'baixar'});deferred=null;});return;}
-  if(canInstallHere){androidOverlay();return;}
-  // 자동 설치를 못 쓰는 브라우저: 해당 기기 순서를 보여줌
-  showOS(isIOS?'ios':isAndroid?'android':'pc');
-  document.getElementById('instalar').scrollIntoView({behavior:'smooth'});
-  toast(isIOS?tr('ios-hint'):isSamsung?tr('sam-hint'):tr('see-steps'));
-  if(typeof gtag==='function')gtag('event','install_steps',{os:isIOS?'ios':isAndroid?'android':'pc'});
+  DuriupKit.openInstall('baixar');
 }
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
-$('#ovBtn').onclick=function(){if(!deferred){$('#ovFail').style.display='block';return;}deferred.prompt();deferred.userChoice.then(function(r){ga(r.outcome==='accepted'?'pwa_install':'pwa_install_dismiss',{from:'baixar_auto'});deferred=null;if(r.outcome==='accepted')document.getElementById('ovAndroid').classList.remove('on');});};
-document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){b.closest('.ov').classList.remove('on');};});
-document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('on');});});
-window.addEventListener('appinstalled',function(){standalone=true;updBtn();});
 document.querySelectorAll('.lang').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang);};});
 document.querySelectorAll('.st-tab').forEach(function(b){b.onclick=function(){showOS(b.dataset.os);};});
 $('#installBtn').onclick=install;$('#installBtn2').onclick=install;
+try{var ov=localStorage.getItem('sm_app');if(ov){localStorage.setItem('sm_dk_app',ov);localStorage.removeItem('sm_app');}}catch(e){}
+DuriupKit.init({app:'sortemax',appName:'SorteMax',lang:function(){return cur;},track:function(n,p){ga(n,Object.assign({page:'baixar'},p||{}));},
+  storePrefix:'sm_dk_',icon:'/icons/icon-192.png',appStart:'source=pwa',playPackage:'br.com.duriup.sortemax',
+  iosGuide:false,nav:false,houseUrl:''}); // 띠·광고·뒤로 가기는 앱에만, 여기는 설치 창만
+window.addEventListener('appinstalled',function(){setTimeout(updBtn,50);});
 var saved=null;try{saved=localStorage.getItem('sm_lang');}catch(e){}
 var nav=(navigator.language||'pt').slice(0,2).toLowerCase();
 setLang(saved||(L[nav]?nav:'pt'));
 showOS(isIOS?'ios':isAndroid?'android':'pc');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 // 크롬으로 넘어온 경우 바로 설치 안내, 크롬이 없어 돌아온 경우 홈 화면 추가 안내
-if(!standalone&&!playAndroid&&qs.get('auto')==='1'&&canInstallHere)androidOverlay();
 if(!playAndroid&&qs.get('semchrome')==='1'){showSam=true;showOS('android');setTimeout(function(){$('#samBox').scrollIntoView({behavior:'smooth',block:'center'});toast(tr('nochrome'));},300);}
-if(qs.get('ios')==='1'&&isIOS&&!standalone)openOv('ovIOS');
+if(qs.get('ios')==='1'&&isIOS&&!hasApp())DuriupKit.openInstall('baixar_ios');
 </script>
 </body>
 </html>
