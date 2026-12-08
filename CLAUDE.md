@@ -9,7 +9,7 @@
 - 앱 폴더 `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax`. 우편함 `D:\ZZ-Local\DuriupGrp\_교환\SorteMax\`, 공용 `D:\ZZ-Local\DuriupGrp\AppDev\_공용\`.
 
 ## 지금 상태
-- 웹앱 v2.5.13 운영 중(sw 캐시 v48). 결과는 자동 갱신(최근 3095회). 봇은 GitHub 에서 Caixa·guidi 가 막혀(403) heroku 로 받는다 — heroku 가 늦으면 앱이 추첨 시각 지난 뒤 Caixa 회차별 주소에서 다음 회차를 직접 받는다(`fetchNext`) [1206].
+- 웹앱 v2.5.14 운영 중(sw 캐시 v49). 결과는 자동 갱신(최근 3095회). 봇은 GitHub 에서 Caixa·guidi 가 막혀(403) heroku 로 받는다 — heroku 가 늦으면 앱이 추첨 시각 지난 뒤 Caixa 회차별 주소에서 다음 회차를 직접 받는다(`fetchNext`) [1206].
   - 뒤로 가기 = 전 단계(kit 1.3 nav). 공용 부품 `kit/duriup-kit.js`(1.4.3 [기획부·KIL 1207·1208, 1.4.3 = 처음 주소 잡기·창 닫기·44px·yt- 꼬리표 video] — 설치는 모두 kit: 첫 화면 띠 `#dkInstall`(installMount, Gerador 탭에서만 — 다른 탭은 앱이 hidden), "설치됨" 판별·설치 중 안내도 kit(init `appStart:'source=pwa'`·`playPackage`, 표시 `sm_dk_app` 30일 — 옛 `sm_app` 은 kitInit 앞에서 옮김), Mais 줄 목록(설치·언어·테마·앱 소개 aboutUrl·처리방침). 앱은 beforeinstallprompt·appinstalled 를 듣지 않는다. `#pwaBanner` 는 PLAY_LIVE 날 Play 배너로만(그날 `DKI_OFF` 로 kit 띠 숨김, kit `storeUrl` 로 바꿀지는 KIL·기획부). 처음 꼬리표 `DuriupKit.src()`, 의견·새 소식 보내기 12초 시간 제한, 꼬리표 tiktok·kwai): 서로 광고 띠(모든 탭에서 탭바 바로 위에 고정 `#dkStrip`, 높이는 `sizeStrip()` 이 재서 본문 아래 여백·토스트 자리를 맞춤 [KIL 1205])·앱 더 보기·의견 보내기·아이폰 그림 안내, 맨 끝 탭 Mais = kit `mountMais`. GA 는 kit `DuriupKit.stats`(head, defer 없음)·꼬리표 `?src=`. 의견 WhatsApp 번호는 kit 기본값 한 곳 — 앱 설정에 넣지 않음.
   - **Especial Mega da Virada**(앱 안 패널 `p-vir`, 입구 = 첫 화면(Gerador 탭) 다음 추첨 상자 아래 금색 띠, 주소 `?tab=vir`) [KIL 1204]: 역대 Virada(2008~, 31/12 또는 1/1 추첨) 결과로만 만드는 생성기 3방식(Quentes·Perfil·Só números da Virada)과 추첨기 애니메이션, Raio-X·전체 목록. 회차 표는 `index.html` 의 `/*VIRADA:START*/…/*VIRADA:END*/` = `scripts/build-virada-data.mjs` 가 `data/detalhes.json` 에서 만든다. **새 Virada 결과가 나오면(1/1) 이 스크립트를 돌리고 sw 를 올린다.** "cada sorteio é independente·당첨 약속 아님" 문구를 지킨다.
   - 앱 소개 페이지 https://duriup.com.br/apps/sortemax/ (게시·본문은 홍보실) [1205]: 앱 안에만 링크 — Mais 줄 "Sobre o app"(kit aboutUrl)·바닥글 "Sobre o app"(#ftSobre). 꼬리표 웹 `?src=sortemax-mais`, Play 앱(TWA) `sortemax-app`. 자체광고.json 의 이 앱 url 은 앱 주소 그대로 [기획부 1205 고침].
@@ -34,7 +34,8 @@
 - 로컬 확인: `python -m http.server 8080` → http://localhost:8080
 - 배포: 작업 전에 `git pull`(봇이 data 를 push 한다). 그다음 `git add -A && git commit -m "…" && git push` → 1~2분 뒤 Pages 에 반영.
 - 작업은 main 에 바로 반영한다. 브랜치로 올렸다면 main 에 합친 뒤 사이트 확인까지 한다.
-- 코드를 고쳐 올릴 때마다 `sw.js` 캐시 이름을 하나 올린다(v31 → v32…).
+- 코드를 고쳐 올릴 때마다 `sw.js` 캐시 이름을 하나 올린다(v31 → v32…). 앱 판(`APP_VERSION`)을 올리면 `baixar/index.html` 의 `#ver` 판 표시도 같이 [기획부 1208].
+- `/baixar/` 의 설치 단추 = kit 설치 창(`DuriupKit.openInstall`, init 은 설치 창만 — 띠·광고·뒤로 가기 없음). 자체 설치 창은 없다 [기획부 1208].
 - sw 는 `/`·`/index.html` 응답만 `/index.html` 로 저장한다(다른 페이지를 저장하면 오프라인 때 앱 대신 그 페이지가 뜸).
 - main 에 push 한 직후 다른 브랜치를 같이 push 하지 않는다(Pages 배포 실패). 배포가 실패하면 "pages build and deployment" 를 한 번 다시 돌린다.
 - 올린 뒤 1~2분 기다렸다가 사이트에서 바뀐 것이 보이는지 직접 확인하고 보고한다.
