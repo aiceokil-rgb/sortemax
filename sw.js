@@ -1,4 +1,4 @@
-const CACHE = 'sortemax-v44';
+const CACHE = 'sortemax-v45';
 const ASSETS = [
   '/',
   '/index.html',

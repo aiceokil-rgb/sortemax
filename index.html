@@ -770,7 +770,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.9';
+var APP_VERSION='2.5.10';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1147,10 +1147,15 @@ function hasApp(){
   var k=(/[?&]source=play/.test(q)||inTwa())?'play':(/[?&]source=pwa/.test(q)||st)?'pwa':'';
   try{if(k)localStorage.setItem('sm_app',k+'|'+Date.now());var v=(localStorage.getItem('sm_app')||'').split('|');return !!v[0]&&Date.now()-(+v[1]||0)<30*864e5;}catch(e){return !!k;}
 }
+// 설치 띠·Mais 설치 줄 켜고 끄기(kit 는 늘 #dkInstall 에 그리고, 앱은 hidden 으로만 가린다)
+function setApp(on){DKI_OFF=on;document.documentElement.classList.toggle('sm-app',on);var di=el('dkInstall');if(di)di.hidden=on||!document.querySelector('.tab.on[data-t="p-gen"]');}
+// 크롬은 앱이 안 깔렸을 때만 설치 신호를 준다 → 신호가 오면 "앱 있음" 표시를 지우고 띠를 다시 보임(앱을 지운 폰).
+// 듣기만 한다 — 신호를 막거나(preventDefault) 쓰는 것은 kit 한 곳 [KIL 1207 실측]
+window.addEventListener('beforeinstallprompt',function(){if(PLAY_LIVE||inTwa())return;try{localStorage.removeItem('sm_app');}catch(e){}if(DKI_OFF)setApp(false);});
 function pwaInit(){
-  if(hasApp()){DKI_OFF=true;document.documentElement.classList.add('sm-app');return;} // 앱이 있는 폰: 첫 화면 띠·Mais 설치 줄 숨김
+  if(hasApp()){setApp(true);return;} // 앱이 있는 폰: 첫 화면 띠·Mais 설치 줄 숨김
   if((PLAY_LIVE||/[?&]play=1/.test(location.search))&&/Android/i.test(navigator.userAgent)){
-    DKI_OFF=true;
+    setApp(true);document.documentElement.classList.remove('sm-app');
     var pb=el('pwaBanner');
     pb.querySelector('[data-i="pwa-txt"]').setAttribute('data-i','play-txt');
     pb.querySelector('[data-i="pwa-txt2"]').setAttribute('data-i','play-txt2');
@@ -1218,7 +1223,7 @@ function kitInit(){
   if(!window.DuriupKit)return;
   DuriupKit.init({app:'sortemax',appName:'SorteMax',lang:function(){return curLang;},track:track,
     houseUrl:'/house-ads.json',houseFallback:HOUSE_FALLBACK,formUrl:NOTIFY_URL,email:'contato@duriup.com.br',
-    stripMount:'#dkStrip',storePrefix:'sm_dk_',iosGuide:false,installMount:DKI_OFF?null:'#dkInstall',icon:'icons/icon-192.png',
+    stripMount:'#dkStrip',storePrefix:'sm_dk_',iosGuide:false,installMount:'#dkInstall',icon:'icons/icon-192.png',
     // 뒤로 가기 = 바로 전 단계: 열린 창(회차 보기·설정·경고·kit 창)을 닫고, 없으면 전 탭으로 [KIL 1130]
     nav:{tab:(document.querySelector('.tab.on')||{dataset:{}}).dataset.t,overlays:['#modal','#setSheet','#warnModal'],
       showTab:function(t){if(t==='p-vir'){openVir();return;}var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 설치 띠·안내는 kit installMount
