@@ -276,6 +276,7 @@ footer .warn{color:var(--t3)}
 .opt{min-height:50px;border-radius:14px;background:var(--surf2);border:1.5px solid var(--bd);color:var(--t1);font-size:.9rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:var(--tf)}
 .opt.on{border-color:var(--green);background:var(--greenT);color:var(--green)}
 /* 서로 광고 띠: 모든 탭에서 탭바 바로 위에 늘 보이게 [KIL 1205] */
+.sm-app .dk-l-inst{display:none} /* 앱이 있는 폰은 Mais 설치 줄 숨김 [KIL 1207] */
 #dkStrip{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--tabh,64px);width:100%;max-width:480px;padding:0 10px 6px;z-index:999;pointer-events:none}
 #dkStrip .dk-strip{margin:0;background:var(--bg2);box-shadow:0 -4px 18px rgba(0,0,0,.12);pointer-events:auto}
 .wrap{padding-bottom:calc(var(--tabh,64px) + var(--striph,0px) + 24px)}
@@ -769,7 +770,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.8';
+var APP_VERSION='2.5.9';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1138,8 +1139,16 @@ var PLAY_LIVE=false,PLAY_URL='https://play.google.com/store/apps/details?id=br.c
 // 설치는 공용 kit 1.4 가 맡는다(신호 받기·크롬으로 열기·아이폰 안내) — 앱은 설치 신호를 잡지 않는다 [기획부·KIL 1207]
 var DKI_OFF=false; // true 면 첫 화면 kit 설치 띠를 숨김(Play 앱 안·Play 공개 날 배너)
 function inTwa(){var t=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{if(t)sessionStorage.setItem('sm_twa','1');else t=!!sessionStorage.getItem('sm_twa');}catch(e){}return t;}
+// 이 폰에 앱(Play 앱 ?source=play · 웹 설치 ?source=pwa)이 있는지 — 아이콘으로 열 때 30일 표시를 남긴다.
+// 앱이 깔린 폰은 유튜브 등의 링크가 크롬 대신 앱으로 열리는데, 그 안에서는 kit 가 "설치됨"을 못 알아채 설치 띠가 떴다 [KIL 1207 실측]
+function hasApp(){
+  if(/[?&]dkenv=/.test(location.search))return false; // kit 견본 확인용 주소는 그대로
+  var q=location.search,st=false;try{st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}catch(e){}
+  var k=(/[?&]source=play/.test(q)||inTwa())?'play':(/[?&]source=pwa/.test(q)||st)?'pwa':'';
+  try{if(k)localStorage.setItem('sm_app',k+'|'+Date.now());var v=(localStorage.getItem('sm_app')||'').split('|');return !!v[0]&&Date.now()-(+v[1]||0)<30*864e5;}catch(e){return !!k;}
+}
 function pwaInit(){
-  if(inTwa()){DKI_OFF=true;return;} // Play 앱 안에서는 설치 안내가 필요 없다
+  if(hasApp()){DKI_OFF=true;document.documentElement.classList.add('sm-app');return;} // 앱이 있는 폰: 첫 화면 띠·Mais 설치 줄 숨김
   if((PLAY_LIVE||/[?&]play=1/.test(location.search))&&/Android/i.test(navigator.userAgent)){
     DKI_OFF=true;
     var pb=el('pwaBanner');
