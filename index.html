@@ -23,7 +23,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){try{var t=localStorage.getItem('sm_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
-<script src="/kit/duriup-kit.js?v=10"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=11"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -493,7 +493,8 @@ footer .warn{color:var(--t3)}
     <div class="al-txt"><strong id="alTitle"></strong><span id="alMsg"></span></div>
     <button class="btn-s" id="alRetry" data-i="retry">Tentar de novo</button>
   </div>
-  <div class="pwa-banner" id="pwaBanner">
+  <div id="dkInstall"></div><!-- 설치 띠 = 공용 kit 1.4 installMount [기획부·KIL 1207] -->
+  <div class="pwa-banner" id="pwaBanner"><!-- PLAY_LIVE 날 "Google Play 에서 받기" 배너만 [KIL 1103] -->
     <p>📱 <strong data-i="pwa-txt">Instale o SorteMax</strong> <span data-i="pwa-txt2">na sua tela inicial!</span></p>
     <button class="btn-s" id="pwaBtnInstall" data-i="pwa-install">Instalar</button>
     <button class="btn-s" id="pwaBtnClose" aria-label="Fechar">✕</button>
@@ -671,7 +672,7 @@ footer .warn{color:var(--t3)}
         <div class="pag"><button class="btn-s" id="btnPrev" disabled data-i="btn-prev">Anterior</button><span class="pag-info" id="pagInfo">--</span><button class="btn-s" id="btnNext" disabled data-i="btn-next">Próximo</button></div>
       </div>
     </div>
-    <div class="panel" id="p-cont"><div id="dkMais"></div><div class="dk-m" style="margin-top:14px"><div class="dk-m-card"><h3 data-i="sobre-t">Sobre o app</h3><p class="dk-m-sub" data-i="sobre-s">Página do SorteMax: o que ele faz, perguntas frequentes e vídeos.</p><a class="dk-m-row" id="sobreLink" href="https://duriup.com.br/apps/sortemax/?src=sortemax-mais"><div class="dk-m-ic">ℹ️</div><div><strong data-i="sobre-btn">Abrir a página do app</strong><span>duriup.com.br/apps/sortemax</span></div><span class="dk-m-go">›</span></a></div></div></div><!-- Mais 탭 = 공용 부품 kit mountMais [1128] -->
+    <div class="panel" id="p-cont"><div id="dkMais"></div></div><!-- Mais 탭 = 공용 부품 kit mountMais [1128] -->
     <div class="panel" id="p-vir"><!-- Especial Mega da Virada [KIL 1204] — dados: bloco VIRADA (scripts/build-virada-data.mjs) -->
       <div class="vir-hero" id="virHero">
         <button class="vh-back" id="virBack" type="button" data-i="vir-back">← Voltar</button>
@@ -768,13 +769,13 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.7';
+var APP_VERSION='2.5.8';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
 var el=function(id){return document.getElementById(id);};
 var ST={draws:{},latest:null,state:null,netOk:false,hotNums:[],coldNums:[],wSel:[],sSel:[],hSel:[],page:{cur:1,per:10,tot:1},sync:'sync'};
-var genGames=[],wheelGames=[],deferredPrompt=null;
+var genGames=[],wheelGames=[];
 
 // ── 언어 ───────────────────────────────────────────────
 var LOCALE={pt:'pt-BR',es:'es-ES',en:'en-US',ko:'ko-KR',zh:'zh-CN'};
@@ -1134,11 +1135,13 @@ function settingsInit(){
 
 // [KIL 1103] Play 정식 공개 날 PLAY_LIVE 를 true 로 바꾸면 안드로이드(앱 밖, 옛 웹앱 포함)에 웹 설치 대신 Play 스토어 배너를 띄운다. ?play=1 로 미리 보기.
 var PLAY_LIVE=false,PLAY_URL='https://play.google.com/store/apps/details?id=br.com.duriup.sortemax&referrer=utm_source%3Dsite%26utm_medium%3Dbanner';
+// 설치는 공용 kit 1.4 가 맡는다(신호 받기·크롬으로 열기·아이폰 안내) — 앱은 설치 신호를 잡지 않는다 [기획부·KIL 1207]
+var DKI_OFF=false; // true 면 첫 화면 kit 설치 띠를 숨김(Play 앱 안·Play 공개 날 배너)
+function inTwa(){var t=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{if(t)sessionStorage.setItem('sm_twa','1');else t=!!sessionStorage.getItem('sm_twa');}catch(e){}return t;}
 function pwaInit(){
-  var inTwa=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);
-  try{if(inTwa)sessionStorage.setItem('sm_twa','1');else inTwa=!!sessionStorage.getItem('sm_twa');}catch(e){}
-  if(inTwa)return; // Play 앱 안에서는 설치 안내가 필요 없다
+  if(inTwa()){DKI_OFF=true;return;} // Play 앱 안에서는 설치 안내가 필요 없다
   if((PLAY_LIVE||/[?&]play=1/.test(location.search))&&/Android/i.test(navigator.userAgent)){
+    DKI_OFF=true;
     var pb=el('pwaBanner');
     pb.querySelector('[data-i="pwa-txt"]').setAttribute('data-i','play-txt');
     pb.querySelector('[data-i="pwa-txt2"]').setAttribute('data-i','play-txt2');
@@ -1147,19 +1150,6 @@ function pwaInit(){
     el('pwaBtnInstall').onclick=function(){track('play_banner_click');location.href=PLAY_URL;};
     el('pwaBtnClose').onclick=function(){pb.classList.remove('on');}; // [KIL 1103] 닫아도 기억하지 않는다 — 열 때마다 다시 뜬다
     pb.classList.add('on');
-    return;
-  }
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;el('pwaBanner').classList.add('on');});
-  el('pwaBtnInstall').onclick=function(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(function(r){if(r.outcome==='accepted')track('pwa_install');deferredPrompt=null;el('pwaBanner').classList.remove('on');});};
-  el('pwaBtnClose').onclick=function(){el('pwaBanner').classList.remove('on');try{localStorage.setItem('sm_pwa_hide',String(Date.now()));}catch(e){}};
-  // 크롬이 아닌 안드로이드(삼성 등)·아이폰: 설치 버튼 → 설치 페이지가 알아서 크롬을 열거나 아이폰 안내를 띄움
-  var ua=navigator.userAgent||'',standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-  var isIOS=/iPhone|iPad|iPod/.test(ua),isAndroid=/Android/i.test(ua);
-  var canHere=isAndroid&&/Chrome\/\d/.test(ua)&&!/SamsungBrowser|OPR|MiuiBrowser|YaBrowser|Firefox|UCBrowser|HuaweiBrowser|HeyTapBrowser|; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua);
-  var hid=0;try{hid=+localStorage.getItem('sm_pwa_hide')||0;}catch(e){}
-  if(!standalone&&Date.now()-hid>3*86400000&&(isIOS||(isAndroid&&!canHere))){
-    el('pwaBanner').classList.add('on');
-    el('pwaBtnInstall').onclick=function(){track('pwa_banner_click',{os:isIOS?'ios':'android'});if(isIOS&&window.DuriupKit){DuriupKit.openInstall('banner');return;}location.href=isIOS?'/baixar/?ios=1':'intent://sortemax.duriup.com.br/baixar/?auto=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://sortemax.duriup.com.br/baixar/?semchrome=1')+';end';};
   }
 }
 // 추첨 시각(브라질리아): 일요일 11h, 그 외 21h. 브라질은 서머타임 없음(UTC-3)
@@ -1219,17 +1209,21 @@ function kitInit(){
   if(!window.DuriupKit)return;
   DuriupKit.init({app:'sortemax',appName:'SorteMax',lang:function(){return curLang;},track:track,
     houseUrl:'/house-ads.json',houseFallback:HOUSE_FALLBACK,formUrl:NOTIFY_URL,email:'contato@duriup.com.br',
-    stripMount:'#dkStrip',storePrefix:'sm_dk_',iosGuide:false,
+    stripMount:'#dkStrip',storePrefix:'sm_dk_',iosGuide:false,installMount:DKI_OFF?null:'#dkInstall',icon:'icons/icon-192.png',
     // 뒤로 가기 = 바로 전 단계: 열린 창(회차 보기·설정·경고·kit 창)을 닫고, 없으면 전 탭으로 [KIL 1130]
     nav:{tab:(document.querySelector('.tab.on')||{dataset:{}}).dataset.t,overlays:['#modal','#setSheet','#warnModal'],
-      showTab:function(t){if(t==='p-vir'){openVir();return;}var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 아이폰 안내는 SorteMax 설치 배너가 이미 띄움 → 배너 버튼이 부품의 그림 안내를 엶
-  // Mais(Contato) 탭 = 공용 틀. 앱이 주는 것은 이름·링크·초대글뿐 [1128]
-  DuriupKit.mountMais({mount:'#dkMais',shareUrl:SHARE_URL,shareQr:'icons/qr-baixar.svg',shareText:shareText,shareTitle:'SorteMax Mega',
+      showTab:function(t){if(t==='p-vir'){openVir();return;}var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 설치 띠·안내는 kit installMount
+  // Mais 탭 = 공용 줄 목록(kit 1.4): 설치 → 이 앱(언어·테마) → 도움말(앱 소개·의견·문의) → 알리기 → Duriup → 바닥 [KIL 1207]
+  DuriupKit.mountMais({mount:'#dkMais',
+    lang:{onClick:function(){el('setSheet').classList.remove('hidden');}},
+    theme:{onClick:function(){el('setSheet').classList.remove('hidden');},value:function(){return t('theme-'+curTheme).replace(/^[^:：]*[:：]\s*/,'');}},
+    aboutUrl:'https://duriup.com.br/apps/sortemax/?src='+(inTwa()?'sortemax-app':'sortemax-mais'),privacyUrl:'privacidade/',
+    shareUrl:SHARE_URL,shareQr:'icons/qr-baixar.svg',shareText:shareText,shareTitle:'SorteMax Mega',
     notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[],
     toast:function(m,long){(long?toastLong:toast)(m);}});
 }
 function tabInit(){
-  document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');if(tg==='p-hist')renderHist();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
+  document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');var di=el('dkInstall');if(di)di.hidden=DKI_OFF||tg!=='p-gen';if(tg==='p-hist')renderHist();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
   // 앱 바로가기·링크로 탭 바로 열기: ?tab=gen|fech|sim|hist|res|cont [1121, Play 1.0.2 바로가기]
   try{var qtab=new URLSearchParams(location.search).get('tab');var qb=qtab&&document.querySelector('.tab[data-t="p-'+qtab.replace(/[^a-z]/g,'')+'"]');if(qb){qb.click();track('shortcut_open',{tab:qtab});}else if(qtab==='vir'){openVir();track('shortcut_open',{tab:qtab});}}catch(e){}
   el('dash').classList.toggle('on',!!document.querySelector('.tab.on[data-t="p-gen"]'));

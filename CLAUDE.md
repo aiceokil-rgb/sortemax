@@ -9,10 +9,10 @@
 - 앱 폴더 `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax`. 우편함 `D:\ZZ-Local\DuriupGrp\_교환\SorteMax\`, 공용 `D:\ZZ-Local\DuriupGrp\AppDev\_공용\`.
 
 ## 지금 상태
-- 웹앱 v2.5.7 운영 중(sw 캐시 v42). 결과는 자동 갱신(최근 3095회). 봇은 GitHub 에서 Caixa·guidi 가 막혀(403) heroku 로 받는다 — heroku 가 늦으면 앱이 추첨 시각 지난 뒤 Caixa 회차별 주소에서 다음 회차를 직접 받는다(`fetchNext`) [1206].
-  - 뒤로 가기 = 전 단계(kit 1.3 nav). 공용 부품 `kit/duriup-kit.js`(1.3.3, 처음 꼬리표 `DuriupKit.src()`, 의견·새 소식 보내기 12초 시간 제한, 꼬리표 tiktok·kwai): 서로 광고 띠(모든 탭에서 탭바 바로 위에 고정 `#dkStrip`, 높이는 `sizeStrip()` 이 재서 본문 아래 여백·토스트 자리를 맞춤 [KIL 1205])·앱 더 보기·의견 보내기·아이폰 그림 안내, 맨 끝 탭 Mais = kit `mountMais`. GA 는 kit `DuriupKit.stats`(head, defer 없음)·꼬리표 `?src=`. 의견 WhatsApp 번호는 kit 기본값 한 곳 — 앱 설정에 넣지 않음.
+- 웹앱 v2.5.8 운영 중(sw 캐시 v43). 결과는 자동 갱신(최근 3095회). 봇은 GitHub 에서 Caixa·guidi 가 막혀(403) heroku 로 받는다 — heroku 가 늦으면 앱이 추첨 시각 지난 뒤 Caixa 회차별 주소에서 다음 회차를 직접 받는다(`fetchNext`) [1206].
+  - 뒤로 가기 = 전 단계(kit 1.3 nav). 공용 부품 `kit/duriup-kit.js`(1.4.0 [기획부·KIL 1207] — 설치는 kit 가 맡음: 첫 화면 띠 `#dkInstall`(installMount, Gerador 탭에서만, Play 앱 안·PLAY_LIVE 날에는 `DKI_OFF`)·Mais 줄 목록(설치·언어·테마·앱 소개 aboutUrl·처리방침). 앱은 beforeinstallprompt 를 잡지 않는다. `#pwaBanner` 는 PLAY_LIVE 날 Play 배너로만. 처음 꼬리표 `DuriupKit.src()`, 의견·새 소식 보내기 12초 시간 제한, 꼬리표 tiktok·kwai): 서로 광고 띠(모든 탭에서 탭바 바로 위에 고정 `#dkStrip`, 높이는 `sizeStrip()` 이 재서 본문 아래 여백·토스트 자리를 맞춤 [KIL 1205])·앱 더 보기·의견 보내기·아이폰 그림 안내, 맨 끝 탭 Mais = kit `mountMais`. GA 는 kit `DuriupKit.stats`(head, defer 없음)·꼬리표 `?src=`. 의견 WhatsApp 번호는 kit 기본값 한 곳 — 앱 설정에 넣지 않음.
   - **Especial Mega da Virada**(앱 안 패널 `p-vir`, 입구 = 첫 화면(Gerador 탭) 다음 추첨 상자 아래 금색 띠, 주소 `?tab=vir`) [KIL 1204]: 역대 Virada(2008~, 31/12 또는 1/1 추첨) 결과로만 만드는 생성기 3방식(Quentes·Perfil·Só números da Virada)과 추첨기 애니메이션, Raio-X·전체 목록. 회차 표는 `index.html` 의 `/*VIRADA:START*/…/*VIRADA:END*/` = `scripts/build-virada-data.mjs` 가 `data/detalhes.json` 에서 만든다. **새 Virada 결과가 나오면(1/1) 이 스크립트를 돌리고 sw 를 올린다.** "cada sorteio é independente·당첨 약속 아님" 문구를 지킨다.
-  - 앱 소개 페이지 https://duriup.com.br/apps/sortemax/ (게시·본문은 홍보실) [1205]: 앱 안에만 링크 — Mais 탭 맨 아래 "Sobre o app" 카드(#sobreLink)·바닥글 "Sobre o app"(#ftSobre). 꼬리표 웹 `?src=sortemax-mais`, Play 앱(TWA) `sortemax-app`. 자체광고.json 의 이 앱 url 은 앱 주소 그대로 [기획부 1205 고침].
+  - 앱 소개 페이지 https://duriup.com.br/apps/sortemax/ (게시·본문은 홍보실) [1205]: 앱 안에만 링크 — Mais 줄 "Sobre o app"(kit aboutUrl)·바닥글 "Sobre o app"(#ftSobre). 꼬리표 웹 `?src=sortemax-mais`, Play 앱(TWA) `sortemax-app`. 자체광고.json 의 이 앱 url 은 앱 주소 그대로 [기획부 1205 고침].
   - Mega da Virada 볼량·확률 페이지 `/bolao/`·`/probabilidade/` = `scripts/build-virada.mjs`. 회차별 결과 페이지 `/resultado/`.
 - Android 앱(TWA): 1.0.1(versionCode 2, minSdk 24) 비공개 테스트(Alpha) 게시(테스터 14명, 국가 브라질·대한민국). 참여 링크 https://play.google.com/apps/testing/br.com.duriup.sortemax. 데이터 보안에 이메일 주소(선택)를 더한 변경 1개가 검토 제출 대기. 1.0.2(vc3, 앱 바로가기) 11/21 검토 제출.
 - Play 2차 비공개 테스트: "추가 테스트 필요" → 빠르면 12/4 재신청. 기록 `_로컬\Play제출\2차테스트-기록.md`.
@@ -108,7 +108,7 @@
 7. 서명키 `sortemax-upload.jks` 와 비밀번호 안내 txt: `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax\_로컬\서명키\`(git 제외), 백업 Drive `확장프로그램/SorteMax`. 저장소에는 없다.
 8. Google Play Console: 개발자 계정 aiceokil@gmail.com, 패키지 `br.com.duriup.sortemax`.
 9. 다른 채널 폴더를 계속 읽는 곳은 없다(`icons/duriup-yt.png` 는 두리업 로고 사본).
-- API 키·토큰은 없다. Windows 예약 작업 "SorteMax-결과갱신"(매일 08:50·12:50·16:50·21:50·22:50·23:50 브라질 시각, `_로컬\예약esults-update.ps1`, 기록 `results-update.log`)이 PC 에서 같은 갱신 스크립트를 돌려 data·resultado 를 올린다(커밋 "dados: concurso N (PC)") — GitHub 봇은 Caixa 403 이라 heroku 가 멈추면 못 받음 [KIL 1207]. PC 가 꺼져 있으면 켜질 때 한 번 돈다. 코드·설정에 `D:\ZZ-Channel\…` 절대 경로도 없다.
+- API 키·토큰은 없다. Windows 예약 작업 "SorteMax-결과갱신"(매일 08:50·12:50·16:50·21:50·22:50·23:50 브라질 시각, `_로컬\예약\results-update.ps1`, 기록 `results-update.log`)이 PC 에서 같은 갱신 스크립트를 돌려 data·resultado 를 올린다(커밋 "dados: concurso N (PC)") — GitHub 봇은 Caixa 403 이라 heroku 가 멈추면 못 받음 [KIL 1207]. PC 가 꺼져 있으면 켜질 때 한 번 돈다. 코드·설정에 `D:\ZZ-Channel\…` 절대 경로도 없다.
 
 ## 채널 정보가 바뀔 때
 - 3채널(소노·시네·두리업) 이름·주제·로고가 바뀌면 같이 고친다: 앱 배너, 채널 목록(5개 언어), `/baixar/` 페이지, 공유 문구.
