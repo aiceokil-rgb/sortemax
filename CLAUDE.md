@@ -14,10 +14,10 @@
   - **Especial Mega da Virada**(앱 안 패널 `p-vir`, 입구 = 첫 화면(Gerador 탭) 다음 추첨 상자 아래 금색 띠, 주소 `?tab=vir`) [KIL 1204]: 역대 Virada(2008~, 31/12 또는 1/1 추첨) 결과로만 만드는 생성기 3방식(Quentes·Perfil·Só números da Virada)과 추첨기 애니메이션, Raio-X·전체 목록. 회차 표는 `index.html` 의 `/*VIRADA:START*/…/*VIRADA:END*/` = `scripts/build-virada-data.mjs` 가 `data/detalhes.json` 에서 만든다. **새 Virada 결과가 나오면(1/1) 이 스크립트를 돌리고 sw 를 올린다.** "cada sorteio é independente·당첨 약속 아님" 문구를 지킨다.
   - 앱 소개 페이지 https://duriup.com.br/apps/sortemax/ (게시·본문은 홍보실) [1205]: 앱 안에만 링크 — Mais 줄 "Sobre o app"(kit aboutUrl)·바닥글 "Sobre o app"(#ftSobre). 꼬리표 웹 `?src=sortemax-mais`, Play 앱(TWA) `sortemax-app`. 자체광고.json 의 이 앱 url 은 앱 주소 그대로 [기획부 1205 고침].
   - Mega da Virada 볼량·확률 페이지 `/bolao/`·`/probabilidade/` = `scripts/build-virada.mjs`. 회차별 결과 페이지 `/resultado/`.
-- Android 앱(TWA): 1.0.1(versionCode 2, minSdk 24) 비공개 테스트(Alpha) 게시(테스터 14명, 국가 브라질·대한민국). 참여 링크 https://play.google.com/apps/testing/br.com.duriup.sortemax. 데이터 보안에 이메일 주소(선택)를 더한 변경 1개가 검토 제출 대기. 1.0.2(vc3, 앱 바로가기) 11/21 게시. 1.0.3(vc4, 테스트 기간 의견 반영 출시 노트) 12/8 검토 제출 [KIL 1208] → 12/8 오후 11:50 통과·비공개 테스트 게시(1209 점검 확인). 12/10 참여 숫자 확인 → 프로덕션 신청 답 초안.
+- Android 앱(TWA): 1.0.1(versionCode 2, minSdk 24) 비공개 테스트(Alpha) 게시(테스터 14명, 국가 브라질·대한민국). 참여 링크 https://play.google.com/apps/testing/br.com.duriup.sortemax. 데이터 보안에 이메일 주소(선택)를 더한 변경 1개가 검토 제출 대기. 1.0.2(vc3, 앱 바로가기) 11/21 게시. 1.0.3(vc4, 테스트 기간 의견 반영 출시 노트) 12/8 검토 제출 [KIL 1208] → 12/8 오후 11:50 통과·비공개 테스트 게시(1209 점검 확인). 12/10 프로덕션 재신청 제출(KIL ok, 답 원문 `_로컬\Play제출\프로덕션신청-답-1210.md`) — 결과 기다림(보통 7일 안, 메일).
 - Play 2차 비공개 테스트: "추가 테스트 필요" → 빠르면 12/4 재신청. 기록 `_로컬\Play제출\2차테스트-기록.md`.
   - 고칠 때마다 그날 그 기록의 "테스트 기간 의견 → 고친 것" 표에 한 줄(날짜·받은 의견(누가)·고친 것) — KIL·기획부·본부·홍보실과 상의해 고친 것도 의견이다. 재신청 때 이 표가 "의견 받아 반영" 근거 [KIL 1208]. 1.0.3 출시 노트 초안도 거기.
-- Play 프로덕션 신청 가능 [1207]: Play 대시보드 3조건(비공개 테스트 게시·12명 이상 참여·14일 진행) 모두 충족, "프로덕션 신청" 버튼 열림. 신청은 KIL 결정 대기(아직 안 누름).
+- Play 프로덕션 신청 가능 [1207]: Play 대시보드 3조건(비공개 테스트 게시·12명 이상 참여·14일 진행) 모두 충족, "프로덕션 신청" 버튼 열림. 12/10 재신청 제출, 결과 기다림.
 - Play 개발자 계정 신원·전화·이메일 인증 끝. Play 앱 ID 4975761106023721567. 앱 설정·스토어 등록정보 저장(콘텐츠 등급 전체이용가·PEGI 3).
 
 ## 폴더 구조
