@@ -39,6 +39,7 @@
 - `/baixar/` 의 설치 단추 = kit 설치 창(`DuriupKit.openInstall`, init 은 설치 창만 — 띠·광고·뒤로 가기 없음). 자체 설치 창은 없다 [기획부 1208].
 - sw 는 `/`·`/index.html` 응답만 `/index.html` 로 저장한다(다른 페이지를 저장하면 오프라인 때 앱 대신 그 페이지가 뜸).
 - main 에 push 한 직후 다른 브랜치를 같이 push 하지 않는다(Pages 배포 실패). 배포가 실패하면 "pages build and deployment" 를 한 번 다시 돌린다.
+- 실기기 시험에서 WhatsApp 으로 보낼 때(의견 보내기·초대 공유)는 두 폰의 KIL 계정끼리만 — 다른 연락처·그룹에는 보내지 않는다. 이름·방법은 `D:\ZZ-Channel\공용\폰-쓰는법.md` 끝 장 [KIL 1210].
 - 올린 뒤 1~2분 기다렸다가 사이트에서 바뀐 것이 보이는지 직접 확인하고 보고한다.
 - 결과 수동 갱신: Actions → "Atualizar resultados Mega-Sena" → Run workflow
 - 시각을 정해 두고 할 일은 방 안 예약 대신 윈도우 예약 작업 + 스크립트(`_로컬\예약\`) [KIL 1126].
