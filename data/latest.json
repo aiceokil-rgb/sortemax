@@ -1,13 +1,13 @@
 {
- "concurso": 3096,
- "data": "08/12/2026",
+ "concurso": 3097,
+ "data": "10/12/2026",
  "dezenas": [
-  28,
-  30,
-  36,
-  44,
-  53,
-  59
+  8,
+  12,
+  33,
+  37,
+  39,
+  60
  ],
  "acumulado": true,
  "rateio": [
@@ -18,20 +18,20 @@
   },
   {
    "faixa": "5 acertos",
-   "ganhadores": 15,
-   "premio": 50698.15
+   "ganhadores": 38,
+   "premio": 23349.62
   },
   {
    "faixa": "4 acertos",
-   "ganhadores": 1350,
-   "premio": 804.73
+   "ganhadores": 2382,
+   "premio": 532.13
   }
  ],
  "proximo": {
-  "concurso": 3097,
-  "data": "10/12/2026",
-  "estimativa": 7000000
+  "concurso": 3098,
+  "data": "13/12/2026",
+  "estimativa": 12000000
  },
  "fonte": "caixa",
- "verificadoEm": "2026-12-09T00:50:11.642Z"
+ "verificadoEm": "2026-12-11T00:50:07.628Z"
 }
