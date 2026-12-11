@@ -529,19 +529,6 @@ footer .warn{color:var(--t3)}
         <div class="mini-card"><span class="mini-lbl" data-i="lbl-beh">Comportamento</span><div class="mini-stats"><div><span data-i="lbl-oe">Par/Ímpar:</span><strong id="avgOE">--</strong></div><div><span data-i="lbl-sum">Soma ideal:</span><strong>150–220</strong></div></div></div>
       </div>
     </div>
-    <div class="card share-card" data-share>
-        <h3 data-i="sh-title">Indique o SorteMax para um amigo</h3>
-        <p class="sub" style="margin-bottom:4px" data-i="sh-sub">Para baixar o app, aponte a câmera do celular para o QR code:</p>
-        <img class="qr" src="icons/qr-baixar.svg" alt="QR code" width="168" height="168">
-        <a class="share-link" href="https://sortemax.duriup.com.br/baixar/" target="_blank" rel="noopener">sortemax.duriup.com.br/baixar</a>
-        <p class="sub" style="margin:12px 0 0" data-i="sh-or">Ou envie o convite pelo WhatsApp ou outro app. Esta é a mensagem que seu amigo vai receber:</p>
-        <div class="share-msg" data-share-msg></div>
-        <div class="share-acts">
-          <button class="btn-p" data-share-copy><span data-i="sh-copy">📋 Copiar convite</span></button>
-          <a class="btn-wa" data-share-wa href="#" target="_blank" rel="noopener"><span data-i="sh-wa">WhatsApp</span></a>
-          <button class="btn-s" style="min-height:46px" data-share-native><span data-i="sh-more">📤 Outros apps</span></button>
-        </div>
-      </div>
     <div class="card" data-notify>
       <h3 data-i="nt-title">🔔 Avisos de novidades</h3>
       <p class="sub" style="margin-bottom:0" data-i="nt-sub">Quer saber quando sair uma versão nova ou uma novidade do SorteMax? Deixe seu e-mail uma vez só.</p>
@@ -769,7 +756,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.15';
+var APP_VERSION='2.5.16';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -990,6 +977,11 @@ Object.assign(LANG.es,{'sobre-t':'Sobre la app','sobre-s':'Página de SorteMax: 
 Object.assign(LANG.en,{'sobre-t':'About the app','sobre-s':'SorteMax page: what it does, FAQ and videos (in Portuguese).','sobre-btn':'Open the app page','ft-sobre':'About the app'});
 Object.assign(LANG.ko,{'sobre-t':'앱 소개','sobre-s':'SorteMax 소개 페이지: 기능·자주 묻는 질문·영상(포르투갈어).','sobre-btn':'앱 소개 페이지 열기','ft-sobre':'앱 소개'});
 Object.assign(LANG.zh,{'sobre-t':'关于本应用','sobre-s':'SorteMax 介绍页：功能、常见问题和视频（葡萄牙语）。','sobre-btn':'打开应用介绍页','ft-sobre':'关于本应用'});
+Object.assign(LANG.pt,{'bell-on-t':'🔔 Lembrete ligado: aviso 1 hora antes do sorteio','bell-off-t':'🔕 Lembrete desligado'});
+Object.assign(LANG.es,{'bell-on-t':'🔔 Recordatorio activado: aviso 1 hora antes del sorteo','bell-off-t':'🔕 Recordatorio desactivado'});
+Object.assign(LANG.en,{'bell-on-t':'🔔 Reminder on: alert 1 hour before the draw','bell-off-t':'🔕 Reminder off'});
+Object.assign(LANG.ko,{'bell-on-t':'🔔 알림 켜짐: 추첨 1시간 전에 알려 드려요','bell-off-t':'🔕 알림 꺼짐'});
+Object.assign(LANG.zh,{'bell-on-t':'🔔 提醒已开启:开奖前 1 小时提醒','bell-off-t':'🔕 提醒已关闭'});
 (function(){var twa=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{twa=twa||!!sessionStorage.getItem('sm_twa');}catch(e){}if(!twa)return;document.addEventListener('DOMContentLoaded',function(){['sobreLink','ftSobre'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=a.href.replace('src=sortemax-mais','src=sortemax-app');});});})(); // 소개 페이지 꼬리표: 웹 sortemax-mais / Play 앱 sortemax-app [기획부 1205]
 var curLang='pt';
 function t(k,v){var s=(LANG[curLang]&&LANG[curLang][k]);if(s===undefined)s=LANG.pt[k];if(s===undefined)return k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
@@ -1176,8 +1168,10 @@ function calcNextDraw(){
 function bellLabel(){var on=false;try{on=!!localStorage.getItem('sortemax_bell');}catch(e){}el('bellBtn').classList.toggle('on',on);el('bell-txt').textContent=on?t('bell-on'):t('bell');}
 function bellInit(){
   var btn=el('bellBtn');
-  var enable=function(){scheduleNotifs();try{localStorage.setItem('sortemax_bell','1');}catch(e){}bellLabel();track('notification_enabled');};
+  var enable=function(){try{localStorage.setItem('sortemax_bell','1');}catch(e){}scheduleNotifs();bellLabel();toast(t('bell-on-t'));track('notification_enabled');};
   btn.onclick=function(){
+    var on=false;try{on=!!localStorage.getItem('sortemax_bell');}catch(e){}
+    if(on){try{localStorage.removeItem('sortemax_bell');}catch(e){}clearTimeout(notifTimer);bellLabel();toast(t('bell-off-t'));track('notification_disabled');return;} // [KIL 1211] 켜진 단추를 눌러도 반응이 없었음 → 끄기
     if(!('Notification' in window)){alert(t('no-notif'));return;}
     if(Notification.permission==='granted')enable();
     else if(Notification.permission!=='denied'){Notification.requestPermission().then(function(p){if(p==='granted')enable();});}
