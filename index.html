@@ -527,27 +527,6 @@ footer .warn{color:var(--t3)}
       </div>
       <div class="upd" id="cUpd"></div>
     </div>
-    <div class="card">
-      <h3 data-i="lbl-hist-sum">Resumo Histórico</h3>
-      <p class="sub" id="histSub">--</p>
-      <div class="mini-grid">
-        <div class="mini-card"><span class="mini-lbl" data-i="lbl-hot">Mais Sorteados</span><div class="mini-balls" id="hotMini"><span class="mball">--</span><span class="mball">--</span><span class="mball">--</span></div></div>
-        <div class="mini-card"><span class="mini-lbl" data-i="lbl-cold">Menos Sorteados</span><div class="mini-balls" id="coldMini"><span class="mball c">--</span><span class="mball c">--</span><span class="mball c">--</span></div></div>
-        <div class="mini-card"><span class="mini-lbl" data-i="lbl-late">Mais Atrasados</span><div class="mini-balls" id="lateMini"><span class="mball c">--</span><span class="mball c">--</span><span class="mball c">--</span></div></div>
-        <div class="mini-card"><span class="mini-lbl" data-i="lbl-beh">Comportamento</span><div class="mini-stats"><div><span data-i="lbl-oe">Par/Ímpar:</span><strong id="avgOE">--</strong></div><div><span data-i="lbl-sum">Soma ideal:</span><strong>150–220</strong></div></div></div>
-      </div>
-    </div>
-    <div class="card" data-notify>
-      <h3 data-i="nt-title">🔔 Avisos de novidades</h3>
-      <p class="sub" style="margin-bottom:0" data-i="nt-sub">Quer saber quando sair uma versão nova ou uma novidade do SorteMax? Deixe seu e-mail uma vez só.</p>
-      <div class="notify-row">
-        <input type="email" class="fi" data-notify-email data-ip="nt-ph" placeholder="seu@email.com" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false">
-        <div class="notify-sug" data-notify-sug></div>
-        <button class="btn-p" data-notify-btn><span data-i="nt-btn">Quero avisos</span></button>
-      </div>
-      <p class="notify-note" data-i="nt-note">Opcional. Só avisos de novidades do app, sem spam. Para sair, escreva para contato@duriup.com.br.</p>
-      <p class="notify-done" data-i="nt-done">✅ Pronto! Vamos te avisar das novidades.</p>
-    </div>
   </div>
   <div id="dkStrip"></div>
   <nav class="tabs">
@@ -709,6 +688,29 @@ footer .warn{color:var(--t3)}
       <p class="vir-note" data-i="vir-note">--</p>
     </div>
   </main>
+  <div class="dash" id="dash2"><!-- 첫 화면 아래쪽: Resumo·Avisos — Gerador 다음에 [KIL 1211], 보이기는 #dash 따라감 -->
+    <div class="card">
+      <h3 data-i="lbl-hist-sum">Resumo Histórico</h3>
+      <p class="sub" id="histSub">--</p>
+      <div class="mini-grid">
+        <div class="mini-card"><span class="mini-lbl" data-i="lbl-hot">Mais Sorteados</span><div class="mini-balls" id="hotMini"><span class="mball">--</span><span class="mball">--</span><span class="mball">--</span></div></div>
+        <div class="mini-card"><span class="mini-lbl" data-i="lbl-cold">Menos Sorteados</span><div class="mini-balls" id="coldMini"><span class="mball c">--</span><span class="mball c">--</span><span class="mball c">--</span></div></div>
+        <div class="mini-card"><span class="mini-lbl" data-i="lbl-late">Mais Atrasados</span><div class="mini-balls" id="lateMini"><span class="mball c">--</span><span class="mball c">--</span><span class="mball c">--</span></div></div>
+        <div class="mini-card"><span class="mini-lbl" data-i="lbl-beh">Comportamento</span><div class="mini-stats"><div><span data-i="lbl-oe">Par/Ímpar:</span><strong id="avgOE">--</strong></div><div><span data-i="lbl-sum">Soma ideal:</span><strong>150–220</strong></div></div></div>
+      </div>
+    </div>
+    <div class="card" data-notify>
+      <h3 data-i="nt-title">🔔 Avisos de novidades</h3>
+      <p class="sub" style="margin-bottom:0" data-i="nt-sub">Quer saber quando sair uma versão nova ou uma novidade do SorteMax? Deixe seu e-mail uma vez só.</p>
+      <div class="notify-row">
+        <input type="email" class="fi" data-notify-email data-ip="nt-ph" placeholder="seu@email.com" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <div class="notify-sug" data-notify-sug></div>
+        <button class="btn-p" data-notify-btn><span data-i="nt-btn">Quero avisos</span></button>
+      </div>
+      <p class="notify-note" data-i="nt-note">Opcional. Só avisos de novidades do app, sem spam. Para sair, escreva para contato@duriup.com.br.</p>
+      <p class="notify-done" data-i="nt-done">✅ Pronto! Vamos te avisar das novidades.</p>
+    </div>
+  </div>
   <footer>
     <p>&copy; 2026 SorteMax Mega · <span id="ftVer">v0</span></p>
     <p class="warn" data-i="footer-warn">Sem vínculo com a Caixa Econômica Federal. Aposte com responsabilidade.</p>
@@ -764,7 +766,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.17';
+var APP_VERSION='2.5.18';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1226,6 +1228,7 @@ function kitInit(){
     notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[],
     toast:function(m,long){(long?toastLong:toast)(m);}});
 }
+function dash2Sync(){var d=el('dash'),d2=el('dash2');if(!d||!d2)return;var f=function(){d2.classList.toggle('on',d.classList.contains('on'));};f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['class']});}
 function tabInit(){
   document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');var di=el('dkInstall');if(di)di.hidden=DKI_OFF||tg!=='p-gen';if(tg==='p-hist')renderHist();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
   // 앱 바로가기·링크로 탭 바로 열기: ?tab=gen|fech|sim|hist|res|cont [1121, Play 1.0.2 바로가기]
@@ -1711,7 +1714,7 @@ window.onload=function(){
   var v='v'+APP_VERSION;el('wVer').textContent=v;el('hdrVer').textContent=v;el('ftVer').textContent=v;
   var th='auto';try{th=localStorage.getItem('sm_theme')||'auto';}catch(e){}
   applyTheme(th);
-  welcomeInit();settingsInit();shareInit();notifyInit();pwaInit();tabInit();helpInit();bellInit();
+  welcomeInit();settingsInit();shareInit();notifyInit();pwaInit();dash2Sync();tabInit();helpInit();bellInit();
   buildPlans();
   buildGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);
   buildGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);
