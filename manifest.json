@@ -2,7 +2,7 @@
   "id": "/",
   "name": "SorteMax Mega",
   "short_name": "SorteMax",
-  "description": "App 100% gratuito para Mega-Sena: gerador, fechamento, simulador e resultados. Sem cadastro.",
+  "description": "SorteMax Mega, da Duriup: app 100% gratuito para Mega-Sena — gerador, fechamento, simulador e resultados. Sem cadastro. Não é cassino nem aposta.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
