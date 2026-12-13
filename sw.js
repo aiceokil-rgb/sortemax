@@ -1,4 +1,4 @@
-const CACHE = 'sortemax-v59';
+const CACHE = 'sortemax-v60';
 const ASSETS = [
   '/',
   '/index.html',
@@ -10,7 +10,7 @@ const ASSETS = [
   '/icons/duriup-yt.png',
   '/icons/cinema-ballad.jpg',
   '/icons/qr-baixar.svg',
-  '/kit/duriup-kit.js?v=20'
+  '/kit/duriup-kit.js?v=21'
 ];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap';
 
