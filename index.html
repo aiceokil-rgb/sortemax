@@ -31,7 +31,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){try{var t=localStorage.getItem('sm_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
-<script src="/kit/duriup-kit.js?v=17"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=18"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -726,27 +726,6 @@ footer .warn{color:var(--t3)}
   </div>
 </div>
 <!-- 설정(언어·테마) -->
-<div class="modal hidden" id="setSheet">
-  <div class="modal-box">
-    <div class="modal-hdr"><h3 data-i="set-title">Configurações</h3><button class="modal-close" id="setClose" aria-label="Fechar">&times;</button></div>
-    <div class="modal-body">
-      <div class="sec-lbl" data-i="set-lang">Idioma</div>
-      <div class="opt-grid" id="langOpts">
-        <button class="opt" data-lang="pt">🇧🇷 Português</button>
-        <button class="opt" data-lang="es">🇪🇸 Español</button>
-        <button class="opt" data-lang="en">🇺🇸 English</button>
-        <button class="opt" data-lang="ko">🇰🇷 한국어</button>
-        <button class="opt" data-lang="zh">🇨🇳 中文</button>
-      </div>
-      <div class="sec-lbl" style="margin-top:6px" data-i="set-theme">Tema</div>
-      <div class="opt-grid three" id="themeOpts">
-        <button class="opt" data-theme="auto">🌓 <span data-i="th-auto">Sistema</span></button>
-        <button class="opt" data-theme="light">☀️ <span data-i="th-light">Claro</span></button>
-        <button class="opt" data-theme="dark">🌙 <span data-i="th-dark">Escuro</span></button>
-      </div>
-    </div>
-  </div>
-</div>
 <!-- 데이터 경고 창 -->
 <div class="modal hidden" id="warnModal" role="alertdialog" aria-labelledby="wmTitle">
   <div class="modal-box">
@@ -1098,6 +1077,44 @@ function notifyInit(){
 }
 function toastLong(msg){var x=el('toast');x.textContent=msg;x.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){x.classList.remove('on');},3500);}
 // ── 테마 ───────────────────────────────────────────────
+var HOWTO_T=[
+ {t:{pt:'1. Escolha como gerar',es:'1. Elige cómo generar',en:'1. Choose how to generate',ko:'1. 만드는 방법 고르기',zh:'1. 选择选号方式'},
+  d:{pt:'Na aba Gerador: Surpresinha (100% aleatória), Inteligente (com estatística) ou da Sorte (pelo seu nome e data). Use − e + para a quantidade de jogos.',
+     es:'En la pestaña Generador: Sorpresa (100% aleatoria), Inteligente (con estadística) o de la Suerte (con tu nombre y fecha). Usa − y + para la cantidad de juegos.',
+     en:'In the Generator tab: Quick Pick (100% random), Smart (uses statistics) or Lucky (from your name and birth date). Use − and + to set how many games.',
+     ko:'생성 탭에서 자동 번호(완전 무작위)·스마트 생성(통계 적용)·행운 생성(이름·생일로) 중 하나를 고르세요. − 와 + 로 게임 수를 정해요.',
+     zh:'在“选号”页选择：机选（完全随机）、智能选号（用统计）或幸运选号（用姓名和生日）。用 − 和 + 设定注数。'}},
+ {t:{pt:'2. Toque em Gerar Jogos',es:'2. Toca Generar Juegos',en:'2. Tap Generate Games',ko:'2. 번호 생성 누르기',zh:'2. 点“生成号码”'},
+  d:{pt:'Os jogos aparecem na hora. Toque em 💾 Salvar para guardar em Meus Jogos, ou em Copiar para mandar a alguém.',
+     es:'Los juegos aparecen al instante. Toca 💾 Guardar para guardarlos en Mis Juegos, o Copiar para enviarlos.',
+     en:'Your games appear right away. Tap 💾 Save to keep one in My Games, or Copy to send them to someone.',
+     ko:'번호가 바로 나와요. 💾 저장을 누르면 내 번호에 모이고, 복사를 누르면 다른 사람에게 보낼 수 있어요.',
+     zh:'号码马上出现。点 💾 保存放进“我的号码”，或点“复制”发给别人。'}},
+ {t:{pt:'3. Fechamento: mais chances com várias dezenas',es:'3. Combinar: más opciones con varios números',en:'3. Wheeling: cover more numbers',ko:'3. 조합: 여러 번호를 고르게 나누기',zh:'3. 组合：多个号码分布投注'},
+  d:{pt:'Escolha um plano, marque suas dezenas (ou Aleatório) e toque em Processar Fechamento. O app mostra os jogos e o valor total.',
+     es:'Elige un plan, marca tus números (o Aleatorio) y toca Procesar Combinación. La app muestra los juegos y el valor total.',
+     en:'Pick a plan, mark your numbers (or Random) and tap Process Wheel. The app shows the games and the total price.',
+     ko:'방법을 고르고 번호를 표시(또는 무작위)한 뒤 조합 처리를 누르세요. 나온 게임과 전체 금액을 보여 줘요.',
+     zh:'选一个方案，标出你的号码（或随机），点“处理组合”。会显示各注号码和总金额。'}},
+ {t:{pt:'4. Simulador: confira um jogo',es:'4. Simulador: verifica un juego',en:'4. Simulator: check a game',ko:'4. 시뮬: 번호 맞춰 보기',zh:'4. 模拟：核对号码'},
+  d:{pt:'Marque 6 números e toque em Conferir Agora. Os acertos ficam em verde, e você vê quantas vezes esse jogo teria ganhado no histórico.',
+     es:'Marca 6 números y toca Verificar Ahora. Los aciertos quedan en verde y ves cuántas veces habría ganado en el historial.',
+     en:'Mark 6 numbers and tap Check Now. Hits turn green, and you see how often that game would have won in past draws.',
+     ko:'번호 6개를 표시하고 지금 확인을 누르세요. 맞은 번호는 초록색이고, 지난 회차 전체에서 몇 번 당첨됐을지도 보여 줘요.',
+     zh:'标出 6 个号码，点“马上核对”。中的号码变绿，还能看到这注在历史开奖中会中几次。'}},
+ {t:{pt:'5. Meus Jogos: o app confere por você',es:'5. Mis Juegos: la app verifica por ti',en:'5. My Games: the app checks for you',ko:'5. 내 번호: 앱이 대신 확인',zh:'5. 我的号码：自动帮你核对'},
+  d:{pt:'Marque o jogo que você fez e toque em + Adicionar Jogo (ou salve com 💾). Quando sair o resultado, o app mostra os acertos sozinho.',
+     es:'Marca el juego que hiciste y toca + Agregar Juego (o guarda con 💾). Cuando salga el resultado, la app muestra los aciertos sola.',
+     en:'Mark the game you played and tap + Add Game (or save with 💾). When the draw comes out, the app shows your hits by itself.',
+     ko:'산 번호를 표시하고 + 번호 추가를 누르세요(또는 💾 저장). 추첨 결과가 나오면 앱이 맞은 개수를 알아서 보여 줘요.',
+     zh:'标出你买的号码，点“+ 添加号码”（或用 💾 保存）。开奖后会自动显示中了几个。'}},
+ {t:{pt:'6. Resultados de todos os concursos',es:'6. Resultados de todos los sorteos',en:'6. Results of every draw',ko:'6. 모든 회차 결과',zh:'6. 历届开奖结果'},
+  d:{pt:'Na aba Resultados, procure qualquer concurso pelo número e toque em Ver para os detalhes.',
+     es:'En la pestaña Resultados, busca cualquier sorteo por número y toca Ver para los detalles.',
+     en:'In the Results tab, search any draw by its number and tap View for the details.',
+     ko:'결과 탭에서 회차 번호로 찾고, 보기를 누르면 자세히 나와요.',
+     zh:'在“结果”页按期号查找任何一期，点“查看”看详情。'}}
+];
 var curTheme='auto';
 function applyTheme(th){
   curTheme=(th==='light'||th==='dark')?th:'auto';
@@ -1106,7 +1123,9 @@ function applyTheme(th){
   el('themeBtn').textContent=curTheme==='light'?'☀️':curTheme==='dark'?'🌙':'🌓';
   document.querySelectorAll('[data-theme]').forEach(function(b){if(b.classList.contains('opt'))b.classList.toggle('on',b.dataset.theme===curTheme);});
   setTimeout(function(){el('metaTheme').setAttribute('content',getComputedStyle(document.body).backgroundColor);},50);
+  var sw=document.querySelector('#dkMais [data-dk-l=theme]');if(sw)sw.setAttribute('aria-checked',String(effTheme()==='dark'));
 }
+function effTheme(){return curTheme!=='auto'?curTheme:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
 
 // ── 첫 화면 ─────────────────────────────────────────────
 function welcomeInit(){
@@ -1125,12 +1144,7 @@ function welcomeInit(){
 function showWelcome(){el('welcome').classList.remove('hidden');el('welcome').scrollTop=0;document.body.style.overflow='hidden';}
 
 function settingsInit(){
-  var sh=el('setSheet');
-  el('langBtn').onclick=function(){sh.classList.remove('hidden');};
-  el('setClose').onclick=function(){sh.classList.add('hidden');};
-  sh.onclick=function(e){if(e.target===sh)sh.classList.add('hidden');};
-  document.querySelectorAll('#langOpts .opt').forEach(function(b){b.onclick=function(){applyLang(b.dataset.lang);track('lang_switch',{lang:b.dataset.lang});};});
-  document.querySelectorAll('#themeOpts .opt').forEach(function(b){b.onclick=function(){applyTheme(b.dataset.theme);};});
+  el('langBtn').onclick=function(){DuriupKit.openLang();}; // 언어 창 = kit(언어만, 고르면 바로 닫힘) [KIL 1213]
   el('themeBtn').onclick=function(){var n=curTheme==='auto'?'light':curTheme==='light'?'dark':'auto';applyTheme(n);toast(t('theme-'+n));track('theme_switch',{theme:n});};
   if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');var fn=function(){if(curTheme==='auto')applyTheme('auto');};if(mq.addEventListener)mq.addEventListener('change',fn);else if(mq.addListener)mq.addListener(fn);}
 }
@@ -1217,17 +1231,21 @@ function kitInit(){
     houseUrl:'/house-ads.json',houseFallback:HOUSE_FALLBACK,formUrl:NOTIFY_URL,email:'contato@duriup.com.br',
     stripMount:'#dkStrip',storePrefix:'sm_dk_',installMount:'#dkInstall',icon:'icons/icon-192.png',appStart:'source=pwa',playPackage:'br.com.duriup.sortemax',
     // 뒤로 가기 = 바로 전 단계: 열린 창(회차 보기·설정·경고·kit 창)을 닫고, 없으면 전 탭으로 [KIL 1130]
-    nav:{tab:(document.querySelector('.tab.on')||{dataset:{}}).dataset.t,overlays:['#modal','#setSheet','#warnModal'],
+    nav:{tab:(document.querySelector('.tab.on')||{dataset:{}}).dataset.t,overlays:['#modal','#warnModal'],
       showTab:function(t){if(t==='p-vir'){openVir();return;}var b=document.querySelector('.tab[data-t="'+t+'"]');if(b)b.click();}}}); // 설치 띠·안내는 kit installMount
   // Mais 탭 = 공용 줄 목록(kit 1.4): 설치 → 이 앱(언어·테마) → 도움말(앱 소개·의견·문의) → 알리기 → Duriup → 바닥 [KIL 1207]
   DuriupKit.mountMais({mount:'#dkMais',
-    lang:{onClick:function(){el('setSheet').classList.remove('hidden');}},
-    theme:{onClick:function(){el('setSheet').classList.remove('hidden');},value:function(){return t('theme-'+curTheme).replace(/^[^:：]*[:：]\s*/,'');}},
+    // kit 1.4.9: 언어 창·테마 스위치·사용법 화면은 kit 가 그림 — 앱은 바꾸는 함수와 사용법 내용만 [KIL 1213]
+    lang:{set:function(l){applyLang(l);}},
+    theme:{get:effTheme,set:function(m){applyTheme(m);}},
+    howto:{steps:HOWTO},
     aboutUrl:'https://duriup.com.br/apps/sortemax/?src='+(inTwa()?'sortemax-app':'sortemax-mais'),privacyUrl:'privacidade/',
     shareUrl:SHARE_URL,shareQr:'icons/qr-baixar.svg',shareText:shareText,shareTitle:'SorteMax Mega',
     notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[],
     toast:function(m,long){(long?toastLong:toast)(m);}});
 }
+// 사용법(더 보기 → 도움말 → 사용법): 단계마다 실제 화면 그림(howto/{언어}-{n}.webp) + 짧은 글 [KIL 1213]
+var HOWTO=[1,2,3,4,5,6].map(function(n,k){var im={};['pt','es','en','ko','zh'].forEach(function(l){im[l]='howto/'+l+'-'+n+'.webp';});return {img:im,t:HOWTO_T[k].t,d:HOWTO_T[k].d};});
 function dash2Sync(){var d=el('dash'),d2=el('dash2');if(!d||!d2)return;var f=function(){d2.classList.toggle('on',d.classList.contains('on'));};f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['class']});}
 function tabInit(){
   document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');var di=el('dkInstall');if(di)di.hidden=DKI_OFF||tg!=='p-gen';if(tg==='p-hist')renderHist();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
@@ -1756,7 +1774,7 @@ window.onload=function(){
   window.addEventListener('offline',function(){if(ST.latest||ST.state){ST.netOk=false;evaluateData(false);}});
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-(ST.lastLoad||0)>10*60*1000){ST.lastLoad=Date.now();loadDB(false);}});
   setInterval(function(){if(document.visibilityState==='visible'&&ST.latest&&isOverdue(ST.latest))loadDB(false);},5*60*1000);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){el('modal').classList.add('hidden');el('setSheet').classList.add('hidden');el('warnModal').classList.add('hidden');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){el('modal').classList.add('hidden');el('warnModal').classList.add('hidden');}});
   if('serviceWorker' in navigator){
     var hadCtrl=!!navigator.serviceWorker.controller,reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtrl&&!reloaded){reloaded=true;location.reload();}});
