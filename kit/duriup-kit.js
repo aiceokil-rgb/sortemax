@@ -11,6 +11,7 @@
  *     1.4.7 [KIL 1211]: 의견 보내기 창 닫기 단추를 맨 아래 한 곳(가로 전체폭, Mais apps 창과 같은 모양) · "Mais apps" 목록에서 유튜브 채널(id yt-*) 뺌 — "Nossos canais" 와 겹침. 광고 띠는 그대로
  *     1.4.8 [기획부 1212, OrcaPix 아이폰 QR 시험]: 앱 안 브라우저(QR 읽기 앱·인스타 등) — 복사가 막히면 "복사했어요" 대신 글 상자(길게 눌러 복사) · kit 의 새 창 링크(다른 앱·채널·초대 WhatsApp)는 앱 안이면 같은 탭으로 · 아이폰 17 이상 앱 안 설치 안내에 "사파리로 열기"(x-safari-) 단추
  *     1.4.9 [KIL 1213]: 더 보기 '이 앱' — 언어 창은 kit 가 그림(언어만, 고르면 바로 적용·닫힘, SorteMax 방식) `lang:{set:fn}` · 테마 줄 = 그 자리 켜고 끄기 스위치(창 없음, Prioriza 방식) `theme:{get:fn,set:fn}` · 도움말 '사용법' 줄 + 넘겨 보기 화면(큰 그림 + 짧은 글) `howto:{steps:[…]}`. 옛 `onClick`·`guide` 도 그대로 됨
+ *            + 머리줄 단추 `mountHead({mount,help})` = (?) 도움말 · 테마(☀️/🌙 두 가지, 시스템 없음) · 🌐 언어 — 모든 앱 같은 모양 [KIL 1213]
  *     (옛) 아이폰 설치 안내 — iPhone·iPad Safari 에서 아직 설치 안 했으면 "공유 → 홈 화면에 추가" 그림 안내(7일에 한 번)
  *  4) Mais(더보기) 탭 틀 — 모든 앱 같은 칸·순서·모양 (DuriupKit.mountMais) [1128]
  *  5) 방문 통계 + 꼬리표 ?src= (DuriupKit.stats 또는 init 의 stats:true) [1128], 처음 꼬리표 읽기 DuriupKit.src() [1206]
@@ -626,6 +627,8 @@ function cssInst(){
  '.dk-l-inst .dk-l-box{border:none;background:linear-gradient(135deg,'+G+',var(--green2,#008549))}.dk-l-inst .dk-l-r{color:#fff}.dk-l-inst .dk-l-r small{color:rgba(255,255,255,.85)}.dk-l-inst .dk-m-ic{background:rgba(255,255,255,.2)}.dk-l-inst .dk-l-go{color:#fff}'+
  '.dk-l-foot{text-align:center;font-size:.76rem;color:'+T2+'}.dk-l-foot a{color:'+T2+';display:inline-flex;align-items:center;min-height:44px;padding:0 6px}'+
  '.dk-sh .dk-m{margin-top:2px}.dk-sh .dk-m-box{border:none;padding:0;background:none}'+
+ /* 1.4.9 머리줄 단추(SorteMax .icon-btn 모양) */
+ '.dk-hd{display:inline-flex;align-items:center;gap:6px;flex:none}.dk-hb{min-width:40px;height:40px;padding:0 10px;border-radius:14px;background:'+S2+';border:1px solid '+BD+';color:'+T1+';font:inherit;font-size:.8rem;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;white-space:nowrap}.dk-hb:active{transform:scale(.94)}.dk-hb-q{font-size:1rem;font-weight:800}'+
  /* 1.4.9 언어 창(SorteMax 방식) */
  '.dk-lg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.dk-lg button{min-height:52px;border-radius:14px;background:'+S2+';border:1.5px solid '+BD+';color:'+T1+';font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}'+
  '.dk-lg button.on{border-color:'+G+';background:'+GT+';color:'+G+'}'+
@@ -685,8 +688,22 @@ function openLang(){
 /* 테마 = 그 자리 켜고 끄기(Prioriza 화면 테마 방식, 창 없음). 앱은 theme:{get:fn→'dark'|'light', set:fn('dark'|'light')} */
 function isDark(){var o=MC.theme||{};var v=o.get?o.get():'';if(v==='dark'||v===true)return true;if(v==='light'||v===false)return false;return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
 function swRow(){var on=isDark();return '<button type="button" class="dk-l-r" role="switch" aria-checked="'+on+'" data-dk-l="theme"><span class="dk-m-ic">🌙</span><span><strong>'+esc(ti('dark'))+'</strong></span><span class="dk-sw" aria-hidden="true"><i></i></span></button>';}
-function toggleTheme(){var o=MC.theme;var to=isDark()?'light':'dark';o.set(to);tr('theme_switch',{theme:to,place:'mais'});
- var r=MC.mount&&MC.mount.querySelector('[data-dk-l=theme]');if(r)r.setAttribute('aria-checked',String(isDark()));}
+function toggleTheme(place){var o=MC.theme;var to=isDark()?'light':'dark';o.set(to);tr('theme_switch',{theme:to,place:place||'mais'});themeSync();}
+/* 테마가 바뀌면 더 보기 스위치·머리 단추 표시를 맞춤(앱이 다른 곳에서 바꿨을 때도 DuriupKit.themeSync()) */
+function themeSync(){var d=isDark();var r=MC.mount&&MC.mount.querySelector&&MC.mount.querySelector('[data-dk-l=theme]');if(r)r.setAttribute('aria-checked',String(d));
+ var h=HC.mount&&HC.mount.querySelector&&HC.mount.querySelector('[data-dk-h=theme]');if(h){h.setAttribute('aria-pressed',String(d));h.textContent=d?'🌙':'☀️';}}
+/* 머리줄 단추(SorteMax 모양) = (?) 도움말 · 테마 · 🌐 언어 [KIL 1213]. 앱은 머리줄 오른쪽에 빈 칸을 두고 mountHead({mount:'#dkHead', help:fn}) */
+var HC={};
+function mountHead(o){HC=o||{};HC.mount=typeof HC.mount==='string'?document.querySelector(HC.mount):HC.mount;renderHead();}
+function headHelp(){if(HC.help)return HC.help;if(hwSteps().length)return function(){openHowto(0);};return MC.guide||null;}
+function renderHead(){var m=HC.mount;if(!m)return;cssInst();
+ var help=headHelp(),th=MC.theme&&MC.theme.set,lg=MC.lang,h='';
+ if(help)h+='<button type="button" class="dk-hb dk-hb-q" data-dk-h="help" aria-label="'+esc(ti('howto'))+'" title="'+esc(ti('howto'))+'">?</button>';
+ if(th){var d=isDark();h+='<button type="button" class="dk-hb" data-dk-h="theme" aria-pressed="'+d+'" aria-label="'+esc(ti('dark'))+'" title="'+esc(ti('dark'))+'">'+(d?'🌙':'☀️')+'</button>';}
+ if(lg)h+='<button type="button" class="dk-hb" data-dk-h="lang" aria-label="'+esc(ti('lang'))+'" title="'+esc(ti('lang'))+'">🌐 <span>'+esc(L()==='zh'?'中文':L().toUpperCase())+'</span></button>';
+ m.classList.add('dk-hd');m.innerHTML=h;
+ m.querySelectorAll('[data-dk-h]').forEach(function(b){b.onclick=function(){var a=b.getAttribute('data-dk-h');tr('head_btn',{btn:a});
+  if(a==='help'){var f=headHelp();if(f)f();}else if(a==='theme')toggleTheme('head');else if(a==='lang')openLang();};});}
 /* 사용법 = 넘겨 보기(단계마다 큰 그림 + 짧은 글). 앱은 howto:{steps:[{img:'주소'|{pt:…}, t:{pt:…}, d:{pt:…}}]} — 내용은 앱마다 */
 function hwSteps(){var h=MC.howto;return (h&&h.steps)||[];}
 function openHowto(start){
@@ -755,9 +772,9 @@ window.DuriupKit={
    if(x.hasAttribute('data-dk-feedback'))openFeedback('link');else if(x.hasAttribute('data-dk-install'))openInstall('link');else openApps();
   });
  },
- relang:function(){renderStrip();renderFbButton();renderMais();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
+ relang:function(){renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}},
  mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,src:src,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
- isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,openLang:openLang,howto:openHowto,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
+ isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,openLang:openLang,howto:openHowto,mountHead:mountHead,themeSync:themeSync,hasApp:hasApp,inPlayApp:inPlayApp,strings:T
 };
 })();

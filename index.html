@@ -29,9 +29,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
-(function(){try{var t=localStorage.getItem('sm_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+(function(){var t='';try{t=localStorage.getItem('sm_theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]
 </script>
-<script src="/kit/duriup-kit.js?v=18"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=19"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -492,8 +492,7 @@ footer .warn{color:var(--t3)}
       </div>
     </div>
     <div class="hdr-right">
-      <button class="icon-btn" id="themeBtn" aria-label="Tema">🌓</button>
-      <button class="icon-btn" id="langBtn" aria-label="Idioma">🌐 <span id="langCode">PT</span></button>
+      <span id="dkHead"></span><!-- 머리줄 단추 = kit: (?) 사용법 · ☀️/🌙 테마 · 🌐 언어, 모든 앱 같은 모양 [KIL 1213] -->
     </div>
   </header>
   <div class="alert hidden" id="dataAlert" role="alert">
@@ -981,7 +980,6 @@ function applyLang(lang){
   document.querySelectorAll('[data-i]').forEach(function(e){var s=LANG[lang][e.dataset.i];if(s!==undefined)e.textContent=s;});
   document.querySelectorAll('[data-ip]').forEach(function(e){var s=LANG[lang][e.dataset.ip];if(s!==undefined)e.placeholder=s;});
   document.querySelectorAll('[data-il]').forEach(function(e){var s=LANG[lang][e.dataset.il];if(s!==undefined)e.label=s;});
-  el('langCode').textContent=lang.toUpperCase();
   document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('on',b.dataset.lang===lang);});
   try{localStorage.setItem('sm_lang',lang);}catch(ex){}
   refreshDynamic();
@@ -1115,17 +1113,14 @@ var HOWTO_T=[
      ko:'결과 탭에서 회차 번호로 찾고, 보기를 누르면 자세히 나와요.',
      zh:'在“结果”页按期号查找任何一期，点“查看”看详情。'}}
 ];
-var curTheme='auto';
+var curTheme='light';
 function applyTheme(th){
-  curTheme=(th==='light'||th==='dark')?th:'auto';
-  if(curTheme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',curTheme);
+  curTheme=th==='dark'?'dark':'light'; // 두 가지만 [KIL 1213]
+  document.documentElement.setAttribute('data-theme',curTheme);
   try{localStorage.setItem('sm_theme',curTheme);}catch(e){}
-  el('themeBtn').textContent=curTheme==='light'?'☀️':curTheme==='dark'?'🌙':'🌓';
-  document.querySelectorAll('[data-theme]').forEach(function(b){if(b.classList.contains('opt'))b.classList.toggle('on',b.dataset.theme===curTheme);});
   setTimeout(function(){el('metaTheme').setAttribute('content',getComputedStyle(document.body).backgroundColor);},50);
-  var sw=document.querySelector('#dkMais [data-dk-l=theme]');if(sw)sw.setAttribute('aria-checked',String(effTheme()==='dark'));
+  if(window.DuriupKit&&DuriupKit.themeSync)DuriupKit.themeSync();
 }
-function effTheme(){return curTheme!=='auto'?curTheme:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
 
 // ── 첫 화면 ─────────────────────────────────────────────
 function welcomeInit(){
@@ -1144,9 +1139,6 @@ function welcomeInit(){
 function showWelcome(){el('welcome').classList.remove('hidden');el('welcome').scrollTop=0;document.body.style.overflow='hidden';}
 
 function settingsInit(){
-  el('langBtn').onclick=function(){DuriupKit.openLang();}; // 언어 창 = kit(언어만, 고르면 바로 닫힘) [KIL 1213]
-  el('themeBtn').onclick=function(){var n=curTheme==='auto'?'light':curTheme==='light'?'dark':'auto';applyTheme(n);toast(t('theme-'+n));track('theme_switch',{theme:n});};
-  if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');var fn=function(){if(curTheme==='auto')applyTheme('auto');};if(mq.addEventListener)mq.addEventListener('change',fn);else if(mq.addListener)mq.addListener(fn);}
 }
 
 // [KIL 1103] Play 정식 공개 날 PLAY_LIVE 를 true 로 바꾸면 안드로이드(앱 밖, 옛 웹앱 포함)에 웹 설치 대신 Play 스토어 배너를 띄운다. ?play=1 로 미리 보기.
@@ -1237,12 +1229,13 @@ function kitInit(){
   DuriupKit.mountMais({mount:'#dkMais',
     // kit 1.4.9: 언어 창·테마 스위치·사용법 화면은 kit 가 그림 — 앱은 바꾸는 함수와 사용법 내용만 [KIL 1213]
     lang:{set:function(l){applyLang(l);}},
-    theme:{get:effTheme,set:function(m){applyTheme(m);}},
+    theme:{get:function(){return curTheme;},set:function(m){applyTheme(m);}},
     howto:{steps:HOWTO},
     aboutUrl:'https://duriup.com.br/apps/sortemax/?src='+(inTwa()?'sortemax-app':'sortemax-mais'),privacyUrl:'privacidade/',
     shareUrl:SHARE_URL,shareQr:'icons/qr-baixar.svg',shareText:shareText,shareTitle:'SorteMax Mega',
     notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[],
     toast:function(m,long){(long?toastLong:toast)(m);}});
+  DuriupKit.mountHead({mount:'#dkHead'}); // 머리줄 (?) = 사용법 · 테마 · 언어 [KIL 1213]
 }
 // 사용법(더 보기 → 도움말 → 사용법): 단계마다 실제 화면 그림(howto/{언어}-{n}.webp) + 짧은 글 [KIL 1213]
 var HOWTO=[1,2,3,4,5,6].map(function(n,k){var im={};['pt','es','en','ko','zh'].forEach(function(l){im[l]='howto/'+l+'-'+n+'.webp';});return {img:im,t:HOWTO_T[k].t,d:HOWTO_T[k].d};});
@@ -1730,8 +1723,7 @@ function dlTxt(c,fn){var a=document.createElement('a');a.href=URL.createObjectUR
 
 window.onload=function(){
   var v='v'+APP_VERSION;el('wVer').textContent=v;el('hdrVer').textContent=v;el('ftVer').textContent=v;
-  var th='auto';try{th=localStorage.getItem('sm_theme')||'auto';}catch(e){}
-  applyTheme(th);
+  applyTheme(document.documentElement.getAttribute('data-theme'));
   welcomeInit();settingsInit();shareInit();notifyInit();pwaInit();dash2Sync();tabInit();helpInit();bellInit();
   buildPlans();
   buildGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);
