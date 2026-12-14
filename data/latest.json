@@ -32,6 +32,6 @@
   "data": "15/12/2026",
   "estimativa": 16000000
  },
- "fonte": "caixa",
+ "fonte": "heroku",
  "verificadoEm": "2026-12-13T15:50:04.428Z"
 }
