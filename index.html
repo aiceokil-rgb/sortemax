@@ -31,7 +31,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){var t='';try{t=localStorage.getItem('sm_theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]
 </script>
-<script src="/kit/duriup-kit.js?v=22"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=23"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */

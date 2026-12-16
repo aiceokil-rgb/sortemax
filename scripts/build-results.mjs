@@ -45,8 +45,7 @@ const head = (title, desc, path, extra = '') => `<!doctype html>
 <meta property="og:url" content="${SITE}${path}"><meta property="og:type" content="article"><meta property="og:image" content="${SITE}/baixar/img/og.jpg">
 <meta name="theme-color" content="#00a85a"><link rel="icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/resultado/r.css">${extra}
-<script async src="https://www.googletagmanager.com/gtag/js?id=${GA}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA}');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var h=location.hostname;if(location.protocol==='file:'||/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.localhost$|\\.pages\\.dev$/.test(h)||/[?&](dkenv=|src=test)/.test(location.search))return;gtag('js',new Date());gtag('config','${GA}');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA}';document.head.appendChild(s);})();</script>
 </head><body>
 <header class="top"><a class="brand" href="/resultado/"><img src="/icons/icon-192.png" alt="" width="34" height="34"><b>SorteMax</b> Resultados</a><a class="open" href="/?utm_source=resultado&utm_medium=topo">Abrir o app</a></header>
 <main>`;
