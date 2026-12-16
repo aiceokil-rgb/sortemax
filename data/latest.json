@@ -1,37 +1,37 @@
 {
- "concurso": 3099,
- "data": "15/12/2026",
+ "concurso": 3098,
+ "data": "13/12/2026",
  "dezenas": [
-  28,
-  30,
+  14,
+  16,
+  25,
   33,
-  43,
-  51,
-  57
+  34,
+  35
  ],
- "acumulado": false,
+ "acumulado": true,
  "rateio": [
   {
    "faixa": "6 acertos",
-   "ganhadores": 1,
-   "premio": 15317036.35
+   "ganhadores": 0,
+   "premio": 0
   },
   {
    "faixa": "5 acertos",
-   "ganhadores": 18,
-   "premio": 58231.21
+   "ganhadores": 42,
+   "premio": 26984.27
   },
   {
    "faixa": "4 acertos",
-   "ganhadores": 1883,
-   "premio": 795.2
+   "ganhadores": 2504,
+   "premio": 646.58
   }
  ],
  "proximo": {
-  "concurso": 3100,
-  "data": "01/01/2027",
-  "estimativa": 1000000000
+  "concurso": 3099,
+  "data": "15/12/2026",
+  "estimativa": 16000000
  },
- "fonte": "caixa",
- "verificadoEm": "2026-12-16T12:17:24.381Z"
+ "fonte": "heroku",
+ "verificadoEm": "2026-12-16T20:20:23.129Z"
 }
