@@ -109,7 +109,7 @@
 1. GitHub 저장소 https://github.com/aiceokil-rgb/sortemax (공개). 브랜치 main: 사이트 / android-build: 서명 없는 AAB / play-release: 서명한 AAB와 스토어 zip
 2. 결과 갱신 봇: `update-data.yml` 이 UTC 기준 하루 10회 `data/` 를 push 한다. PC 예약 작업도 같은 일을 한다(아래).
 3. 도메인·DNS: duriup.com.br 는 Hostinger. CNAME `sortemax` → `aiceokil-rgb.github.io`(바꾸지 않는다).
-4. 이메일: contato@duriup.com.br 는 Hostinger 사서함, aiceokil@gmail.com 으로 사본 전달. 새 소식 알림 신청(Formspree, 받는 주소 info@mixmania.blog → aiceokil@gmail.com)은 Gmail 필터가 받은편지함을 건너뛰고 라벨 "SorteMax 알림신청"에 모은다. 이 메일들이 알림 명단 원본이니 지우지 않는다.
+4. 이메일: contato@duriup.com.br 는 Hostinger 사서함, aiceokil@gmail.com 으로 사본 전달. 새 소식 알림 신청(Formspree, 받는 주소 contato@duriup.com.br [1219])은 Gmail 필터가 받은편지함을 건너뛰고 라벨 "SorteMax 알림신청"에 모은다. 이 메일들이 알림 명단 원본이니 지우지 않는다.
 5. 외부 데이터: Caixa API `servicebus2.caixa.gov.br/portaldeloterias/api/megasena`. 예비로 guidi·heroku 미러.
 6. 코드 안의 공개 값(비밀 아님): Google 애널리틱스 `G-7KKRM14D7Y`, 새 소식 알림용 Formspree 폼 주소(무료 요금제 월 접수 한도 있음).
 7. 서명키 `sortemax-upload.jks` 와 비밀번호 안내 txt: `D:\ZZ-Local\DuriupGrp\AppDev\SorteMax\_로컬\서명키\`(git 제외), 백업 Drive `확장프로그램/SorteMax`. 저장소에는 없다.
