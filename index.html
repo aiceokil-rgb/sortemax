@@ -204,7 +204,7 @@ button{touch-action:manipulation}
 .game-row .btn-s{grid-area:act}
 .gballs{grid-area:balls;display:flex;gap:6px;flex-wrap:wrap}
 .gball{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--ballA) 0%,var(--ballB) 90%);color:#fff;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,120,60,.25)}
-.tags{grid-area:tags;display:flex;gap:6px}
+.tags{grid-area:tags;display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--surf3);color:var(--t2)}
 .tag.hi{background:var(--greenT);color:var(--green)}
 @keyframes slidein{0%{transform:translateX(12px);opacity:0}100%{transform:none;opacity:1}}
@@ -412,7 +412,7 @@ footer .warn{color:var(--t3)}
 .gball.vpop{animation:vpop .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes vpop{0%{transform:translateY(-60px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
 .tag.vt{background:var(--goldT);color:var(--gold)}
-#p-vir .tags .tag{white-space:nowrap}
+#p-vir .tags .tag{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .vir-bars{display:grid;gap:6px;margin-top:6px}
 .vir-bar{display:grid;grid-template-columns:38px 1fr 34px;align-items:center;gap:8px;font-size:.85rem}
 .vir-bar .gball{width:34px;height:34px;font-size:.85rem}
@@ -744,7 +744,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.18';
+var APP_VERSION='2.5.19';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -930,7 +930,7 @@ LANG.zh={
 'qty-lbl':'注数:','filt-title':'高级筛选','filt-oe':'单双平衡','filt-cons':'不出现 3 个连号','filt-sum':'和值优化 (150–220)','filt-freq':'统计加权',
 'luck-title':'数字命理资料','luck-name':'你的名字:','luck-birth':'出生日期:','ph-name':'例:王小明','ph-date':'日/月/年 (DD/MM/YYYY)',
 'btn-gen':'生成号码','gen-out-title':'生成的号码','gen-empty-txt':'选好选项,点“生成号码”!',
-'fech-title':'数学组合','fech-sub':'用数学覆盖来分配你的号码','fech-plan':'覆盖方案:','help-fech-title':'什么是组合?','help-fech-body':'如果开出的 6 个号码都在你选的号码里,组合会保证至少有一注达到方案的奖级(Quadra 中 4 个或 Quina 中 5 个)。这是数学计算,不是中奖承诺。选方案、选号码,然后点“处理”。',
+'fech-title':'数学组合','fech-sub':'用数学覆盖来分配你的号码','fech-plan':'覆盖方案:','help-fech-title':'什么是组合?','help-fech-body':'如果开出的 6 个号码都在你选的号码里,组合会按数学方式排好,让至少一注能达到方案的奖级(Quadra 中 4 个或 Quina 中 5 个)。这是数学计算,不是中奖承诺。选方案、选号码,然后点“处理”。',
 'og-quadra':'Quadra 覆盖(中 4 个)','og-quina':'Quina 覆盖(中 5 个)','opt-q8':'8 个号码 → Quadra — 6 注','opt-q10':'10 个号码 → Quadra — 20 注','opt-q12':'12 个号码 → Quadra — 42 注','opt-n9':'9 个号码 → Quina — 12 注','opt-n10':'10 个号码 → Quina — 20 注',
 'sel-lbl':'已选:','btn-fech':'处理组合','fech-out-title':'组合结果','fech-empty-txt':'选好号码再处理。',
 'sim-title':'模拟器','sim-sub':'把你的号码和最近结果对比','help-sim-title':'怎么用模拟器?','help-sim-body':'选 6 个号码,点“核对”。App 会和最近一期结果对比,中的号码显示为绿色。','btn-sim':'马上核对','sim-out-title':'核对结果','sim-empty-txt':'选 6 个号码,点“核对”。',
@@ -952,7 +952,7 @@ LANG.zh={
 'fill-all':'请填写名字和留言。','mail-open':'正在打开邮件 App…','copied':'已复制!✅','fill-lucky':'请填写名字和日期。','confirm-clear':'删除所有保存的号码?','theme-auto':'主题:跟随系统','theme-light':'主题:浅色','theme-dark':'主题:深色','mail-subj':'[SorteMax] {t} - {n}',
 'retry':'重试','ok':'知道了','caixa-site':'在 Caixa 官网查看 ↗','lbl-late':'最久未出','hist-sub':'已分析 {n} 期 (第 1 至 {m} 期)','nd-next':'下一期开奖 · 第 {n} 期','nd-wait':'等待开奖结果','nd-drawn':'开奖日:{d}','nd-est':'预计奖金:{v}','src-caixa':'来源:Caixa (实时)','src-file':'来源:Caixa,经 SorteMax','src-cache':'本设备保存的数据','checked':'更新于 {d}','st-ok':'已是最新','st-stale':'不是最新','no-data':'还没有加载结果',
 'w-off-t':'没有网络连接','w-off-m':'无法获取最新结果。显示上次保存的结果:第 {n} 期 ({d})。','w-off-m2':' 第 {p} 期已经开奖 ({pd}),联网后再看看。','w-nodata-m':'请连接网络来加载 Mega-Sena 结果。本设备还没有保存的结果。','w-err-t':'无法加载结果','w-err-m':'结果服务器没有响应。请几分钟后再试。','w-stale-t':'最新结果还没出来','w-stale-m':'第 {p} 期已经开奖 ({pd}),但结果还没到 App。显示第 {n} 期 ({d})。请几分钟后再试,或到 Caixa 官网查看。',
-'cost':'{n} 注 × {p} = {t}','new-combo':'从未开出','old-combo':'已经开出过','saved-for':'已保存为第 {n} 期','opt-plan':'{n} 个号码 → {k} — {g} 注 · {c}','guar':'如果开出的 6 个号码都在你的 {n} 个号码里,这 {g} 注会保证至少一注达到 {k}。(数学计算,不是中奖承诺。)','guar-cost':'费用:{g} × {p} = {t}','guar-odds':'开出的 6 个号码都在你的 {n} 个号码里的机会:{x} 分之 1。',
+'cost':'{n} 注 × {p} = {t}','new-combo':'从未开出','old-combo':'已经开出过','saved-for':'已保存为第 {n} 期','opt-plan':'{n} 个号码 → {k} — {g} 注 · {c}','guar':'如果开出的 6 个号码都在你的 {n} 个号码里,这 {g} 注是按数学方式排好的,让至少一注能达到 {k}。(数学计算,不是中奖承诺。)','guar-cost':'费用:{g} × {p} = {t}','guar-odds':'开出的 6 个号码都在你的 {n} 个号码里的机会:{x} 分之 1。',
 'sim-conc-lbl':'核对期号:','sim-all-t':'这组号码放到全部历史 ({n} 期) 里:','sim-all-sena':'⚠️ 这组号码曾经开出过头奖!','conc-nf':'找不到第 {n} 期。','h-wait':'⏳ 等待开奖','modal-off':'没有网络,无法查看奖金详情。',
 'odds':'单注中头奖 (Sena) 的机会:50,063,860 分之 1。','ft-install':'怎么安装 App','ft-priv':'隐私','ft-res':'历届开奖结果','ft-bolao':'跨年大奖合买计算器','ft-fb':'发送意见',
 'sh-title':'把 SorteMax 推荐给朋友','sh-sub':'要下载 App,用手机相机扫描二维码:','sh-or':'或者用 WhatsApp、微信等 App 发送邀请。这是朋友会收到的消息:','sh-copy':'📋 复制邀请','sh-wa':'WhatsApp','sh-more':'📤 其他 App','sh-copied':'邀请已复制!粘贴到 WhatsApp、微信等 App 里发送吧。','sh-text':'🍀 试试 SorteMax Mega:免费的 Mega-Sena App!\n✅ 生成号码、做组合、看官方开奖结果\n✅ 无需注册,无需登录\n\n📲 在这里下载:{u}',
@@ -1212,6 +1212,8 @@ var HOUSE_FALLBACK=[
  {id:'yt-cine',live:true,name:'Cinema Ballad (YouTube)',url:'https://www.youtube.com/@CinemaBallad',icon:'/icons/cinema-ballad.jpg',line:{pt:'Trilhas sonoras do cinema',es:'Bandas sonoras del cine',en:'Movie soundtracks',ko:'영화 음악',zh:'电影原声'}}
 ];
 // 띠·탭바 높이를 재서 본문 아래 여백·토스트 자리를 맞춘다 [KIL 1205]
+// 결과를 머리(sticky)와 아래 띠·탭 줄 사이에 보이게 굴림 — 아이폰 짧은 화면(617)에서 가려지던 것 [검증실 1221]
+function showRes(e){if(!e)return;var h=document.querySelector('.hdr'),tb=document.querySelector('.tabs'),d=document.getElementById('dkStrip');var top=h?Math.max(0,h.getBoundingClientRect().bottom):0;var bot=innerHeight;[tb,d].forEach(function(x){if(x&&x.offsetHeight){var y=x.getBoundingClientRect().top;if(y>0&&y<bot)bot=y;}});var r=e.getBoundingClientRect();if(r.top>=top+4&&r.bottom<=bot-4)return;var dy=r.top-top-10;try{window.scrollBy({top:dy,behavior:'smooth'});}catch(_){window.scrollBy(0,dy);}}
 function sizeStrip(){var t=document.querySelector('.tabs'),d=document.getElementById('dkStrip');if(!t||!d)return;var r=document.documentElement.style;r.setProperty('--tabh',t.offsetHeight+'px');r.setProperty('--striph',d.offsetHeight+'px');}
 window.addEventListener('resize',sizeStrip);window.addEventListener('load',sizeStrip);
 if(window.ResizeObserver)try{new ResizeObserver(sizeStrip).observe(document.getElementById('dkStrip'));new ResizeObserver(sizeStrip).observe(document.querySelector('.tabs'));}catch(e){}
@@ -1535,7 +1537,7 @@ function virInit(){
     if(!VIRADA.length)return;var q=parseInt(el('vQty').value)||1,btn=el('btnVir'),gl=el('virGlobe');
     virGames=[];for(var i=0;i<q;i++)virGames.push(genUnique(function(){return genVir(VMODE);},virGames));
     btn.disabled=true;gl.classList.add('spin');VG.spin=true;vgRun();
-    setTimeout(function(){gl.classList.remove('spin');VG.spin=false;vgRun();renderVir(true);btn.disabled=false;var r=el('virList');if(r&&r.getBoundingClientRect().top>innerHeight*.7)r.scrollIntoView({behavior:'smooth',block:'center'});},1300);
+    setTimeout(function(){gl.classList.remove('spin');VG.spin=false;vgRun();renderVir(true);btn.disabled=false;var r=el('virList');showRes(r&&(r.firstElementChild||r));},1300);
     track('vir_generate',{mode:VMODE,qty:q});
   };
   el('btnCopyVir').onclick=function(){copyTxt(virGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
@@ -1736,19 +1738,19 @@ window.onload=function(){
   el('qMinus').onclick=function(){var q=parseInt(el('qVal').value);if(q>1)el('qVal').value=q-1;};
   el('qPlus').onclick=function(){var q=parseInt(el('qVal').value);if(q<10)el('qVal').value=q+1;};
   el('lBirth').oninput=function(){var q=this.value.replace(/\D/g,'');if(q.length>=3)q=q.slice(0,2)+'/'+q.slice(2);if(q.length>=6)q=q.slice(0,5)+'/'+q.slice(5,9);this.value=q;};
-  el('btnGen').onclick=function(){var mode=document.querySelector('input[name="gMode"]:checked').value,qty=parseInt(el('qVal').value);if(mode==='lucky'){var n=el('lName').value.trim(),b=el('lBirth').value;if(!n||!b){toast(t('fill-lucky'));return;}genGames=[genLucky(n,b)];}else{genGames=[];for(var i=0;i<qty;i++)genGames.push(genUnique(mode==='smart'?genSmart:genRandom,genGames));}renderGen();el('genList').scrollIntoView({behavior:'smooth',block:'nearest'});track('generate_games',{mode:mode,qty:genGames.length});};
+  el('btnGen').onclick=function(){var mode=document.querySelector('input[name="gMode"]:checked').value,qty=parseInt(el('qVal').value);if(mode==='lucky'){var n=el('lName').value.trim(),b=el('lBirth').value;if(!n||!b){toast(t('fill-lucky'));return;}genGames=[genLucky(n,b)];}else{genGames=[];for(var i=0;i<qty;i++)genGames.push(genUnique(mode==='smart'?genSmart:genRandom,genGames));}renderGen();showRes(el('genList').querySelector('.game-row')||el('genList'));track('generate_games',{mode:mode,qty:genGames.length});};
   virInit();
   el('btnCopyGen').onclick=function(){copyTxt(genGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
   el('btnDlGen').onclick=function(){dlTxt(genGames.map(function(g,i){return t('game',{n:i+1})+': '+g.map(pad).join(' - ');}).join('\n'),'sortemax-jogos.txt');};
   el('wForm').onchange=function(){resetGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);updGuar();renderPlanCards();};
   el('wReset').onclick=function(){resetGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);};
   el('wAuto').onclick=function(){autoGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);};
-  el('btnFech').onclick=function(){var p=curPlan();if(!p||ST.wSel.length!==p.n)return;wheelGames=fechCover(ST.wSel,p);renderWheel();el('wRes').scrollIntoView({behavior:'smooth',block:'nearest'});track('fechamento',{plan:p.key});};
+  el('btnFech').onclick=function(){var p=curPlan();if(!p||ST.wSel.length!==p.n)return;wheelGames=fechCover(ST.wSel,p);renderWheel();showRes(el('wRes'));track('fechamento',{plan:p.key});};
   el('btnCopyW').onclick=function(){copyTxt(wheelGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
   el('btnDlW').onclick=function(){dlTxt(wheelGames.map(function(g,i){return t('bet',{n:i+1})+': '+g.map(pad).join(' - ');}).join('\n'),'sortemax-fechamento.txt');};
   el('sReset').onclick=function(){resetGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);el('simEmpty').classList.remove('hidden');el('simRes').innerHTML='';};
   el('sAuto').onclick=function(){autoGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);};
-  el('btnSim').onclick=function(){runSim();el('simRes').scrollIntoView({behavior:'smooth',block:'nearest'});};
+  el('btnSim').onclick=function(){runSim();showRes(el('simRes'));};
   el('hReset').onclick=function(){resetGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);};
   el('hAuto').onclick=function(){autoGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);};
   el('btnAddH').onclick=addHist;
