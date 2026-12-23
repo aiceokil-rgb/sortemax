@@ -76,6 +76,8 @@ button{touch-action:manipulation}
 .glow-gold{background:var(--gold);bottom:-18vh;right:-20vw;animation-delay:-7s}
 @keyframes aura{0%{transform:scale(1)}100%{transform:scale(1.15) translate(5vw,5vh)}}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--sat);background:#06140e;z-index:10000;pointer-events:none} /* 아이폰 홈 화면 앱: 상태줄 글자(흰색)가 밝은 테마에서 안 보이던 것 [검증실 1222] */
+.save-ask{background:var(--greenT);border:1px solid var(--greenB);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.save-ask .sa-q{font-weight:800;font-size:.95rem;color:var(--t1)}.save-ask .sa-d{font-size:.82rem;color:var(--t2)}.save-ask .sa-row{display:flex;gap:8px;flex-wrap:wrap}.save-ask .sa-all{width:auto;min-height:44px;padding:0 18px;font-size:.9rem}.save-ask .sa-auto{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--t2);min-height:44px;cursor:pointer}.save-ask .sa-auto input{width:20px;height:20px;accent-color:var(--green)}
+.wa-canal{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surf);border:1px solid var(--greenB);border-radius:16px;padding:12px 14px;margin-bottom:14px;cursor:pointer;color:var(--t1);font:inherit;min-height:56px}.wa-canal .wc-ic{font-size:1.4rem}.wa-canal .wc-t{flex:1;display:flex;flex-direction:column;gap:2px}.wa-canal .wc-t span{font-size:.8rem;color:var(--t3)}.wa-canal .wc-go{color:var(--green);font-weight:800}
 .my-band{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--greenB);border-left:4px solid var(--green);border-radius:16px;padding:10px 8px 10px 14px;cursor:pointer}.my-band.off{display:none}.my-band .mb-t{flex:1;font-weight:700;font-size:.92rem;color:var(--t1)}.my-band .mb-s{display:block;font-weight:500;font-size:.78rem;color:var(--t3)}.my-band .mb-x{background:none;border:0;color:var(--t3);font-size:1.1rem;min-width:44px;min-height:44px;cursor:pointer}
 .wrap{width:100%;max-width:480px;margin:0 auto;padding:calc(10px + var(--sat)) 12px calc(96px + var(--sab));display:flex;flex-direction:column;gap:14px;min-height:100vh;min-height:100dvh}
 .card{background:var(--surf);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--bd);border-radius:20px;padding:18px;box-shadow:var(--sh)}
@@ -642,6 +644,7 @@ footer .warn{color:var(--t3)}
       </div>
     </div>
     <div class="panel" id="p-res">
+      <button type="button" class="wa-canal" id="waCanalRes"><span class="wc-ic">📲</span><span class="wc-t"><b data-i="wa-canal-t">Resultados no WhatsApp</b><span data-i="wa-canal-s">Siga o canal e receba cada resultado</span></span><span class="wc-go">→</span></button><!-- 채널 [1223] -->
       <div class="card">
         <div class="tbl-hdr"><div><h3 data-i="res-title">Histórico de Concursos</h3><p class="sub" style="margin-bottom:0" data-i="res-sub">Consulte qualquer sorteio</p></div><input class="srch" id="srch" type="search" inputmode="numeric" data-ip="ph-search" placeholder="Pesquisar concurso..."></div>
         <div class="tbl-wrap"><table><thead><tr><th data-i="th-conc">Concurso</th><th data-i="th-nums">Dezenas</th><th></th></tr></thead><tbody id="tBody"><tr><td colspan="3" class="tbl-empty">...</td></tr></tbody></table></div>
@@ -747,7 +750,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.20';
+var APP_VERSION='2.5.21';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -978,6 +981,16 @@ Object.assign(LANG.es,{'bell-on-t2':'🔔 Recordatorio activado: con la app abie
 Object.assign(LANG.en,{'bell-on-t2':'🔔 Reminder on: while the app is open, we alert you 1 hour before the draw','myb-1':'Your game for draw {c}: {h}','myb-n':'Your {g} games for draw {c} — best: {h}','myb-s':'Tap to see in My Games'});
 Object.assign(LANG.ko,{'bell-on-t2':'🔔 알림 켜짐: 앱을 열어 두면 추첨 1시간 전에 알려 드려요','myb-1':'{c}회 내 번호: {h}','myb-n':'{c}회 내 번호 {g}개 — 가장 많이: {h}','myb-s':'눌러서 내 번호에서 보기'});
 Object.assign(LANG.zh,{'bell-on-t2':'🔔 提醒已开启:应用打开时,开奖前 1 小时提醒','myb-1':'第 {c} 期我的号码:{h}','myb-n':'第 {c} 期我的 {g} 注号码 — 最多:{h}','myb-s':'点按在“我的号码”中查看'});
+Object.assign(LANG.pt,{'wa-canal-t':'Resultados no WhatsApp','wa-canal-s':'Siga o canal SorteMax e receba cada resultado da Mega'});
+Object.assign(LANG.es,{'wa-canal-t':'Resultados en WhatsApp','wa-canal-s':'Sigue el canal SorteMax y recibe cada resultado de la Mega'});
+Object.assign(LANG.en,{'wa-canal-t':'Results on WhatsApp','wa-canal-s':'Follow the SorteMax channel to get every Mega result'});
+Object.assign(LANG.ko,{'wa-canal-t':'WhatsApp 으로 결과 받기','wa-canal-s':'SorteMax 채널을 팔로우하면 메가 결과가 올 때마다 받아요'});
+Object.assign(LANG.zh,{'wa-canal-t':'在 WhatsApp 接收开奖结果','wa-canal-s':'关注 SorteMax 频道,每期 Mega 结果都会发给你'});
+Object.assign(LANG.pt,{'sa-q':'Vai jogar estes números?','sa-d':'Salve e o app confere sozinho quando sair o resultado do concurso {c}. Se for jogar só alguns, toque em 💾 em cada um.','sa-all':'Salvar todos ({n})','sa-auto':'Salvar sempre automaticamente ao gerar','sa-done':'✅ {n} jogo(s) salvo(s) em Meus Jogos · concurso {c}','sa-undo':'Desfazer','sa-undone':'Desfeito — os jogos foram tirados de Meus Jogos','sa-see':'Ver em Meus Jogos'});
+Object.assign(LANG.es,{'sa-q':'¿Vas a jugar estos números?','sa-d':'Guárdalos y la app los revisa sola cuando salga el resultado del concurso {c}. Si vas a jugar solo algunos, toca 💾 en cada uno.','sa-all':'Guardar todos ({n})','sa-auto':'Guardar siempre automáticamente al generar','sa-done':'✅ {n} juego(s) guardado(s) en Mis Juegos · concurso {c}','sa-undo':'Deshacer','sa-undone':'Deshecho — se quitaron de Mis Juegos','sa-see':'Ver en Mis Juegos'});
+Object.assign(LANG.en,{'sa-q':'Will you play these numbers?','sa-d':'Save them and the app checks them by itself when draw {c} comes out. If you\'ll play only some, tap 💾 on each one.','sa-all':'Save all ({n})','sa-auto':'Always save automatically when generating','sa-done':'✅ {n} game(s) saved in My Games · draw {c}','sa-undo':'Undo','sa-undone':'Undone — removed from My Games','sa-see':'See in My Games'});
+Object.assign(LANG.ko,{'sa-q':'이 번호로 사실 건가요?','sa-d':'저장해 두면 {c}회 결과가 나올 때 앱이 알아서 맞춰 봅니다. 몇 개만 사실 거면 그 번호의 💾 를 누르세요.','sa-all':'모두 저장 ({n})','sa-auto':'만들 때 늘 자동 저장','sa-done':'✅ {n}개를 내 번호에 저장했어요 · {c}회','sa-undo':'되돌리기','sa-undone':'되돌렸어요 — 내 번호에서 뺐어요','sa-see':'내 번호에서 보기'});
+Object.assign(LANG.zh,{'sa-q':'你要买这些号码吗?','sa-d':'保存后,第 {c} 期开奖时应用会自动帮你核对。只买其中几注的话,点每注旁边的 💾。','sa-all':'全部保存 ({n})','sa-auto':'生成时总是自动保存','sa-done':'✅ 已保存 {n} 注到“我的号码” · 第 {c} 期','sa-undo':'撤销','sa-undone':'已撤销 — 已从“我的号码”移除','sa-see':'在“我的号码”中查看'});
 (function(){var twa=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{twa=twa||!!sessionStorage.getItem('sm_twa');}catch(e){}if(!twa)return;document.addEventListener('DOMContentLoaded',function(){['sobreLink','ftSobre'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=a.href.replace('src=sortemax-mais','src=sortemax-app');});});})(); // 소개 페이지 꼬리표: 웹 sortemax-mais / Play 앱 sortemax-app [기획부 1205]
 var curLang='pt';
 function t(k,v){var s=(LANG[curLang]&&LANG[curLang][k]);if(s===undefined)s=LANG.pt[k];if(s===undefined)return k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
@@ -1244,7 +1257,7 @@ function kitInit(){
     howto:{steps:HOWTO},
     aboutUrl:'https://duriup.com.br/apps/sortemax/?src='+(inTwa()?'sortemax-app':'sortemax-mais'),privacyUrl:'privacidade/',
     shareUrl:SHARE_URL,shareQr:'icons/qr-baixar.svg',shareText:shareText,shareTitle:'SorteMax Mega',
-    notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[],
+    notifyUrl:NOTIFY_URL,notifyKey:'sm_notify',onNotify:notifyMark,version:APP_VERSION,settings:[{icon:'📲',label:{pt:t2('pt','wa-canal-t'),es:t2('es','wa-canal-t'),en:t2('en','wa-canal-t'),ko:t2('ko','wa-canal-t'),zh:t2('zh','wa-canal-t')},sub:{pt:t2('pt','wa-canal-s'),es:t2('es','wa-canal-s'),en:t2('en','wa-canal-s'),ko:t2('ko','wa-canal-s'),zh:t2('zh','wa-canal-s')},href:WA_CANAL,onClick:openCanal}],
     toast:function(m,long){(long?toastLong:toast)(m);}});
   DuriupKit.mountHead({mount:'#dkHead'}); // 머리줄 (?) = 사용법 · 테마 · 언어 [KIL 1213]
 }
@@ -1546,7 +1559,7 @@ function virInit(){
     if(!VIRADA.length)return;var q=parseInt(el('vQty').value)||1,btn=el('btnVir'),gl=el('virGlobe');
     virGames=[];for(var i=0;i<q;i++)virGames.push(genUnique(function(){return genVir(VMODE);},virGames));
     btn.disabled=true;gl.classList.add('spin');VG.spin=true;vgRun();
-    setTimeout(function(){gl.classList.remove('spin');VG.spin=false;vgRun();renderVir(true);btn.disabled=false;var r=el('virList');showRes(r&&(r.firstElementChild||r));},1300);
+    setTimeout(function(){gl.classList.remove('spin');VG.spin=false;vgRun();renderVir(true);saveBar('virList',virGames,'vir');btn.disabled=false;var r=el('virList');showRes(r&&(r.firstElementChild||r));},1300);
     track('vir_generate',{mode:VMODE,qty:q});
   };
   el('btnCopyVir').onclick=function(){copyTxt(virGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
@@ -1623,7 +1636,7 @@ function fechCover(nums,plan){
 function renderWheel(){
   el('wEmpty').classList.add('hidden');el('wRes').classList.remove('hidden');el('wActs').classList.remove('hidden');el('wList').innerHTML='';
   el('wGames').textContent=t('games-n',{n:wheelGames.length});el('wPrice').textContent=brl(wheelGames.length*PRICE);
-  wheelGames.forEach(function(game,idx){var row=document.createElement('div');row.className='game-row';row.style.animationDelay=(idx*.04)+'s';var lbl=document.createElement('span');lbl.className='game-lbl';lbl.textContent=t('bet',{n:idx+1}).toUpperCase();var sv=document.createElement('button');sv.className='btn-s';sv.textContent='💾';sv.onclick=function(){quickSave(game);sv.textContent='✅';sv.disabled=true;};var balls=document.createElement('div');balls.className='gballs';game.forEach(function(n){var b=document.createElement('span');b.className='gball';b.textContent=pad(n);balls.appendChild(b);});row.appendChild(lbl);row.appendChild(sv);row.appendChild(balls);el('wList').appendChild(row);});
+  wheelGames.forEach(function(game,idx){var row=document.createElement('div');row.className='game-row';row.style.animationDelay=(idx*.04)+'s';var lbl=document.createElement('span');lbl.className='game-lbl';lbl.textContent=t('bet',{n:idx+1}).toUpperCase();var sv=document.createElement('button');sv.className='btn-s';sv.textContent='💾';sv.onclick=function(){quickSave(game);sv.textContent='✅';sv.disabled=true;toast(t('saved-for',{n:nextConc()}));};var balls=document.createElement('div');balls.className='gballs';game.forEach(function(n){var b=document.createElement('span');b.className='gball';b.textContent=pad(n);balls.appendChild(b);});row.appendChild(lbl);row.appendChild(sv);row.appendChild(balls);el('wList').appendChild(row);});
 }
 function runSim(silent){
   var nums=ST.sSel.slice().sort(function(a,b){return a-b;});
@@ -1651,7 +1664,25 @@ function getH(){try{return JSON.parse(localStorage.getItem('sm_hist'))||[];}catc
 function setH(l){try{localStorage.setItem('sm_hist',JSON.stringify(l));}catch(e){}}
 function today(){return new Date().toLocaleDateString(LOCALE[curLang]);}
 function nextConc(){var l=ST.latest;return l?((l.proximo&&l.proximo.concurso)||l.concurso+1):'--';}
-function quickSave(game){var l=getH();l.unshift({id:Date.now()+Math.random(),c:nextConc(),nums:game.slice(),dt:today()});setH(l);}
+function quickSave(game){var l=getH(),c=nextConc(),k=game.join(',');for(var i=0;i<l.length;i++){if(String(l[i].c)===String(c)&&l[i].nums.join(',')===k)return null;}var id=Date.now()+Math.random();l.unshift({id:id,c:c,nums:game.slice(),dt:today()});setH(l);return id;}
+// 생성 직후 "이 번호로 할 건가요?" — 모두 저장·하나씩(💾)·늘 자동 저장 [KIL 1223]
+// WhatsApp 채널 "SorteMax Mega — Resultados"(회사 번호) [기획부·KIL 1223]
+var WA_CANAL='https://whatsapp.com/channel/0029Vb9ZWrHIHphFLnbCCx2D';
+function t2(l,k){return (LANG[l]&&LANG[l][k])||LANG.pt[k];}
+function openCanal(src){track('wa_canal_click',{src:typeof src==='string'?src:'mais'});try{window.open(WA_CANAL,'_blank','noopener');}catch(e){location.href=WA_CANAL;}}
+function autoSaveOn(){try{return localStorage.getItem('sm_autosave')==='1';}catch(e){return false;}}
+function saveBar(listId,games,src){
+  var list=el(listId);if(!list||!games||!games.length)return;var old=list.querySelector('.save-ask');if(old)old.remove();
+  var bar=document.createElement('div');bar.className='save-ask';list.insertBefore(bar,list.firstChild);
+  var rows=function(){return list.querySelectorAll('.game-row');};var ids=[];
+  var mark=function(on){rows().forEach(function(r){var b=r.querySelector('.btn-s');if(!b)return;if(on){b.textContent='✅';b.disabled=true;}else{b.textContent=b.dataset.lbl||('💾 '+t('save'));b.disabled=false;}});};
+  rows().forEach(function(r){var b=r.querySelector('.btn-s');if(b&&!b.dataset.lbl)b.dataset.lbl=b.textContent;});
+  var saveAll=function(){ids=[];games.forEach(function(g){var id=quickSave(g);if(id)ids.push(id);});mark(true);done();track('save_all',{src:src,n:games.length,auto:autoSaveOn()?1:0});};
+  var autoBox=function(){var lb=document.createElement('label');lb.className='sa-auto';var cb=document.createElement('input');cb.type='checkbox';cb.checked=autoSaveOn();cb.onchange=function(){try{if(cb.checked)localStorage.setItem('sm_autosave','1');else localStorage.removeItem('sm_autosave');}catch(e){}track('autosave_'+(cb.checked?'on':'off'));if(cb.checked&&!ids.length)saveAll();};lb.appendChild(cb);lb.appendChild(document.createTextNode(' '+t('sa-auto')));return lb;};
+  var ask=function(){bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent='💾 '+t('sa-q');var d=document.createElement('div');d.className='sa-d';d.textContent=t('sa-d',{c:nextConc()});var row=document.createElement('div');row.className='sa-row';var b=document.createElement('button');b.className='btn-p sa-all';b.textContent=t('sa-all',{n:games.length});b.onclick=saveAll;row.appendChild(b);bar.appendChild(q);bar.appendChild(d);bar.appendChild(row);bar.appendChild(autoBox());};
+  var done=function(){bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent=t('sa-done',{n:games.length,c:nextConc()});var row=document.createElement('div');row.className='sa-row';var u=document.createElement('button');u.className='btn-s';u.textContent=t('sa-undo');u.onclick=function(){var l=getH().filter(function(x){return ids.indexOf(x.id)<0;});setH(l);ids=[];mark(false);ask();toast(t('sa-undone'));track('save_undo',{src:src});};var go=document.createElement('button');go.className='btn-s';go.textContent=t('sa-see');go.onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();};row.appendChild(go);row.appendChild(u);bar.appendChild(q);bar.appendChild(row);bar.appendChild(autoBox());};
+  if(autoSaveOn())saveAll();else ask();
+}
 function addHist(){
   if(ST.hSel.length!==6){toast(t('need6'));return;}
   var conc=parseInt(el('hConc').value)||nextConc();
@@ -1744,7 +1775,7 @@ function dlTxt(c,fn){var a=document.createElement('a');a.href=URL.createObjectUR
 window.onload=function(){
   var v='v'+APP_VERSION;el('wVer').textContent=v;el('hdrVer').textContent=v;el('ftVer').textContent=v;
   applyTheme(document.documentElement.getAttribute('data-theme'));
-  welcomeInit();settingsInit();shareInit();notifyInit();pwaInit();dash2Sync();tabInit();helpInit();bellInit();el('myBand').onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();track('my_band_click');};el('myBandX').onclick=function(e){e.stopPropagation();myBandSeen();};
+  welcomeInit();settingsInit();shareInit();notifyInit();pwaInit();dash2Sync();tabInit();helpInit();bellInit();el('waCanalRes').onclick=function(){openCanal('resultados');};el('myBand').onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();track('my_band_click');};el('myBandX').onclick=function(e){e.stopPropagation();myBandSeen();};
   buildPlans();
   buildGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);
   buildGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);
@@ -1756,14 +1787,14 @@ window.onload=function(){
   el('qMinus').onclick=function(){var q=parseInt(el('qVal').value);if(q>1)el('qVal').value=q-1;};
   el('qPlus').onclick=function(){var q=parseInt(el('qVal').value);if(q<10)el('qVal').value=q+1;};
   el('lBirth').oninput=function(){var q=this.value.replace(/\D/g,'');if(q.length>=3)q=q.slice(0,2)+'/'+q.slice(2);if(q.length>=6)q=q.slice(0,5)+'/'+q.slice(5,9);this.value=q;};
-  el('btnGen').onclick=function(){var mode=document.querySelector('input[name="gMode"]:checked').value,qty=parseInt(el('qVal').value);if(mode==='lucky'){var n=el('lName').value.trim(),b=el('lBirth').value;if(!n||!b){toast(t('fill-lucky'));return;}genGames=[genLucky(n,b)];}else{genGames=[];for(var i=0;i<qty;i++)genGames.push(genUnique(mode==='smart'?genSmart:genRandom,genGames));}renderGen();showRes(el('genList').querySelector('.game-row')||el('genList'));track('generate_games',{mode:mode,qty:genGames.length});};
+  el('btnGen').onclick=function(){var mode=document.querySelector('input[name="gMode"]:checked').value,qty=parseInt(el('qVal').value);if(mode==='lucky'){var n=el('lName').value.trim(),b=el('lBirth').value;if(!n||!b){toast(t('fill-lucky'));return;}genGames=[genLucky(n,b)];}else{genGames=[];for(var i=0;i<qty;i++)genGames.push(genUnique(mode==='smart'?genSmart:genRandom,genGames));}renderGen();saveBar('genList',genGames,'gen');showRes(el('genList').querySelector('.save-ask,.game-row')||el('genList'));track('generate_games',{mode:mode,qty:genGames.length});};
   virInit();
   el('btnCopyGen').onclick=function(){copyTxt(genGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
   el('btnDlGen').onclick=function(){dlTxt(genGames.map(function(g,i){return t('game',{n:i+1})+': '+g.map(pad).join(' - ');}).join('\n'),'sortemax-jogos.txt');};
   el('wForm').onchange=function(){resetGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);updGuar();renderPlanCards();};
   el('wReset').onclick=function(){resetGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);};
   el('wAuto').onclick=function(){autoGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);};
-  el('btnFech').onclick=function(){var p=curPlan();if(!p||ST.wSel.length!==p.n)return;wheelGames=fechCover(ST.wSel,p);renderWheel();showRes(el('wRes'));track('fechamento',{plan:p.key});};
+  el('btnFech').onclick=function(){var p=curPlan();if(!p||ST.wSel.length!==p.n)return;wheelGames=fechCover(ST.wSel,p);renderWheel();saveBar('wList',wheelGames,'fech');showRes(el('wRes'));track('fechamento',{plan:p.key});};
   el('btnCopyW').onclick=function(){copyTxt(wheelGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
   el('btnDlW').onclick=function(){dlTxt(wheelGames.map(function(g,i){return t('bet',{n:i+1})+': '+g.map(pad).join(' - ');}).join('\n'),'sortemax-fechamento.txt');};
   el('sReset').onclick=function(){resetGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);el('simEmpty').classList.remove('hidden');el('simRes').innerHTML='';};
