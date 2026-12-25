@@ -302,6 +302,8 @@ footer .warn{color:var(--t3)}
 .upd{font-size:.72rem;color:var(--t3);margin-top:8px;text-align:right}
 .nd-est{font-size:.76rem;color:var(--t2);margin-top:2px}
 .nd-est b{color:var(--gold)}
+.vd-tag{color:var(--gold);font-weight:700;font-size:.8rem;line-height:1.35}.next-draw .vd-tag{margin-top:3px}.hist-conc.vd-tag{color:var(--gold);font-size:.86rem}.hist-date{flex:none;margin-left:8px}.save-ask .sa-d .vd-tag{display:block;margin-bottom:3px}
+.hist-made{font-size:.72rem;color:var(--t2);margin:0 0 8px}.hist-made.vir{color:var(--gold);font-weight:700}
 .warn-ic{font-size:2.4rem;text-align:center}
 .warn-msg{font-size:.92rem;color:var(--t1);line-height:1.6;text-align:center}
 .warn-acts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
@@ -512,7 +514,7 @@ footer .warn{color:var(--t3)}
     <button class="btn-s" id="pwaBtnClose" aria-label="Fechar">✕</button>
   </div>
   <div class="next-draw" id="nextDraw">
-    <div><div class="nd-lbl" id="ndLbl">--</div><div class="nd-val" id="ndVal">...</div><div class="nd-est" id="ndEst"></div></div>
+    <div><div class="nd-lbl" id="ndLbl">--</div><div class="nd-val" id="ndVal">...</div><div class="vd-tag" id="ndVir" hidden></div><div class="nd-est" id="ndEst"></div></div>
     <button class="nd-bell" id="bellBtn">🔔 <span id="bell-txt">Lembrar</span></button>
   </div>
   <div class="dash" id="dash">
@@ -750,7 +752,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.21';
+var APP_VERSION='2.5.22';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -991,6 +993,12 @@ Object.assign(LANG.es,{'sa-q':'¿Vas a jugar estos números?','sa-d':'Guárdalos
 Object.assign(LANG.en,{'sa-q':'Will you play these numbers?','sa-d':'Save them and the app checks them by itself when draw {c} comes out. If you\'ll play only some, tap 💾 on each one.','sa-all':'Save all ({n})','sa-auto':'Always save automatically when generating','sa-done':'✅ {n} game(s) saved in My Games · draw {c}','sa-undo':'Undo','sa-undone':'Undone — removed from My Games','sa-see':'See in My Games'});
 Object.assign(LANG.ko,{'sa-q':'이 번호로 사실 건가요?','sa-d':'저장해 두면 {c}회 결과가 나올 때 앱이 알아서 맞춰 봅니다. 몇 개만 사실 거면 그 번호의 💾 를 누르세요.','sa-all':'모두 저장 ({n})','sa-auto':'만들 때 늘 자동 저장','sa-done':'✅ {n}개를 내 번호에 저장했어요 · {c}회','sa-undo':'되돌리기','sa-undone':'되돌렸어요 — 내 번호에서 뺐어요','sa-see':'내 번호에서 보기'});
 Object.assign(LANG.zh,{'sa-q':'你要买这些号码吗?','sa-d':'保存后,第 {c} 期开奖时应用会自动帮你核对。只买其中几注的话,点每注旁边的 💾。','sa-all':'全部保存 ({n})','sa-auto':'生成时总是自动保存','sa-done':'✅ 已保存 {n} 注到“我的号码” · 第 {c} 期','sa-undo':'撤销','sa-undone':'已撤销 — 已从“我的号码”移除','sa-see':'在“我的号码”中查看'});
+// 다음 추첨이 Virada 임을 알림·어디서 만든 번호인지 [KIL 1225]
+Object.assign(LANG.pt,{"vd-eq": "Concurso {c} = Mega da Virada · {d}", "vd-why": "A Mega da Virada é o próximo sorteio. Por isso, os jogos do Gerador e os do Especial Virada ficam no mesmo concurso.", "made-gen": "Feito no Gerador", "made-vir": "Feito no Especial Virada", "made-fech": "Feito no Fechamento", "made-man": "Adicionado à mão"});
+Object.assign(LANG.es,{"vd-eq": "Concurso {c} = Mega da Virada · {d}", "vd-why": "La Mega da Virada es el próximo sorteo. Por eso, los juegos del Generador y los del Especial Virada quedan en el mismo concurso.", "made-gen": "Hecho en el Generador", "made-vir": "Hecho en el Especial Virada", "made-fech": "Hecho en Combinar", "made-man": "Agregado a mano"});
+Object.assign(LANG.en,{"vd-eq": "Draw {c} = Mega da Virada · {d}", "vd-why": "Mega da Virada is the next draw, so games from the Generator and from the Virada Special go to the same draw.", "made-gen": "Made in the Generator", "made-vir": "Made in the Virada Special", "made-fech": "Made in Wheeling", "made-man": "Added by hand"});
+Object.assign(LANG.ko,{"vd-eq": "{c}회 = Mega da Virada · {d}", "vd-why": "바로 다음 추첨이 Mega da Virada 예요. 그래서 일반 번호도 Virada 특집 번호도 같은 회차로 저장돼요.", "made-gen": "일반 생성에서 만듦", "made-vir": "Virada 특집에서 만듦", "made-fech": "조합에서 만듦", "made-man": "직접 추가함"});
+Object.assign(LANG.zh,{"vd-eq": "第 {c} 期 = Mega da Virada · {d}", "vd-why": "下一期就是 Mega da Virada,所以普通选号和 Virada 特别版的号码都存到同一期。", "made-gen": "来自普通选号", "made-vir": "来自 Virada 特别版", "made-fech": "来自组合", "made-man": "手动添加"});
 (function(){var twa=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{twa=twa||!!sessionStorage.getItem('sm_twa');}catch(e){}if(!twa)return;document.addEventListener('DOMContentLoaded',function(){['sobreLink','ftSobre'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=a.href.replace('src=sortemax-mais','src=sortemax-app');});});})(); // 소개 페이지 꼬리표: 웹 sortemax-mais / Play 앱 sortemax-app [기획부 1205]
 var curLang='pt';
 function t(k,v){var s=(LANG[curLang]&&LANG[curLang][k]);if(s===undefined)s=LANG.pt[k];if(s===undefined)return k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
@@ -1181,15 +1189,15 @@ function pwaInit(){
     pb.classList.add('on');
   }
 }
-// 추첨 시각(브라질리아): 일요일 11h, 그 외 21h. 브라질은 서머타임 없음(UTC-3)
+// 추첨 시각(브라질리아): 일요일 11h, 1/1(Mega da Virada) 11h [Caixa 공식, 1225 고침], 그 외 21h. 브라질은 서머타임 없음(UTC-3)
 function parseBR(s){var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s||'');return m?{d:+m[1],m:+m[2],y:+m[3]}:null;}
-function drawTime(s){var p=parseBR(s);if(!p)return null;var dow=new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay();var h=dow===0?11:21;return new Date(Date.UTC(p.y,p.m-1,p.d,h+3,0,0));}
+function drawTime(s){var p=parseBR(s);if(!p)return null;var dow=new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay();var h=dow===0||(p.m===1&&p.d===1)?11:21;return new Date(Date.UTC(p.y,p.m-1,p.d,h+3,0,0));}
 function fmtDay(s,withTime){var dt=drawTime(s);if(!dt)return s||'--';var loc=LOCALE[curLang];var wd=dt.toLocaleDateString(loc,{weekday:'long',timeZone:'America/Sao_Paulo'});var dd=dt.toLocaleDateString(loc,{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'});var txt=wd.charAt(0).toUpperCase()+wd.slice(1)+', '+dd;if(withTime){var h=(dt.getUTCHours()+21)%24;txt=t('nd-at',{d:txt,h:h,h12:h===11?'11 AM':'9 PM'});}return txt;}
 function fmtStamp(iso){if(!iso)return '';var d=new Date(iso);if(isNaN(d))return '';return d.toLocaleString(LOCALE[curLang],{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
 // 최신 결과 다음 회차가 이미 추첨됐는데(3시간 여유) 결과가 없으면 "지난 데이터"
 function isOverdue(l){if(!l||!l.proximo)return false;var dt=drawTime(l.proximo.data);if(!dt)return false;return Date.now()>dt.getTime()+3*3600*1000;}
 function calcNextDraw(){
-  var l=ST.latest;
+  var l=ST.latest,nv=virTag(nextConc());el('ndVir').hidden=!nv;el('ndVir').textContent=nv?'✨ '+nv:'';
   if(!l){el('ndLbl').textContent=t('nd-lbl');el('ndVal').textContent='--';el('ndEst').textContent='';return;}
   var p=l.proximo||{concurso:l.concurso+1};
   if(isOverdue(l)){
@@ -1448,7 +1456,7 @@ function renderGen(){
     tags.appendChild(t1);tags.appendChild(t2);
     if(ST.pastSet&&ST.pastSet.size){var nw=!ST.pastSet.has(game.join(','));var t3=document.createElement('span');t3.className='tag'+(nw?' hi':'');t3.textContent=nw?'✓ '+t('new-combo'):'⚠ '+t('old-combo');tags.appendChild(t3);}
     var sv=document.createElement('button');sv.className='btn-s';sv.textContent='💾 '+t('save');
-    sv.onclick=function(){quickSave(game);sv.textContent='✅';sv.disabled=true;toast(t('saved-for',{n:nextConc()}));};
+    sv.onclick=function(){quickSave(game,'gen');sv.textContent='✅';sv.disabled=true;toast(savedMsg());};
     row.appendChild(lbl);row.appendChild(sv);row.appendChild(balls);row.appendChild(tags);
     el('genList').appendChild(row);
   });
@@ -1538,7 +1546,7 @@ function renderVir(anim){
     add(t('vir-why-hot',{k:k}),' vt');add('Σ '+sm,(sm>=S.lo&&sm<=S.hi)?' vt':'');add(t('eo',{e:ev,o:6-ev}),S.okE.indexOf(ev)>=0?' vt':'');
     if(ST.pastSet&&ST.pastSet.size){var nw=!ST.pastSet.has(game.join(','));add(nw?'✓ '+t('new-combo'):'⚠ '+t('old-combo'),nw?' hi':'');}
     var sv=document.createElement('button');sv.className='btn-s';sv.textContent='💾 '+t('save');
-    sv.onclick=function(){quickSave(game);sv.textContent='✅';sv.disabled=true;toast(t('saved-for',{n:nextConc()}));track('vir_save',{mode:VMODE});};
+    sv.onclick=function(){quickSave(game,'vir');sv.textContent='✅';sv.disabled=true;toast(savedMsg());track('vir_save',{mode:VMODE});};
     row.appendChild(lbl);row.appendChild(sv);row.appendChild(balls);row.appendChild(tags);el('virList').appendChild(row);
   });
   el('virCost').classList.remove('hidden');
@@ -1636,7 +1644,7 @@ function fechCover(nums,plan){
 function renderWheel(){
   el('wEmpty').classList.add('hidden');el('wRes').classList.remove('hidden');el('wActs').classList.remove('hidden');el('wList').innerHTML='';
   el('wGames').textContent=t('games-n',{n:wheelGames.length});el('wPrice').textContent=brl(wheelGames.length*PRICE);
-  wheelGames.forEach(function(game,idx){var row=document.createElement('div');row.className='game-row';row.style.animationDelay=(idx*.04)+'s';var lbl=document.createElement('span');lbl.className='game-lbl';lbl.textContent=t('bet',{n:idx+1}).toUpperCase();var sv=document.createElement('button');sv.className='btn-s';sv.textContent='💾';sv.onclick=function(){quickSave(game);sv.textContent='✅';sv.disabled=true;toast(t('saved-for',{n:nextConc()}));};var balls=document.createElement('div');balls.className='gballs';game.forEach(function(n){var b=document.createElement('span');b.className='gball';b.textContent=pad(n);balls.appendChild(b);});row.appendChild(lbl);row.appendChild(sv);row.appendChild(balls);el('wList').appendChild(row);});
+  wheelGames.forEach(function(game,idx){var row=document.createElement('div');row.className='game-row';row.style.animationDelay=(idx*.04)+'s';var lbl=document.createElement('span');lbl.className='game-lbl';lbl.textContent=t('bet',{n:idx+1}).toUpperCase();var sv=document.createElement('button');sv.className='btn-s';sv.textContent='💾';sv.onclick=function(){quickSave(game,'fech');sv.textContent='✅';sv.disabled=true;toast(savedMsg());};var balls=document.createElement('div');balls.className='gballs';game.forEach(function(n){var b=document.createElement('span');b.className='gball';b.textContent=pad(n);balls.appendChild(b);});row.appendChild(lbl);row.appendChild(sv);row.appendChild(balls);el('wList').appendChild(row);});
 }
 function runSim(silent){
   var nums=ST.sSel.slice().sort(function(a,b){return a-b;});
@@ -1664,29 +1672,37 @@ function getH(){try{return JSON.parse(localStorage.getItem('sm_hist'))||[];}catc
 function setH(l){try{localStorage.setItem('sm_hist',JSON.stringify(l));}catch(e){}}
 function today(){return new Date().toLocaleDateString(LOCALE[curLang]);}
 function nextConc(){var l=ST.latest;return l?((l.proximo&&l.proximo.concurso)||l.concurso+1):'--';}
-function quickSave(game){var l=getH(),c=nextConc(),k=game.join(',');for(var i=0;i<l.length;i++){if(String(l[i].c)===String(c)&&l[i].nums.join(',')===k)return null;}var id=Date.now()+Math.random();l.unshift({id:id,c:c,nums:game.slice(),dt:today()});setH(l);return id;}
+// 그 회차가 Mega da Virada(31/12·1/1 추첨)면 추첨일, 아니면 '' [KIL 1225]
+function virDate(c){c=parseInt(c);if(!c)return '';var l=ST.latest,ok=function(d){return /^(31\/12|01\/01)\//.test(d||'')?d:'';};
+  if(l&&c===l.concurso)return ok(l.data);if(l&&l.proximo&&c===parseInt(l.proximo.concurso))return ok(l.proximo.data);
+  for(var i=0;i<VIRADA.length;i++)if(VIRADA[i].c===c)return VIRADA[i].d;return '';}
+function virTag(c){var d=virDate(c);if(!d)return '';var a=d.split('/'),x=new Date(+a[2],a[1]-1,+a[0],12).toLocaleDateString(LOCALE[curLang],{day:'numeric',month:'long'});if(curLang==='pt')x=x.replace(/^1 /,'1º ');return t('vd-eq',{c:c,d:x.replace(/ /g,'\u00a0')});}
+function savedMsg(){var c=nextConc();return t('saved-for',{n:c})+(virDate(c)?' (Mega da Virada)':'');}
+function quickSave(game,src){var l=getH(),c=nextConc(),k=game.join(',');for(var i=0;i<l.length;i++){if(String(l[i].c)===String(c)&&l[i].nums.join(',')===k)return null;}var id=Date.now()+Math.random();l.unshift({id:id,c:c,nums:game.slice(),dt:today(),src:src});setH(l);return id;}
 // 생성 직후 "이 번호로 할 건가요?" — 모두 저장·하나씩(💾)·늘 자동 저장 [KIL 1223]
 // WhatsApp 채널 "SorteMax Mega — Resultados"(회사 번호) [기획부·KIL 1223]
 var WA_CANAL='https://whatsapp.com/channel/0029Vb9ZWrHIHphFLnbCCx2D';
 function t2(l,k){return (LANG[l]&&LANG[l][k])||LANG.pt[k];}
 function openCanal(src){track('wa_canal_click',{src:typeof src==='string'?src:'mais'});try{window.open(WA_CANAL,'_blank','noopener');}catch(e){location.href=WA_CANAL;}}
 function autoSaveOn(){try{return localStorage.getItem('sm_autosave')==='1';}catch(e){return false;}}
+// 저장 창 위쪽: "3100회 = Mega da Virada · 1월1일" + 왜 같은 회차인지
+function vdLine(box,why){var v=virTag(nextConc());if(!v)return;var b=document.createElement('span');b.className='vd-tag';b.textContent='✨ '+v;if(why)box.insertBefore(document.createTextNode(t('vd-why')+(curLang==='zh'?'':' ')),box.firstChild);box.insertBefore(b,box.firstChild);}
 function saveBar(listId,games,src){
   var list=el(listId);if(!list||!games||!games.length)return;var old=list.querySelector('.save-ask');if(old)old.remove();
   var bar=document.createElement('div');bar.className='save-ask';list.insertBefore(bar,list.firstChild);
   var rows=function(){return list.querySelectorAll('.game-row');};var ids=[];
   var mark=function(on){rows().forEach(function(r){var b=r.querySelector('.btn-s');if(!b)return;if(on){b.textContent='✅';b.disabled=true;}else{b.textContent=b.dataset.lbl||('💾 '+t('save'));b.disabled=false;}});};
   rows().forEach(function(r){var b=r.querySelector('.btn-s');if(b&&!b.dataset.lbl)b.dataset.lbl=b.textContent;});
-  var saveAll=function(){ids=[];games.forEach(function(g){var id=quickSave(g);if(id)ids.push(id);});mark(true);done();track('save_all',{src:src,n:games.length,auto:autoSaveOn()?1:0});};
+  var saveAll=function(){ids=[];games.forEach(function(g){var id=quickSave(g,src);if(id)ids.push(id);});mark(true);done();track('save_all',{src:src,n:games.length,auto:autoSaveOn()?1:0});};
   var autoBox=function(){var lb=document.createElement('label');lb.className='sa-auto';var cb=document.createElement('input');cb.type='checkbox';cb.checked=autoSaveOn();cb.onchange=function(){try{if(cb.checked)localStorage.setItem('sm_autosave','1');else localStorage.removeItem('sm_autosave');}catch(e){}track('autosave_'+(cb.checked?'on':'off'));if(cb.checked&&!ids.length)saveAll();};lb.appendChild(cb);lb.appendChild(document.createTextNode(' '+t('sa-auto')));return lb;};
-  var ask=function(){bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent='💾 '+t('sa-q');var d=document.createElement('div');d.className='sa-d';d.textContent=t('sa-d',{c:nextConc()});var row=document.createElement('div');row.className='sa-row';var b=document.createElement('button');b.className='btn-p sa-all';b.textContent=t('sa-all',{n:games.length});b.onclick=saveAll;row.appendChild(b);bar.appendChild(q);bar.appendChild(d);bar.appendChild(row);bar.appendChild(autoBox());};
-  var done=function(){bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent=t('sa-done',{n:games.length,c:nextConc()});var row=document.createElement('div');row.className='sa-row';var u=document.createElement('button');u.className='btn-s';u.textContent=t('sa-undo');u.onclick=function(){var l=getH().filter(function(x){return ids.indexOf(x.id)<0;});setH(l);ids=[];mark(false);ask();toast(t('sa-undone'));track('save_undo',{src:src});};var go=document.createElement('button');go.className='btn-s';go.textContent=t('sa-see');go.onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();};row.appendChild(go);row.appendChild(u);bar.appendChild(q);bar.appendChild(row);bar.appendChild(autoBox());};
+  var ask=function(){bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent='💾 '+t('sa-q');var d=document.createElement('div');d.className='sa-d';d.textContent=t('sa-d',{c:nextConc()});vdLine(d,true);var row=document.createElement('div');row.className='sa-row';var b=document.createElement('button');b.className='btn-p sa-all';b.textContent=t('sa-all',{n:games.length});b.onclick=saveAll;row.appendChild(b);bar.appendChild(q);bar.appendChild(d);bar.appendChild(row);bar.appendChild(autoBox());};
+  var done=function(){bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent=t('sa-done',{n:games.length,c:nextConc()});var dv=document.createElement('div');dv.className='sa-d';vdLine(dv);var row=document.createElement('div');row.className='sa-row';var u=document.createElement('button');u.className='btn-s';u.textContent=t('sa-undo');u.onclick=function(){var l=getH().filter(function(x){return ids.indexOf(x.id)<0;});setH(l);ids=[];mark(false);ask();toast(t('sa-undone'));track('save_undo',{src:src});};var go=document.createElement('button');go.className='btn-s';go.textContent=t('sa-see');go.onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();};row.appendChild(go);row.appendChild(u);bar.appendChild(q);if(dv.firstChild)bar.appendChild(dv);bar.appendChild(row);bar.appendChild(autoBox());};
   if(autoSaveOn())saveAll();else ask();
 }
 function addHist(){
   if(ST.hSel.length!==6){toast(t('need6'));return;}
   var conc=parseInt(el('hConc').value)||nextConc();
-  var l=getH();l.unshift({id:Date.now()+Math.random(),c:conc,nums:ST.hSel.slice().sort(function(a,b){return a-b;}),dt:today()});
+  var l=getH();l.unshift({id:Date.now()+Math.random(),c:conc,nums:ST.hSel.slice().sort(function(a,b){return a-b;}),dt:today(),src:'man'});
   setH(l);resetGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);el('hConc').value='';renderHist();
   toast(t('added'));
 }
@@ -1714,7 +1730,7 @@ function renderHist(){
     }else rl=(!cn||cn>latestC)?t('h-wait'):'--';
     var div=document.createElement('div');div.className='hist-item';
     var hdr=document.createElement('div');hdr.className='hist-hdr';
-    var hcEl=document.createElement('span');hcEl.className='hist-conc';hcEl.textContent=cn?t('conc',{n:cn}):'--';
+    var hcEl=document.createElement('span');hcEl.className='hist-conc';hcEl.textContent=cn?t('conc',{n:cn}):'--';var vt=virTag(cn);if(vt){hcEl.textContent='✨ '+vt;hcEl.classList.add('vd-tag');}
     var hdEl=document.createElement('span');hdEl.className='hist-date';hdEl.textContent=item.dt;
     hdr.appendChild(hcEl);hdr.appendChild(hdEl);
     var bl=document.createElement('div');bl.className='hist-balls';
@@ -1723,8 +1739,8 @@ function renderHist(){
     var bd=document.createElement('span');bd.className='hbadge '+rc;bd.textContent=rl;
     var del=document.createElement('button');del.className='btn-d';del.textContent=t('del');
     del.onclick=function(){setH(getH().filter(function(x){return x.id!==item.id;}));renderHist();};
-    ft.appendChild(bd);ft.appendChild(del);
-    div.appendChild(hdr);div.appendChild(bl);div.appendChild(ft);
+    ft.appendChild(bd);ft.appendChild(del);var md=null;if(/^(gen|vir|fech|man)$/.test(item.src||'')){md=document.createElement('div');md.className='hist-made'+(item.src==='vir'?' vir':'');md.textContent=t('made-'+item.src);}
+    div.appendChild(hdr);div.appendChild(bl);if(md)div.appendChild(md);div.appendChild(ft);
     cont.appendChild(div);
   });
 }
