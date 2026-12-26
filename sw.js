@@ -1,4 +1,5 @@
-const CACHE = 'sortemax-v72';
+const CACHE = 'sortemax-v73';
+const VER = '2.5.27'; // index.html 의 APP_VERSION 과 늘 같게 — 열려 있는 화면이 옛 판인지 이것으로 앎
 const ASSETS = [
   '/',
   '/index.html',
@@ -10,7 +11,7 @@ const ASSETS = [
   '/icons/duriup-yt.png',
   '/icons/cinema-ballad.jpg',
   '/icons/qr-baixar.svg',
-  '/kit/duriup-kit.js?v=30'
+  '/kit/duriup-kit.js?v=31'
 ];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap';
 
@@ -19,7 +20,8 @@ self.addEventListener('install', function(e) {
     caches.open(CACHE).then(function(c) {
       // 글꼴은 실패해도 설치가 막히지 않게 따로 받음
       c.add(FONT_CSS).catch(function() {});
-      return c.addAll(ASSETS);
+      // 브라우저에 남은 옛 파일(10분)을 저장하지 않게 새로 받음
+      return c.addAll(ASSETS.map(function(u) { return new Request(u, { cache: 'reload' }); }));
     })
   );
   self.skipWaiting();
@@ -35,6 +37,10 @@ self.addEventListener('activate', function(e) {
     })
   );
   self.clients.claim();
+});
+
+self.addEventListener('message', function(e) {
+  if (e.data === 'ver' && e.ports[0]) e.ports[0].postMessage(VER);
 });
 
 self.addEventListener('fetch', function(e) {
