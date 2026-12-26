@@ -76,7 +76,7 @@ button{touch-action:manipulation}
 .glow-gold{background:var(--gold);bottom:-18vh;right:-20vw;animation-delay:-7s}
 @keyframes aura{0%{transform:scale(1)}100%{transform:scale(1.15) translate(5vw,5vh)}}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--sat);background:#06140e;z-index:10000;pointer-events:none} /* 아이폰 홈 화면 앱: 상태줄 글자(흰색)가 밝은 테마에서 안 보이던 것 [검증실 1222] */
-.save-ask{background:var(--greenT);border:1px solid var(--greenB);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.save-ask .sa-q{font-weight:800;font-size:.95rem;color:var(--t1)}.save-ask .sa-d{font-size:.82rem;color:var(--t2)}.save-ask .sa-row{display:flex;gap:8px;flex-wrap:wrap}.save-ask .sa-all{width:auto;min-height:44px;padding:0 18px;font-size:.9rem}.save-ask .sa-auto{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--t2);min-height:44px;cursor:pointer}.save-ask .sa-auto input{width:20px;height:20px;accent-color:var(--green)}
+.save-ask{background:var(--greenT);border:1px solid var(--greenB);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.sa-quick{align-self:flex-start;min-height:44px;white-space:normal;text-align:left}.save-ask .sa-q{font-weight:800;font-size:.95rem;color:var(--t1)}.save-ask .sa-d{font-size:.82rem;color:var(--t2)}.save-ask .sa-row{display:flex;gap:8px;flex-wrap:wrap}.save-ask .sa-all{width:auto;min-height:44px;padding:0 18px;font-size:.9rem}.save-ask .sa-auto{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--t2);min-height:44px;cursor:pointer}.save-ask .sa-auto input{width:20px;height:20px;accent-color:var(--green)}
 .wa-canal{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surf);border:1px solid var(--greenB);border-radius:16px;padding:12px 14px;margin-bottom:14px;cursor:pointer;color:var(--t1);font:inherit;min-height:56px}.wa-canal .wc-ic{font-size:1.4rem}.wa-canal .wc-t{flex:1;display:flex;flex-direction:column;gap:2px}.wa-canal .wc-t span{font-size:.8rem;color:var(--t3)}.wa-canal .wc-go{color:var(--green);font-weight:800}
 .my-band{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--greenB);border-left:4px solid var(--green);border-radius:16px;padding:10px 8px 10px 14px;cursor:pointer}.my-band.off{display:none}.my-band .mb-t{flex:1;font-weight:700;font-size:.92rem;color:var(--t1)}.my-band .mb-s{display:block;font-weight:500;font-size:.78rem;color:var(--t3)}.my-band .mb-x{background:none;border:0;color:var(--t3);font-size:1.1rem;min-width:44px;min-height:44px;cursor:pointer}
 .wrap{width:100%;max-width:480px;margin:0 auto;padding:calc(10px + var(--sat)) 12px calc(96px + var(--sab));display:flex;flex-direction:column;gap:14px;min-height:100vh;min-height:100dvh}
@@ -303,7 +303,7 @@ footer .warn{color:var(--t3)}
 .upd{font-size:.72rem;color:var(--t3);margin-top:8px;text-align:right}
 .nd-est{font-size:.76rem;color:var(--t2);margin-top:2px}
 .nd-est b{color:var(--gold)}
-.vd-tag{color:var(--gold);font-weight:700;font-size:.8rem;line-height:1.35}.next-draw .vd-tag{margin-top:3px}.hist-conc.vd-tag{color:var(--gold);font-size:.86rem}.hist-date{flex:none;margin-left:8px}.save-ask .sa-d .vd-tag{display:block;margin-bottom:3px}
+.vd-tag{color:var(--gold);font-weight:700;font-size:.8rem;line-height:1.35}.next-draw .vd-tag{margin-top:3px}.next-draw.nd-off{display:none}#p-hist.has .out-card{order:-1}.hist-conc.vd-tag{color:var(--gold);font-size:.86rem}.hist-date{flex:none;margin-left:8px}.save-ask .sa-d .vd-tag{display:block;margin-bottom:3px}
 .hist-made{font-size:.72rem;color:var(--t2);margin:0 0 8px}.hist-made.vir{color:var(--gold);font-weight:700}
 .warn-ic{font-size:2.4rem;text-align:center}
 .warn-msg{font-size:.92rem;color:var(--t1);line-height:1.6;text-align:center}
@@ -758,7 +758,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.25';
+var APP_VERSION='2.5.26';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1279,7 +1279,7 @@ function kitInit(){
 var HOWTO=[1,2,3,4,5,6].map(function(n,k){var im={};['pt','es','en','ko','zh'].forEach(function(l){im[l]='howto/'+l+'-'+n+'.webp';});return {img:im,t:HOWTO_T[k].t,d:HOWTO_T[k].d};});
 function dash2Sync(){var d=el('dash'),d2=el('dash2');if(!d||!d2)return;var f=function(){d2.classList.toggle('on',d.classList.contains('on'));};f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['class']});}
 function tabInit(){
-  document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');var di=el('dkInstall');if(di)di.hidden=DKI_OFF||tg!=='p-gen';if(tg==='p-hist'){renderHist();myBandSeen();}else myBand();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
+  document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');topSync(tg);if(tg==='p-hist'){renderHist();myBandSeen();}else myBand();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
   // 앱 바로가기·링크로 탭 바로 열기: ?tab=gen|fech|sim|hist|res|cont [1121, Play 1.0.2 바로가기]
   try{var qtab=new URLSearchParams(location.search).get('tab');var qb=qtab&&document.querySelector('.tab[data-t="p-'+qtab.replace(/[^a-z]/g,'')+'"]');if(qb){qb.click();track('shortcut_open',{tab:qtab});}else if(qtab==='vir'){openVir();track('shortcut_open',{tab:qtab});}}catch(e){}
   el('dash').classList.toggle('on',!!document.querySelector('.tab.on[data-t="p-gen"]'));
@@ -1561,10 +1561,11 @@ function renderVir(anim){
   el('virCost').classList.remove('hidden');
   el('virCost').innerHTML=t('cost',{n:virGames.length,p:brl(PRICE),t:'<b>'+brl(virGames.length*PRICE)+'</b>'})+'<br><span style="color:var(--t3)">'+t('odds')+'</span>';
 }
+function topSync(tg){var n=el('nextDraw'),di=el('dkInstall');if(n)n.classList.toggle('nd-off',tg==='p-vir'||(tg==='p-hist'&&getH().length>0));if(di)di.hidden=DKI_OFF||tg!=='p-gen';}/* 특집·내 번호는 그 내용이 맨 위 [검증실 1226] */
 function openVir(){
   document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
   el('p-vir').classList.add('on');el('dash').classList.remove('on');if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab('p-vir');
-  renderVirStatic();virGlobe();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:'p-vir'});
+  topSync('p-vir');renderVirStatic();virGlobe();window.scrollTo(0,0);track('tab_view',{tab:'p-vir'});
 }
 function virInit(){
   el('virEntry').onclick=function(){track('vir_entry');openVir();};
@@ -1576,7 +1577,7 @@ function virInit(){
     if(!VIRADA.length)return;var q=parseInt(el('vQty').value)||1,btn=el('btnVir'),gl=el('virGlobe');
     virGames=[];for(var i=0;i<q;i++)virGames.push(genUnique(function(){return genVir(VMODE);},virGames));
     btn.disabled=true;gl.classList.add('spin');VG.spin=true;vgRun();
-    setTimeout(function(){gl.classList.remove('spin');VG.spin=false;vgRun();renderVir(true);saveBar('virList',virGames,'vir');btn.disabled=false;var r=el('virList');showRes(r&&(r.firstElementChild||r));},1300);
+    setTimeout(function(){gl.classList.remove('spin');VG.spin=false;vgRun();renderVir(true);saveBar('virList',virGames,'vir');btn.disabled=false;showRes(el('virList'));},1300);
     track('vir_generate',{mode:VMODE,qty:q});
   };
   el('btnCopyVir').onclick=function(){copyTxt(virGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
@@ -1698,21 +1699,22 @@ function autoSaveOn(){try{return localStorage.getItem('sm_autosave')==='1';}catc
 function vdLine(box,why){var v=virTag(nextConc());if(!v)return;var b=document.createElement('span');b.className='vd-tag';b.textContent='✨ '+v;if(why)box.insertBefore(document.createTextNode(t('vd-why')+(curLang==='zh'?'':' ')),box.firstChild);box.insertBefore(b,box.firstChild);}
 function saveBar(listId,games,src){
   var list=el(listId);if(!list||!games||!games.length)return;var old=list.querySelector('.save-ask');if(old)old.remove();
-  var bar=document.createElement('div');bar.className='save-ask';list.insertBefore(bar,list.firstChild);
+  var bar=document.createElement('div');bar.className='save-ask';list.appendChild(bar);/* 만든 번호가 먼저, 저장 상자는 그 아래 [검증실 1226] */
+  var qk=list.querySelector('.sa-quick');if(qk)qk.remove();qk=null;if(games.length>2){qk=document.createElement('button');qk.type='button';qk.className='btn-s sa-quick';list.insertBefore(qk,list.firstChild);}
   var rows=function(){return list.querySelectorAll('.game-row');};var ids=[];
   var mark=function(on){rows().forEach(function(r){var b=r.querySelector('.btn-s');if(!b)return;if(on){b.textContent='✅';b.disabled=true;}else{b.textContent=b.dataset.lbl||('💾 '+t('save'));b.disabled=false;}});};
   rows().forEach(function(r){var b=r.querySelector('.btn-s');if(b&&!b.dataset.lbl)b.dataset.lbl=b.textContent;});
   var saveAll=function(){ids=[];games.forEach(function(g){var id=quickSave(g,src);if(id)ids.push(id);});mark(true);done();track('save_all',{src:src,n:games.length,auto:autoSaveOn()?1:0});};
   var autoBox=function(){var lb=document.createElement('label');lb.className='sa-auto';var cb=document.createElement('input');cb.type='checkbox';cb.checked=autoSaveOn();cb.onchange=function(){try{if(cb.checked)localStorage.setItem('sm_autosave','1');else localStorage.removeItem('sm_autosave');}catch(e){}track('autosave_'+(cb.checked?'on':'off'));if(cb.checked&&!ids.length)saveAll();};lb.appendChild(cb);lb.appendChild(document.createTextNode(' '+t('sa-auto')));return lb;};
-  var ask=function(){bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent='💾 '+t('sa-q');var d=document.createElement('div');d.className='sa-d';d.textContent=t('sa-d',{c:nextConc()});vdLine(d,true);var row=document.createElement('div');row.className='sa-row';var b=document.createElement('button');b.className='btn-p sa-all';b.textContent=t('sa-all',{n:games.length});b.onclick=saveAll;row.appendChild(b);bar.appendChild(q);bar.appendChild(d);bar.appendChild(row);bar.appendChild(autoBox());};
-  var done=function(){bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent=t('sa-done',{n:games.length,c:nextConc()});var dv=document.createElement('div');dv.className='sa-d';vdLine(dv);var row=document.createElement('div');row.className='sa-row';var u=document.createElement('button');u.className='btn-s';u.textContent=t('sa-undo');u.onclick=function(){var l=getH().filter(function(x){return ids.indexOf(x.id)<0;});setH(l);ids=[];mark(false);ask();toast(t('sa-undone'));track('save_undo',{src:src});};var go=document.createElement('button');go.className='btn-s';go.textContent=t('sa-see');go.onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();};row.appendChild(go);row.appendChild(u);bar.appendChild(q);if(dv.firstChild)bar.appendChild(dv);bar.appendChild(row);bar.appendChild(autoBox());};
+  var ask=function(){if(qk){qk.textContent='💾 '+t('sa-all',{n:games.length});qk.disabled=false;qk.onclick=saveAll;}bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent='💾 '+t('sa-q');var d=document.createElement('div');d.className='sa-d';d.textContent=t('sa-d',{c:nextConc()});vdLine(d,true);var row=document.createElement('div');row.className='sa-row';var b=document.createElement('button');b.className='btn-p sa-all';b.textContent=t('sa-all',{n:games.length});b.onclick=saveAll;row.appendChild(b);bar.appendChild(q);bar.appendChild(d);bar.appendChild(row);bar.appendChild(autoBox());};
+  var done=function(){if(qk){qk.textContent='✅ '+t('sa-done',{n:games.length,c:nextConc()});qk.disabled=true;}bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent=t('sa-done',{n:games.length,c:nextConc()});var dv=document.createElement('div');dv.className='sa-d';vdLine(dv);var row=document.createElement('div');row.className='sa-row';var u=document.createElement('button');u.className='btn-s';u.textContent=t('sa-undo');u.onclick=function(){var l=getH().filter(function(x){return ids.indexOf(x.id)<0;});setH(l);ids=[];mark(false);ask();toast(t('sa-undone'));track('save_undo',{src:src});};var go=document.createElement('button');go.className='btn-s';go.textContent=t('sa-see');go.onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();};row.appendChild(go);row.appendChild(u);bar.appendChild(q);if(dv.firstChild)bar.appendChild(dv);bar.appendChild(row);bar.appendChild(autoBox());};
   if(autoSaveOn())saveAll();else ask();
 }
 function addHist(){
   if(ST.hSel.length!==6){toast(t('need6'));return;}
   var conc=parseInt(el('hConc').value)||nextConc();
   var l=getH();l.unshift({id:Date.now()+Math.random(),c:conc,nums:ST.hSel.slice().sort(function(a,b){return a-b;}),dt:today(),src:'man'});
-  setH(l);resetGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);el('hConc').value='';renderHist();
+  setH(l);resetGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);el('hConc').value='';renderHist();showRes(el('histList').firstElementChild);
   toast(t('added'));
 }
 // 저장한 번호에 새 결과가 나오면 첫 화면 맨 위에 띠 — 다음에 앱을 열었을 때 [기획부 1223, 웹 알림 없는 아이폰 대안]
@@ -1725,7 +1727,7 @@ function myBand(){
 }
 function myBandSeen(){var b=el('myBand');try{if(b&&b.dataset.c)localStorage.setItem('sm_band_seen',b.dataset.c);}catch(e){}if(b)b.classList.add('off');}
 function renderHist(){
-  var list=getH(),cont=el('histList');
+  var list=getH(),cont=el('histList');el('p-hist').classList.toggle('has',list.length>0);if(el('p-hist').classList.contains('on'))topSync('p-hist');
   if(!list.length){cont.innerHTML='<div class="hist-empty">'+t('hist-empty')+'</div>';return;}
   cont.innerHTML='';
   var latestC=ST.latest?ST.latest.concurso:0;
@@ -1812,7 +1814,7 @@ window.onload=function(){
   el('qMinus').onclick=function(){var q=parseInt(el('qVal').value);if(q>1)el('qVal').value=q-1;};
   el('qPlus').onclick=function(){var q=parseInt(el('qVal').value);if(q<10)el('qVal').value=q+1;};
   el('lBirth').oninput=function(){var q=this.value.replace(/\D/g,'');if(q.length>=3)q=q.slice(0,2)+'/'+q.slice(2);if(q.length>=6)q=q.slice(0,5)+'/'+q.slice(5,9);this.value=q;};
-  el('btnGen').onclick=function(){var mode=document.querySelector('input[name="gMode"]:checked').value,qty=parseInt(el('qVal').value);if(mode==='lucky'){var n=el('lName').value.trim(),b=el('lBirth').value;if(!n||!b){toast(t('fill-lucky'));return;}genGames=[genLucky(n,b)];}else{genGames=[];for(var i=0;i<qty;i++)genGames.push(genUnique(mode==='smart'?genSmart:genRandom,genGames));}renderGen();saveBar('genList',genGames,'gen');showRes(el('genList').querySelector('.save-ask,.game-row')||el('genList'));track('generate_games',{mode:mode,qty:genGames.length});};
+  el('btnGen').onclick=function(){var mode=document.querySelector('input[name="gMode"]:checked').value,qty=parseInt(el('qVal').value);if(mode==='lucky'){var n=el('lName').value.trim(),b=el('lBirth').value;if(!n||!b){toast(t('fill-lucky'));return;}genGames=[genLucky(n,b)];}else{genGames=[];for(var i=0;i<qty;i++)genGames.push(genUnique(mode==='smart'?genSmart:genRandom,genGames));}renderGen();saveBar('genList',genGames,'gen');showRes(el('genList'));track('generate_games',{mode:mode,qty:genGames.length});};
   virInit();
   el('btnCopyGen').onclick=function(){copyTxt(genGames.map(function(g){return g.map(pad).join(' ');}).join('\n'));};
   el('btnDlGen').onclick=function(){dlTxt(genGames.map(function(g,i){return t('game',{n:i+1})+': '+g.map(pad).join(' - ');}).join('\n'),'sortemax-jogos.txt');};
