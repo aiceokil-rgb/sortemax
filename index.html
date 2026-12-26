@@ -391,6 +391,9 @@ footer .warn{color:var(--t3)}
 .fb.g{background:radial-gradient(circle at 30% 30%,#ffd54a 0%,#8a5a00 85%)}
 @keyframes drift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(18px,-26px) rotate(160deg)}}
 @media (max-width:420px){.tab{font-size:.6rem;letter-spacing:-.02em;padding:6px 0}.num-grid{grid-template-columns:repeat(6,1fr);gap:6px}.num-btn{font-size:.95rem;border-radius:11px}.ball{width:42px;height:42px;font-size:1rem}.w-title{font-size:2.1rem}}
+/* 짧은 화면(삼성 인터넷처럼 위아래 줄이 있는 때): 환영 그림·글을 줄여 단추에 안 가리게 [1225] */
+@media (max-height:700px){.w-hero{padding:14px 0 4px}.w-logo{width:80px;height:80px}.w-title{font-size:1.9rem;margin-top:6px}.w-title br{display:none}.w-free{margin-top:10px;font-size:1.05rem;padding:6px 16px}.w-sub{margin-top:10px;font-size:.92rem;line-height:1.4}.w-chips{margin-top:8px}.w-foot{padding-top:8px;padding-bottom:calc(10px + var(--sab))}.w-cta{min-height:52px}.w-legal{margin-top:8px;font-size:.66rem;line-height:1.4}}
+@media (max-height:540px){.w-chips{display:none}.w-logo{width:56px;height:56px}}
 /* 글자 150%·아주 좁은 폰(폭 276~330): 숫자판 5칸, 환영 언어 줄 줄이기 — 옆으로 안 넘치게 [1225] */
 @media (max-width:330px){.num-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.w-lang{min-width:30px;padding:0 3px}.w-langs{gap:2px}}
 @media (max-width:350px){.ball{width:38px;height:38px}.gball{width:34px;height:34px;font-size:.88rem}.tab{font-size:.56rem}.hdr-logo h1{font-size:1rem}}
@@ -461,7 +464,7 @@ footer .warn{color:var(--t3)}
         <text x="50" y="47" text-anchor="middle" font-family="Outfit,Arial Black,sans-serif" font-size="20" font-weight="900" fill="#04140b">Sorte</text>
         <text x="50" y="68" text-anchor="middle" font-family="Outfit,Arial Black,sans-serif" font-size="16" font-weight="900" fill="#ffd54a">MAX</text>
       </svg>
-      <h1 class="w-title" id="w-title">Sorte<span class="gr">Max</span><br>Mega</h1>
+      <h1 class="w-title" id="w-title">Sorte<span class="gr">Max</span><br> Mega</h1>
       <div class="w-free"><span>🎁</span><span data-i="w-free">100% GRÁTIS</span></div>
       <p class="w-sub" data-i="w-sub">Gere seus jogos da Mega-Sena em segundos. Abra e use — sem cadastro.</p>
       <div class="w-chips">
@@ -755,7 +758,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.24';
+var APP_VERSION='2.5.25';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
