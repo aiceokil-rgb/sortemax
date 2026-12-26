@@ -1,5 +1,5 @@
-const CACHE = 'sortemax-v73';
-const VER = '2.5.27'; // index.html 의 APP_VERSION 과 늘 같게 — 열려 있는 화면이 옛 판인지 이것으로 앎
+const CACHE = 'sortemax-v74';
+const VER = '2.5.28'; // index.html 의 APP_VERSION 과 늘 같게 — 열려 있는 화면이 옛 판인지 이것으로 앎
 const ASSETS = [
   '/',
   '/index.html',
@@ -11,7 +11,7 @@ const ASSETS = [
   '/icons/duriup-yt.png',
   '/icons/cinema-ballad.jpg',
   '/icons/qr-baixar.svg',
-  '/kit/duriup-kit.js?v=31'
+  '/kit/duriup-kit.js?v=32'
 ];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap';
 
