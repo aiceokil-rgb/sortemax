@@ -268,6 +268,7 @@ th{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;color:var(--
 td{padding:8px 6px;border-bottom:1px solid var(--bd);font-size:.8rem;vertical-align:middle;color:var(--t1)}
 .tbl-empty{text-align:center;padding:24px!important;color:var(--t2)}
 .tballs{display:flex;gap:3px;flex-wrap:wrap}
+td .btn-s{white-space:nowrap}@media (min-width:360px){.tballs{flex-wrap:nowrap}}
 .tball{width:26px;height:26px;border-radius:50%;background:var(--greenT);border:1px solid var(--greenB);color:var(--t1);font-family:'Outfit',sans-serif;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center}
 .pag{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px}
 .pag-info{font-size:.8rem;color:var(--t2)}
@@ -754,7 +755,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.23';
+var APP_VERSION='2.5.24';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
