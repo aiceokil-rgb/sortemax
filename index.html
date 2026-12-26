@@ -31,7 +31,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){var t='';try{t=localStorage.getItem('sm_theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]
 </script>
-<script src="/kit/duriup-kit.js?v=26"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=30"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -145,7 +145,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--sat);ba
 .tab.on{color:var(--green);background:var(--greenT)}.tab.on svg{opacity:1}
 .panel{display:none;animation:fadein .35s ease-out}.panel.on{display:block}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.layout{display:grid;grid-template-columns:1fr;gap:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .title-row{display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .help-btn{width:28px;height:28px;border-radius:50%;background:var(--greenT);border:1.5px solid var(--greenB);color:var(--green);font-size:.8rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .help-box{display:none;background:var(--greenT);border:1px solid var(--greenB);border-radius:12px;padding:12px 14px;font-size:.82rem;color:var(--t1);line-height:1.65;margin:6px 0 4px}
@@ -390,6 +390,8 @@ footer .warn{color:var(--t3)}
 .fb.g{background:radial-gradient(circle at 30% 30%,#ffd54a 0%,#8a5a00 85%)}
 @keyframes drift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(18px,-26px) rotate(160deg)}}
 @media (max-width:420px){.tab{font-size:.6rem;letter-spacing:-.02em;padding:6px 0}.num-grid{grid-template-columns:repeat(6,1fr);gap:6px}.num-btn{font-size:.95rem;border-radius:11px}.ball{width:42px;height:42px;font-size:1rem}.w-title{font-size:2.1rem}}
+/* 글자 150%·아주 좁은 폰(폭 276~330): 숫자판 5칸, 환영 언어 줄 줄이기 — 옆으로 안 넘치게 [1225] */
+@media (max-width:330px){.num-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.w-lang{min-width:30px;padding:0 3px}.w-langs{gap:2px}}
 @media (max-width:350px){.ball{width:38px;height:38px}.gball{width:34px;height:34px;font-size:.88rem}.tab{font-size:.56rem}.hdr-logo h1{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -752,7 +754,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.22';
+var APP_VERSION='2.5.23';
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1434,11 +1436,14 @@ function genSmart(){
   }
   return genRandom();
 }
+// 행운 번호: 이름+생일 글자 전체를 섞어 씨앗으로 씀 — 같은 사람은 늘 같은 번호, 다른 사람은 고르게 퍼짐(옛 식은 약 250가지뿐) [기획부 1225]
 function genLucky(name,bd){
-  var nv=0,cn=name.toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');for(var i=0;i<cn.length;i++)nv+=(cn.charCodeAt(i)-96);
-  if(!nv){for(var q=0;q<name.length;q++)nv+=name.charCodeAt(q)%97;}if(!nv)nv=7;
-  var dd=bd.replace(/[^0-9]/g,''),dv=0;for(var j=0;j<dd.length;j++)dv+=parseInt(dd[j]);if(!dv)dv=12;
-  var g=[],c=1;while(g.length<6){var seed=(nv*dv*(c+3)+(c*7))%60+1;if(!g.includes(seed))g.push(seed);c++;if(c>100){var r=Math.floor(Math.random()*60)+1;if(!g.includes(r))g.push(r);}}
+  var k=name.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/\s+/g,' ')+'|'+bd.replace(/[^0-9]/g,'');
+  var h=[1779033703,3144134277,1013904242,2773480762],m=[597399067,2869860233,951274213,2716044179],i,x;
+  for(i=0;i<k.length;i++){var c=k.charCodeAt(i);for(x=0;x<4;x++)h[x]=h[(x+1)%4]^Math.imul(h[x]^c,m[x]);}
+  function next(){var r=(h[0]+h[1]|0)+h[3]|0;h[3]=h[3]+1|0;h[0]=h[1]^h[1]>>>9;h[1]=h[2]+(h[2]<<3)|0;h[2]=h[2]<<21|h[2]>>>11;h[2]=h[2]+r|0;return(r>>>0)/4294967296;}
+  for(i=0;i<20;i++)next();
+  var g=[];while(g.length<6){var n=Math.floor(next()*60)+1;if(!g.includes(n))g.push(n);}
   return g.sort(function(a,b){return a-b;});
 }
 function renderGen(){
