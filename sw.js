@@ -1,11 +1,11 @@
 // 고칠 때마다 아래 v 를 올린다(index.html 의 APP_VERSION · novidades.json 맨 앞 판 · baixar #ver 와 같게). 안 올리면 설치한 사람에게 새 판이 안 감.
 // 화면 파일은 kit 공용 워커(dk-sw)가 "꽂힌 판"에서 꺼낸다 — 새 판은 [업데이트]를 누를 때 들어간다 [KIL 1227]
-importScripts('/kit/dk-sw.js?v=1504');
-var VER = '2.5.33';
+importScripts('/kit/dk-sw.js?v=1505');
+var VER = '2.5.34';
 dkSW({
   app: 'sortemax', v: VER,
   // 페이지가 실제로 부르는 주소 그대로(?v 포함). js 는 빠짐없이
-  shell: ['/', '/index.html', '/manifest.json', '/kit/duriup-kit.js?v=1504',
+  shell: ['/', '/index.html', '/manifest.json', '/kit/duriup-kit.js?v=1505',
     '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-192.png', '/icons/maskable-512.png',
     '/icons/duriup-yt.png', '/icons/cinema-ballad.jpg', '/icons/qr-baixar.svg'],
   old: function (k) { return /^sortemax-v\d+$/.test(k); },   // 옛 셸 캐시만 지움
