@@ -1,5 +1,27 @@
 [
 {
+ "v": "2.5.38",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Os números ficavam em outra posição que no volante de papel",
+    "es": "Los números estaban en otra posición que en el boleto de papel",
+    "en": "Numbers sat in different places than on the paper slip",
+    "ko": "번호 자리가 종이와 달라 옮겨 적을 때 헷갈렸어요",
+    "zh": "号码位置和纸质投注单不一样，抄写时容易弄混"
+   },
+   "f": {
+    "pt": "Agora são 10 por linha, igual ao papel: 01–10, 11–20 … 51–60",
+    "es": "Ahora son 10 por fila, igual que en el papel: 01–10, 11–20 … 51–60",
+    "en": "Now 10 per row, just like the paper: 01–10, 11–20 … 51–60",
+    "ko": "이제 종이처럼 한 줄에 10개예요: 01~10, 11~20 … 51~60",
+    "zh": "现在和纸上一样每行10个：01–10、11–20 … 51–60"
+   }
+  }
+ ]
+},
+{
  "v": "2.5.37",
  "urgent": false,
  "items": [

@@ -31,7 +31,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){var t='';try{t=localStorage.getItem('sm_theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]
 </script>
-<script src="/kit/duriup-kit.js?v=1507"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=1509"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -216,8 +216,9 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:var(--sat);ba
 .grid-hdr{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:10px;flex-wrap:wrap;gap:4px;color:var(--t2)}
 .grid-hdr strong{color:var(--green)}
 .grid-tgt{color:var(--gold);font-weight:600}
-.num-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:10px}
-.num-btn{aspect-ratio:1;min-height:34px;background:var(--surf);border:1px solid var(--bd);color:var(--t1);font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;border-radius:9px;cursor:pointer;outline:none;display:flex;align-items:center;justify-content:center;transition:var(--tf)}
+/* 종이(volante)와 같은 자리: 늘 10칸 × 6줄(01~10, 11~20 … 51~60) — 폭에 따라 칸 수를 바꾸지 않는다 [KIL 1229] */
+.num-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px 2px;margin-bottom:10px}
+.num-btn{height:44px;padding:0;min-width:0;touch-action:manipulation;background:var(--surf);border:1px solid var(--bd);color:var(--t1);font-family:'Outfit',sans-serif;font-size:min(1rem,4.4vw);font-variant-numeric:tabular-nums;font-weight:600;border-radius:8px;cursor:pointer;outline:none;display:flex;align-items:center;justify-content:center;transition:var(--tf)}
 .num-btn.on{background:radial-gradient(circle at 30% 30%,var(--green) 0%,var(--green2) 100%);border-color:var(--green);color:var(--onAccent);font-weight:800;box-shadow:0 0 8px var(--greenB);animation:pop .3s ease-out}
 @keyframes pop{0%{transform:scale(.9)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
 .g-acts{display:flex;justify-content:space-between;gap:8px}
@@ -390,12 +391,12 @@ footer .warn{color:var(--t3)}
 .fb{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;color:#fff;background:radial-gradient(circle at 30% 30%,#36d987 0%,#0a5a30 85%);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:.4;z-index:1;animation:drift 9s ease-in-out infinite alternate}
 .fb.g{background:radial-gradient(circle at 30% 30%,#ffd54a 0%,#8a5a00 85%)}
 @keyframes drift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(18px,-26px) rotate(160deg)}}
-@media (max-width:420px){.num-grid{grid-template-columns:repeat(6,1fr);gap:6px}.num-btn{font-size:.95rem;border-radius:11px}.ball{width:42px;height:42px;font-size:1rem}.w-title{font-size:2.1rem}}
+@media (max-width:420px){.grid-wrap{margin:0 -14px;padding:10px 4px}.grid-hdr,.g-acts{padding:0 8px}.ball{width:42px;height:42px;font-size:1rem}.w-title{font-size:2.1rem}}
 /* 짧은 화면(삼성 인터넷처럼 위아래 줄이 있는 때): 환영 그림·글을 줄여 단추에 안 가리게 [1225] */
 @media (max-height:700px){.w-hero{padding:14px 0 4px}.w-logo{width:80px;height:80px}.w-title{font-size:1.9rem;margin-top:6px}.w-title br{display:none}.w-free{margin-top:10px;font-size:1.05rem;padding:6px 16px}.w-sub{margin-top:10px;font-size:.92rem;line-height:1.4}.w-chips{margin-top:8px}.w-foot{padding-top:8px;padding-bottom:calc(10px + var(--sab))}.w-cta{min-height:52px}.w-legal{margin-top:8px;font-size:.66rem;line-height:1.4}}
 @media (max-height:540px){.w-chips{display:none}.w-logo{width:56px;height:56px}}
-/* 글자 150%·아주 좁은 폰(폭 276~330): 숫자판 5칸, 환영 언어 줄 줄이기 — 옆으로 안 넘치게 [1225] */
-@media (max-width:330px){.num-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.w-lang{min-width:30px;padding:0 3px}.w-langs{gap:2px}}
+/* 글자 150%·아주 좁은 폰(폭 276~330): 환영 언어 줄 줄이기 — 옆으로 안 넘치게 [1225] */
+@media (max-width:330px){.w-lang{min-width:30px;padding:0 3px}.w-langs{gap:2px}}
 @media (max-width:350px){.ball{width:38px;height:38px}.gball{width:34px;height:34px;font-size:.88rem}.hdr-logo h1{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -758,7 +759,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.37'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
+var APP_VERSION='2.5.38'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1719,6 +1720,7 @@ function saveBar(listId,games,src){
   var ask=function(){if(qk){qk.textContent='💾 '+t('sa-all',{n:games.length});qk.disabled=false;qk.onclick=saveAll;}bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent='💾 '+t('sa-q');var d=document.createElement('div');d.className='sa-d';d.textContent=t('sa-d',{c:nextConc()});vdLine(d,true);var row=document.createElement('div');row.className='sa-row';var b=document.createElement('button');b.className='btn-p sa-all';b.textContent=t('sa-all',{n:games.length});b.onclick=saveAll;row.appendChild(b);bar.appendChild(q);bar.appendChild(d);bar.appendChild(row);bar.appendChild(autoBox());};
   var done=function(){if(qk){qk.textContent='✅ '+t('sa-done',{n:games.length,c:nextConc()});qk.disabled=true;}bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent=t('sa-done',{n:games.length,c:nextConc()});var dv=document.createElement('div');dv.className='sa-d';vdLine(dv);var row=document.createElement('div');row.className='sa-row';var u=document.createElement('button');u.className='btn-s';u.textContent=t('sa-undo');u.onclick=function(){var l=getH().filter(function(x){return ids.indexOf(x.id)<0;});setH(l);ids=[];mark(false);ask();toast(t('sa-undone'));track('save_undo',{src:src});};var go=document.createElement('button');go.className='btn-s';go.textContent=t('sa-see');go.onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();};row.appendChild(go);row.appendChild(u);bar.appendChild(q);if(dv.firstChild)bar.appendChild(dv);bar.appendChild(row);bar.appendChild(autoBox());};
   if(autoSaveOn())saveAll();else ask();
+  if(window.DuriupKit&&DuriupKit.next)DuriupKit.next('sortemax_done',list);/* 번호·저장 상자 아래 다른 앱 한 줄(✕ = 그날 안 보임, kit 1.5.9) [KIL 1229] */
 }
 function addHist(){
   if(ST.hSel.length!==6){toast(t('need6'));return;}
