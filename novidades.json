@@ -1,5 +1,43 @@
 [
 {
+ "v": "2.5.37",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Depois do sorteio, o app demorava para procurar o resultado",
+    "es": "Después del sorteo, la app tardaba en buscar el resultado",
+    "en": "After a draw, the app was slow to look for the result",
+    "ko": "추첨이 끝나도 결과를 늦게 찾았어요",
+    "zh": "开奖后，应用查找结果较慢"
+   },
+   "f": {
+    "pt": "Agora ele procura logo após o horário do sorteio e mostra \"Aguardando resultado\"",
+    "es": "Ahora busca justo después de la hora del sorteo y muestra \"Esperando resultado\"",
+    "en": "It now checks right after draw time and shows \"Waiting for result\"",
+    "ko": "이제 추첨 시각이 지나면 바로 찾고 \"결과 기다리는 중\"이라고 보여요",
+    "zh": "现在开奖时间一过就查找，并显示“等待开奖结果”"
+   }
+  },
+  {
+   "p": {
+    "pt": "Com os números na tela, já dizia \"saiu o prêmio\" antes da contagem",
+    "es": "Con los números en pantalla, ya decía que hubo ganador antes del conteo",
+    "en": "It said \"jackpot won\" before winners were counted",
+    "ko": "당첨자 집계 전에도 당첨자가 있다고 보였어요",
+    "zh": "统计中奖者之前就显示头奖已开出"
+   },
+   "f": {
+    "pt": "Agora mostra \"Apurando ganhadores\" até a Caixa publicar",
+    "es": "Ahora muestra \"Contando ganadores\" hasta que la Caixa publique",
+    "en": "It now shows \"Counting winners\" until Caixa publishes",
+    "ko": "이제 Caixa 발표 전까지 \"당첨자 집계 중\"이라고 보여요",
+    "zh": "现在在 Caixa 公布前显示“正在统计中奖者”"
+   }
+  }
+ ]
+},
+{
  "v": "2.5.36",
  "urgent": false,
  "items": [

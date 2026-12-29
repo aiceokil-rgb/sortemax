@@ -35,7 +35,7 @@ function shell({ path, title, desc, h1, crumb, body, faq, src }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}/baixar/img/og.jpg">
+<meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}/baixar/img/og.jpg?v=2">
 <meta name="theme-color" content="#00a85a"><link rel="icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/resultado/r.css"><style>${CSS}</style>
 <script src="/kit/duriup-kit.js?v=24"></script><script>DuriupKit.stats({app:'sortemax'});</script>

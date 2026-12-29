@@ -5,6 +5,8 @@ on:
     # 추첨 직후(브라질 21h = UTC 00h, 일요일 11h = UTC 14h)와 하루 여러 번 확인
     - cron: '25 0,1,2,3,5 * * *'
     - cron: '25 11,14,15,17,20 * * *'
+    # 1월1일 Mega da Virada(11h 추첨) — 11시~15시 10분마다 [기획부 1229]
+    - cron: '*/10 14-17 1 1 *'
   workflow_dispatch:
 
 permissions:

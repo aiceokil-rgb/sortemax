@@ -62,20 +62,23 @@ const foot = `</main>
 
 const balls = (z, cls = '') => `<div class="balls ${cls}">${z.map(x => `<span>${p2(x)}</span>`).join('')}</div>`;
 
+// 최신 회차인데 당첨자가 모두 0명 = 아직 집계 중(번호만 먼저 나옴) → 당첨자 있음·없음을 쓰지 않는다 [1229]
+const pend = (n, d) => n === last && !(d && d.r || []).some(r => Number(r[0]) > 0);
 function page(n) {
   const z = draws[n], d = det[n] || null, dt = d && parseD(d.d);
   const dataTxt = dt ? `${DIAS[dt.getUTCDay()]}, ${d.d}` : '';
   const zs = z.map(p2).join(' ');
   const title = `Resultado Mega-Sena ${n}${d ? ' (' + d.d + ')' : ''}: ${zs}`;
-  const desc = `Mega-Sena concurso ${n}${d ? ', sorteio de ' + d.d : ''}: dezenas ${zs}.${d ? (d.a ? ' Acumulou.' : ' Teve ganhador da Sena.') : ''} Veja ganhadores, prêmios e análise das dezenas.`;
+  const desc = `Mega-Sena concurso ${n}${d ? ', sorteio de ' + d.d : ''}: dezenas ${zs}.${d && !pend(n, d) ? (d.a ? ' Acumulou.' : ' Teve ganhador da Sena.') : ''} Veja ganhadores, prêmios e análise das dezenas.`;
   let h = head(title, desc, `/resultado/${n}/`);
   h += `<nav class="crumb"><a href="/">Início</a> › <a href="/resultado/">Resultados</a> › Concurso ${n}</nav>`;
   h += `<h1>Resultado da Mega-Sena ${n}</h1>`;
   if (dataTxt) h += `<p class="date">Sorteio de ${dataTxt}</p>`;
   h += balls(z, 'big');
   if (d && d.o) h += `<p class="ord">Ordem do sorteio: ${d.o.map(p2).join(' · ')}</p>`;
-  if (d) h += `<p class="tag ${d.a ? 'acc' : 'win'}">${d.a ? 'Acumulou! Ninguém acertou as 6 dezenas.' : 'Teve ganhador(es) da Sena!'}</p>`;
-  if (d && d.r && d.r.length) {
+  if (d && pend(n, d)) h += '<p class="tag acc">A Caixa ainda está apurando os ganhadores.</p>';
+  else if (d) h += `<p class="tag ${d.a ? 'acc' : 'win'}">${d.a ? 'Acumulou! Ninguém acertou as 6 dezenas.' : 'Teve ganhador(es) da Sena!'}</p>`;
+  if (d && d.r && d.r.length && !pend(n, d)) {
     const fx = ['Sena (6 acertos)', 'Quina (5 acertos)', 'Quadra (4 acertos)'];
     h += `<section class="card"><h2>Ganhadores e prêmios</h2><table><thead><tr><th>Faixa</th><th>Ganhadores</th><th>Prêmio por ganhador</th></tr></thead><tbody>`;
     d.r.forEach((r, i) => { h += `<tr><td>${fx[i] || ''}</td><td>${Number(r[0] || 0).toLocaleString('pt-BR')}</td><td>${r[0] ? brl(r[1]) : '—'}</td></tr>`; });
@@ -103,7 +106,7 @@ function listPage(k, pages) {
   h += `<nav class="crumb"><a href="/">Início</a> › Resultados${k > 1 ? ' › página ' + k : ''}</nav><h1>${k === 1 ? 'Resultados da Mega-Sena' : 'Resultados da Mega-Sena — concursos ' + part[part.length - 1] + ' a ' + part[0]}</h1>`;
   if (k === 1) {
     const d = det[last];
-    h += `<section class="card hi"><h2><a href="/resultado/${last}/">Último resultado: concurso ${last}</a></h2>${d ? `<p class="date">${esc(d.d)}</p>` : ''}${balls(draws[last], 'big')}${d ? `<p class="tag ${d.a ? 'acc' : 'win'}">${d.a ? 'Acumulou!' : 'Teve ganhador(es) da Sena!'}</p>` : ''}<p><a href="/resultado/${last}/">Ver ganhadores e prêmios →</a></p></section>`;
+    h += `<section class="card hi"><h2><a href="/resultado/${last}/">Último resultado: concurso ${last}</a></h2>${d ? `<p class="date">${esc(d.d)}</p>` : ''}${balls(draws[last], 'big')}${d ? `<p class="tag ${d.a || pend(last, d) ? 'acc' : 'win'}">${pend(last, d) ? 'A Caixa ainda está apurando os ganhadores.' : d.a ? 'Acumulou!' : 'Teve ganhador(es) da Sena!'}</p>` : ''}<p><a href="/resultado/${last}/">Ver ganhadores e prêmios →</a></p></section>`;
   }
   h += `<ul class="list">` + part.map(n => `<li><a href="/resultado/${n}/"><span class="n">${n}</span><span class="d">${det[n] ? det[n].d : ''}</span><span class="z">${draws[n].map(p2).join(' ')}</span></a></li>`).join('') + `</ul>`;
   h += `<nav class="pages">` + Array.from({ length: pages }, (_, i) => i + 1).map(i => i === k ? `<b>${i}</b>` : `<a href="${i === 1 ? '/resultado/' : `/resultado/p/${i}/`}">${i}</a>`).join(' ') + `</nav>`;
