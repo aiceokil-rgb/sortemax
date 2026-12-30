@@ -391,6 +391,12 @@ footer .warn{color:var(--t3)}
 .fb{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;color:#fff;background:radial-gradient(circle at 30% 30%,#36d987 0%,#0a5a30 85%);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:.4;z-index:1;animation:drift 9s ease-in-out infinite alternate}
 .fb.g{background:radial-gradient(circle at 30% 30%,#ffd54a 0%,#8a5a00 85%)}
 @keyframes drift{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(18px,-26px) rotate(160deg)}}
+/* 번호 고르고 종이에 적기 [KIL 1229] */
+.pap-st{list-style:none;counter-reset:p;margin:2px 0 12px;padding:9px 11px;background:var(--greenT);border-radius:12px;font-size:.87rem;line-height:1.45;color:var(--t1)}.pap-st li{counter-increment:p;position:relative;padding:3px 0 3px 27px}.pap-st li::before{content:counter(p);position:absolute;left:0;top:4px;width:19px;height:19px;line-height:19px;border-radius:50%;background:var(--green2);color:#fff;font-size:.72rem;font-weight:800;text-align:center}
+#papSlots{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}.pap-pg{font-weight:800;font-size:.95rem;margin-top:6px}.pap-g{border:1px solid var(--bd);border-radius:14px;background:var(--surf);padding:4px 8px 9px}.pap-h{display:flex;align-items:center;gap:6px;min-height:44px}.pap-h b{flex:1;font-size:.95rem;white-space:nowrap}.pap-h .btn-s{min-height:44px;padding:4px 10px;white-space:nowrap}.pap-h .pap-w.on{background:var(--green2);border-color:var(--green2);color:#fff}.pap-ok{font-size:.78rem;font-weight:700;color:var(--green);white-space:nowrap}
+.pap-b{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;cursor:pointer}.pap-b i{font-style:normal;text-align:center;font:500 .8rem/22px 'Outfit',sans-serif;font-variant-numeric:tabular-nums;color:var(--t2);background:var(--surf2);border-radius:6px}.pap-b i.on{background:var(--green2);color:#fff;font-weight:800}.pap-g.dn{background:var(--greenT);border-color:var(--greenB)}.pap-g.dn .pap-b{opacity:.45}
+.pap-g.big{border:0;padding:0;background:none}.pap-g.big .pap-h{min-height:30px}.pap-ln{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 12px;border:1px dashed var(--bd);border-radius:14px;background:var(--surf);color:var(--t2);font-size:.87rem;text-align:left;cursor:pointer}.pap-ln b{color:var(--t1);font-size:.95rem;white-space:nowrap}
+.pap-note{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:.84rem;color:var(--t2)}.pap-note span{flex:1}.pap-note .btn-s{min-height:44px}.pap-miss{font-size:.84rem;color:var(--gold);font-weight:700;margin:0 0 8px}.pap-note.off,.pap-miss.off,.pap-new.off,#btnAddH.off{display:none}.pap-new{width:100%;min-height:48px;margin-top:8px}#papGo{display:none;width:100%;min-height:44px;margin-bottom:6px;white-space:normal}#p-hist.has #papGo{display:block}#p-hist.has .out-card .out-hdr{margin-bottom:5px;padding-bottom:4px}@media (max-width:300px){.pap-h{flex-wrap:wrap}.pap-h b{flex:1 0 100%;padding-top:6px}.pap-h .btn-s{flex:1}}@media (max-width:340px){.pap-g{padding:4px 5px 8px}.pap-h{gap:4px}.pap-h .btn-s{padding:4px 6px;font-size:.76rem}.pap-h b{font-size:.88rem}}
 @media (max-width:420px){.grid-wrap{margin:0 -14px;padding:10px 4px}.grid-hdr,.g-acts{padding:0 8px}.ball{width:42px;height:42px;font-size:1rem}.w-title{font-size:2.1rem}}
 /* 짧은 화면(삼성 인터넷처럼 위아래 줄이 있는 때): 환영 그림·글을 줄여 단추에 안 가리게 [1225] */
 @media (max-height:700px){.w-hero{padding:14px 0 4px}.w-logo{width:80px;height:80px}.w-title{font-size:1.9rem;margin-top:6px}.w-title br{display:none}.w-free{margin-top:10px;font-size:1.05rem;padding:6px 16px}.w-sub{margin-top:10px;font-size:.92rem;line-height:1.4}.w-chips{margin-top:8px}.w-foot{padding-top:8px;padding-bottom:calc(10px + var(--sab))}.w-cta{min-height:52px}.w-legal{margin-top:8px;font-size:.66rem;line-height:1.4}}
@@ -634,19 +640,25 @@ footer .warn{color:var(--t3)}
     <div class="panel" id="p-hist">
       <div class="layout">
         <div class="card ctrl-card">
-          <div class="title-row"><h3 data-i="myhist-title">Registrar Jogo</h3><button class="help-btn" data-help="h-hist" aria-label="?">?</button></div>
-          <div class="help-box" id="h-hist"><strong data-i="help-hist-title">Como usar?</strong><span data-i="help-hist-body">...</span></div>
-          <p class="sub" data-i="myhist-sub">Marque os números que você jogou</p>
-          <div class="grid-wrap">
+          <div class="title-row"><h3 data-i="pp-title">Escolher e passar para o volante</h3><button class="help-btn" data-help="h-hist" aria-label="?">?</button></div>
+          <div class="help-box" id="h-hist"><strong data-i="help-hist-title">Como usar?</strong><span data-i="pp-help">...</span></div>
+          <ol class="pap-st"><li data-i="pp-1">Escolha os números aqui.</li><li data-i="pp-2">Passe para o volante de papel, nos mesmos lugares.</li><li data-i="pp-3">Toque em Salvar: os jogos ficam em Meus Jogos.</li></ol>
+          <div id="papNote" class="pap-note off"></div>
+          <div id="papSlots"></div>
+          <div id="papHold" hidden></div>
+          <div class="grid-wrap" id="papGrid">
             <div class="grid-hdr"><span><span data-i="sel-lbl">Selecionados:</span> <strong id="hCnt">0</strong></span><span class="grid-tgt" id="hTgt">--</span></div>
             <div class="num-grid" id="hGrid"></div>
             <div class="g-acts"><button class="btn-s" id="hReset" data-i="btn-clear">Limpar</button><button class="btn-s" id="hAuto" data-i="btn-random">Aleatório</button></div>
           </div>
           <div class="sg"><label data-i="hist-conc-lbl" for="hConc">Concurso (opcional):</label><input type="number" class="fi" id="hConc" inputmode="numeric"></div>
-          <button class="btn-p" id="btnAddH" disabled><span data-i="btn-add-hist">+ Adicionar Jogo</span></button>
+          <p class="pap-miss off" id="papMiss"></p>
+          <button class="btn-p" id="btnAddH" disabled></button>
+          <button class="btn-s pap-new off" id="papNew" data-i="pp-new">Novo volante</button>
         </div>
         <div class="card out-card">
           <div class="out-hdr"><h3 data-i="mygames-title">Meus Jogos</h3><button class="btn-d" id="btnClrH" data-i="btn-clear-all">Limpar Tudo</button></div>
+          <button class="btn-s" id="papGo">📝 <span data-i="pp-title">Escolher e passar para o volante</span></button>
           <div id="histList"></div>
         </div>
       </div>
@@ -759,7 +771,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.38'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
+var APP_VERSION='2.5.39'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1011,6 +1023,12 @@ Object.assign(LANG.es,{"vd-eq": "Concurso {c} = Mega da Virada · {d}", "vd-why"
 Object.assign(LANG.en,{"vd-eq": "Draw {c} = Mega da Virada · {d}", "vd-why": "Mega da Virada is the next draw, so games from the Generator and from the Virada Special go to the same draw.", "made-gen": "Made in the Generator", "made-vir": "Made in the Virada Special", "made-fech": "Made in Wheeling", "made-man": "Added by hand"});
 Object.assign(LANG.ko,{"vd-eq": "{c}회 = Mega da Virada · {d}", "vd-why": "바로 다음 추첨이 Mega da Virada 예요. 그래서 일반 번호도 Virada 특집 번호도 같은 회차로 저장돼요.", "made-gen": "일반 생성에서 만듦", "made-vir": "Virada 특집에서 만듦", "made-fech": "조합에서 만듦", "made-man": "직접 추가함"});
 Object.assign(LANG.zh,{"vd-eq": "第 {c} 期 = Mega da Virada · {d}", "vd-why": "下一期就是 Mega da Virada,所以普通选号和 Virada 特别版的号码都存到同一期。", "made-gen": "来自普通选号", "made-vir": "来自 Virada 特别版", "made-fech": "来自组合", "made-man": "手动添加"});
+// 번호 고르고 종이에 적기 [KIL 1229]
+Object.assign(LANG.pt,{"pp-title": "Escolher e passar para o volante", "pp-1": "Escolha os números aqui.", "pp-2": "Passe para o volante de papel, nos mesmos lugares.", "pp-3": "Toque em Salvar: os jogos ficam em Meus Jogos.", "pp-help": "Já comprou? Marque aqui os números do seu volante e toque em Salvar. Depois do sorteio, o app confere sozinho. \"No volante\" serve só para lembrar o que você já passou para o papel.", "pp-g": "Jogo {i}", "pp-open": "Toque para escolher", "pp-part": "{k} de 6 escolhidos", "pp-edit": "Corrigir", "pp-w0": "○ No volante", "pp-w1": "✓ No volante", "pp-ok": "Salvo", "pp-s1": "Salvar 1 jogo", "pp-sn": "Salvar {n} jogos", "pp-s0": "Salvar", "pp-miss": "Jogo {i}: faltam {k}", "pp-new": "Novo volante", "pp-more": "+ Volante {n}", "pp-sheet": "Volante {n}", "pp-saved1": "✅ 1 jogo salvo", "pp-savedn": "✅ {n} jogos salvos", "pp-dup": "Já estava salvo", "pp-go": "Passar para o volante", "pp-cut": "Aqui estão os jogos 1 a {b} de {n}. Os outros continuam na lista onde você os gerou.", "pp-kept": "O que você estava escolhendo foi guardado.", "pp-back": "Voltar a ele"});
+Object.assign(LANG.es,{"pp-title": "Elegir y pasar al boleto", "pp-1": "Elige los números aquí.", "pp-2": "Pásalos al boleto de papel, en los mismos lugares.", "pp-3": "Toca Guardar: los juegos quedan en Mis Juegos.", "pp-help": "¿Ya compraste? Marca aquí los números de tu boleto y toca Guardar. Después del sorteo, la app los revisa sola. \"En el boleto\" solo sirve para recordar lo que ya pasaste al papel.", "pp-g": "Juego {i}", "pp-open": "Toca para elegir", "pp-part": "{k} de 6 elegidos", "pp-edit": "Corregir", "pp-w0": "○ En el boleto", "pp-w1": "✓ En el boleto", "pp-ok": "Guardado", "pp-s1": "Guardar 1 juego", "pp-sn": "Guardar {n} juegos", "pp-s0": "Guardar", "pp-miss": "Juego {i}: faltan {k}", "pp-new": "Nuevo boleto", "pp-more": "+ Boleto {n}", "pp-sheet": "Boleto {n}", "pp-saved1": "✅ 1 juego guardado", "pp-savedn": "✅ {n} juegos guardados", "pp-dup": "Ya estaba guardado", "pp-go": "Pasar al boleto", "pp-cut": "Aquí están los juegos 1 a {b} de {n}. Los demás siguen en la lista donde los generaste.", "pp-kept": "Lo que estabas eligiendo quedó guardado.", "pp-back": "Volver a eso"});
+Object.assign(LANG.en,{"pp-title": "Pick and copy to paper", "pp-1": "Pick your numbers here.", "pp-2": "Copy them to the paper slip, in the same spots.", "pp-3": "Tap Save: your games stay in My Games.", "pp-help": "Already bought? Mark the numbers from your slip here and tap Save. After the draw, the app checks them by itself. \"On paper\" only helps you remember what you have already copied.", "pp-g": "Game {i}", "pp-open": "Tap to pick", "pp-part": "{k} of 6 picked", "pp-edit": "Edit", "pp-w0": "○ On paper", "pp-w1": "✓ On paper", "pp-ok": "Saved", "pp-s1": "Save 1 game", "pp-sn": "Save {n} games", "pp-s0": "Save", "pp-miss": "Game {i}: {k} more to pick", "pp-new": "New slip", "pp-more": "+ Slip {n}", "pp-sheet": "Slip {n}", "pp-saved1": "✅ 1 game saved", "pp-savedn": "✅ {n} games saved", "pp-dup": "Already saved", "pp-go": "Copy to paper", "pp-cut": "These are games 1 to {b} of {n}. The others are still in the list where you made them.", "pp-kept": "What you were picking has been kept.", "pp-back": "Go back to it"});
+Object.assign(LANG.ko,{"pp-title": "번호 고르고 종이에 적기", "pp-1": "여기서 번호를 고르세요.", "pp-2": "종이에 같은 자리 그대로 옮겨 적으세요.", "pp-3": "저장을 누르면 \"내 번호\"에 저장돼요.", "pp-help": "이미 샀나요? 종이에 적은 번호를 여기서 고르고 저장을 누르세요. 추첨이 끝나면 앱이 알아서 맞춰 봐요. \"종이에 적음\"은 어디까지 옮겨 적었는지 보는 표시예요.", "pp-g": "게임 {i}", "pp-open": "누르면 열려요", "pp-part": "6개 중 {k}개 골랐어요", "pp-edit": "고치기", "pp-w0": "적었으면 누르기", "pp-w1": "종이에 적음 ✓", "pp-ok": "저장됨", "pp-s1": "1게임 저장", "pp-sn": "{n}게임 저장", "pp-s0": "저장", "pp-miss": "게임 {i}: {k}개 더 골라야 해요", "pp-new": "새 종이 시작", "pp-more": "+ 종이 {n}장째", "pp-sheet": "종이 {n}장째", "pp-saved1": "✅ 1게임을 저장했어요", "pp-savedn": "✅ {n}게임을 저장했어요", "pp-dup": "이미 저장된 번호예요", "pp-go": "종이에 적기", "pp-cut": "{n}게임 중 1~{b}번이에요. 나머지는 번호를 만든 화면의 목록에 그대로 있어요.", "pp-kept": "고르던 번호는 따로 두었어요.", "pp-back": "그 번호로 돌아가기"});
+Object.assign(LANG.zh,{"pp-title": "选号并抄到投注单", "pp-1": "在这里选号码。", "pp-2": "按相同位置抄到纸质投注单上。", "pp-3": "点“保存”，号码会存到“我的号码”。", "pp-help": "已经买了？在这里选出投注单上的号码，再点“保存”。开奖后应用会自动核对。“已抄好”只是帮你记住抄到哪里。", "pp-g": "第 {i} 注", "pp-open": "点开选号", "pp-part": "已选 {k}/6 个", "pp-edit": "修改", "pp-w0": "○ 已抄好", "pp-w1": "✓ 已抄好", "pp-ok": "已保存", "pp-s1": "保存 1 注", "pp-sn": "保存 {n} 注", "pp-s0": "保存", "pp-miss": "第 {i} 注还差 {k} 个", "pp-new": "新的投注单", "pp-more": "+ 第 {n} 张", "pp-sheet": "第 {n} 张", "pp-saved1": "✅ 已保存 1 注", "pp-savedn": "✅ 已保存 {n} 注", "pp-dup": "已经保存过了", "pp-go": "抄到投注单", "pp-cut": "这里是 {n} 注中的第 1–{b} 注，其余的仍在生成时的列表里。", "pp-kept": "刚才选的号码已保留。", "pp-back": "回到刚才的号码"});
 (function(){var twa=/^android-app:\/\/br\.com\.duriup\.sortemax/.test(document.referrer);try{twa=twa||!!sessionStorage.getItem('sm_twa');}catch(e){}if(!twa)return;document.addEventListener('DOMContentLoaded',function(){['sobreLink','ftSobre'].forEach(function(id){var a=document.getElementById(id);if(a)a.href=a.href.replace('src=sortemax-mais','src=sortemax-app');});});})(); // 소개 페이지 꼬리표: 웹 sortemax-mais / Play 앱 sortemax-app [기획부 1205]
 var curLang='pt';
 function t(k,v){var s=(LANG[curLang]&&LANG[curLang][k]);if(s===undefined)s=LANG.pt[k];if(s===undefined)return k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
@@ -1035,7 +1053,7 @@ function refreshDynamic(){
   if(wheelGames.length)renderWheel();
   updateGridUI(ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);
   updateGridUI(ST.sSel,'sCnt','sTgt','btnSim',6);
-  updateGridUI(ST.hSel,'hCnt','hTgt','btnAddH',6);
+  updateGridUI(ST.hSel,'hCnt','hTgt','',6);papRender();
   if(ST.sSel.length===6&&el('simRes').innerHTML)runSim(true);
 }
 // 언어만 바뀌었을 때는 경고 문구만 다시 씀(창을 다시 띄우지 않음)
@@ -1572,7 +1590,7 @@ function renderVir(anim){
   el('virCost').classList.remove('hidden');
   el('virCost').innerHTML=t('cost',{n:virGames.length,p:brl(PRICE),t:'<b>'+brl(virGames.length*PRICE)+'</b>'})+'<br><span style="color:var(--t3)">'+t('odds')+'</span>';
 }
-function topSync(tg){var n=el('nextDraw'),di=el('dkInstall');if(n)n.classList.toggle('nd-off',tg==='p-vir'||(tg==='p-hist'&&getH().length>0));if(di)di.hidden=DKI_OFF||tg!=='p-gen';}/* 특집·내 번호는 그 내용이 맨 위 [검증실 1226] */
+function topSync(tg){var n=el('nextDraw'),di=el('dkInstall');if(n)n.classList.toggle('nd-off',tg==='p-vir'||(tg==='p-hist'&&getH().length>0));if(di)di.hidden=DKI_OFF||tg!=='p-gen';if(PAP)papWake();}/* 특집·내 번호는 그 내용이 맨 위 [검증실 1226] */
 function openVir(){
   document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
   el('p-vir').classList.add('on');el('dash').classList.remove('on');if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab('p-vir');
@@ -1717,18 +1735,75 @@ function saveBar(listId,games,src){
   rows().forEach(function(r){var b=r.querySelector('.btn-s');if(b&&!b.dataset.lbl)b.dataset.lbl=b.textContent;});
   var saveAll=function(){ids=[];games.forEach(function(g){var id=quickSave(g,src);if(id)ids.push(id);});mark(true);done();track('save_all',{src:src,n:games.length,auto:autoSaveOn()?1:0});};
   var autoBox=function(){var lb=document.createElement('label');lb.className='sa-auto';var cb=document.createElement('input');cb.type='checkbox';cb.checked=autoSaveOn();cb.onchange=function(){try{if(cb.checked)localStorage.setItem('sm_autosave','1');else localStorage.removeItem('sm_autosave');}catch(e){}track('autosave_'+(cb.checked?'on':'off'));if(cb.checked&&!ids.length)saveAll();};lb.appendChild(cb);lb.appendChild(document.createTextNode(' '+t('sa-auto')));return lb;};
-  var ask=function(){if(qk){qk.textContent='💾 '+t('sa-all',{n:games.length});qk.disabled=false;qk.onclick=saveAll;}bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent='💾 '+t('sa-q');var d=document.createElement('div');d.className='sa-d';d.textContent=t('sa-d',{c:nextConc()});vdLine(d,true);var row=document.createElement('div');row.className='sa-row';var b=document.createElement('button');b.className='btn-p sa-all';b.textContent=t('sa-all',{n:games.length});b.onclick=saveAll;row.appendChild(b);bar.appendChild(q);bar.appendChild(d);bar.appendChild(row);bar.appendChild(autoBox());};
-  var done=function(){if(qk){qk.textContent='✅ '+t('sa-done',{n:games.length,c:nextConc()});qk.disabled=true;}bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent=t('sa-done',{n:games.length,c:nextConc()});var dv=document.createElement('div');dv.className='sa-d';vdLine(dv);var row=document.createElement('div');row.className='sa-row';var u=document.createElement('button');u.className='btn-s';u.textContent=t('sa-undo');u.onclick=function(){var l=getH().filter(function(x){return ids.indexOf(x.id)<0;});setH(l);ids=[];mark(false);ask();toast(t('sa-undone'));track('save_undo',{src:src});};var go=document.createElement('button');go.className='btn-s';go.textContent=t('sa-see');go.onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();};row.appendChild(go);row.appendChild(u);bar.appendChild(q);if(dv.firstChild)bar.appendChild(dv);bar.appendChild(row);bar.appendChild(autoBox());};
+  var paper=function(row){if(!games.some(function(g){return g.length===6;}))return;var b=document.createElement('button');b.type='button';b.className='btn-s sa-pap';b.style.minHeight='44px';b.textContent='📝 '+t('pp-go');b.onclick=function(){papFrom(games,src);};row.appendChild(b);};
+  var ask=function(){if(qk){qk.textContent='💾 '+t('sa-all',{n:games.length});qk.disabled=false;qk.onclick=saveAll;}bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent='💾 '+t('sa-q');var d=document.createElement('div');d.className='sa-d';d.textContent=t('sa-d',{c:nextConc()});vdLine(d,true);var row=document.createElement('div');row.className='sa-row';var b=document.createElement('button');b.className='btn-p sa-all';b.textContent=t('sa-all',{n:games.length});b.onclick=saveAll;row.appendChild(b);paper(row);bar.appendChild(q);bar.appendChild(d);bar.appendChild(row);bar.appendChild(autoBox());};
+  var done=function(){if(qk){qk.textContent='✅ '+t('sa-done',{n:games.length,c:nextConc()});qk.disabled=true;}bar.innerHTML='';var q=document.createElement('div');q.className='sa-q';q.textContent=t('sa-done',{n:games.length,c:nextConc()});var dv=document.createElement('div');dv.className='sa-d';vdLine(dv);var row=document.createElement('div');row.className='sa-row';var u=document.createElement('button');u.className='btn-s';u.textContent=t('sa-undo');u.onclick=function(){var l=getH().filter(function(x){return ids.indexOf(x.id)<0;});setH(l);ids=[];mark(false);ask();toast(t('sa-undone'));track('save_undo',{src:src});};var go=document.createElement('button');go.className='btn-s';go.textContent=t('sa-see');go.onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();};row.appendChild(go);paper(row);row.appendChild(u);bar.appendChild(q);if(dv.firstChild)bar.appendChild(dv);bar.appendChild(row);bar.appendChild(autoBox());};
   if(autoSaveOn())saveAll();else ask();
   if(window.DuriupKit&&DuriupKit.next)DuriupKit.next('sortemax_done',list);/* 번호·저장 상자 아래 다른 앱 한 줄(✕ = 그날 안 보임, kit 1.5.9) [KIL 1229] */
 }
-function addHist(){
-  if(ST.hSel.length!==6){toast(t('need6'));return;}
-  var conc=parseInt(el('hConc').value)||nextConc();
-  var l=getH();l.unshift({id:Date.now()+Math.random(),c:conc,nums:ST.hSel.slice().sort(function(a,b){return a-b;}),dt:today(),src:'man'});
-  setH(l);resetGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);el('hConc').value='';renderHist();showRes(el('histList').firstElementChild);
-  toast(t('added'));
+// 번호 고르고 종이에 적기 — 종이 한 장 = 게임 셋. 고르는 게임만 크게, 다 고르면 작게 [KIL 1229]
+var PAPEL_MAX=1; // 열어 둔 종이 장수
+var PAP=null,papT=0,papPrev=null,papLock=null,papLockT=0;
+function papBlank(p){var g=[];for(var i=0;i<p*3;i++)g.push({n:[],w:0,s:0,o:'man'});return {g:g,open:0,cut:0};}
+function papRead(){var o=null;try{o=JSON.parse(localStorage.getItem('sm_papel'));}catch(e){}
+  if(!o||!Array.isArray(o.g)||!o.g.length||o.g.length%3)return papBlank(1);
+  o.g=o.g.map(function(x){var n=(x&&Array.isArray(x.n)?x.n:[]).filter(function(v,i,a){return v===Math.floor(v)&&v>0&&v<61&&a.indexOf(v)===i;}).slice(0,6);return {n:n,w:x&&x.w?1:0,s:x&&x.s||0,o:x&&x.o||'man'};});
+  o.open=o.open>=0&&o.open<o.g.length?o.open:-1;return o;}
+function papKeep(){try{localStorage.setItem('sm_papel',JSON.stringify(PAP));}catch(e){}}
+function papKey(n){return n.slice().sort(function(a,b){return a-b;}).join(',');}
+function papIn(n,c){var k=papKey(n);return getH().some(function(h){return String(h.c)===String(c)&&papKey(h.nums)===k;});}
+function papSaved(x){return !!x.s&&x.n.length===6&&papIn(x.n,x.s);} // 내 번호에서 지우면 다시 저장할 수 있음
+function papLoadSel(){var a=PAP.open>=0?PAP.g[PAP.open].n:[];ST.hSel.length=0;a.forEach(function(v){ST.hSel.push(v);});el('hGrid').querySelectorAll('.num-btn').forEach(function(b){b.classList.toggle('on',ST.hSel.indexOf(+b.dataset.n)>=0);});updateGridUI(ST.hSel,'hCnt','hTgt','',6);}
+function papOpen(i){clearTimeout(papT);PAP.open=i;papKeep();papRender();}
+// 칸을 누를 때마다: 바로 저장해 두고, 여섯 개가 되면 잠깐 뒤 작게 접음
+function papPick(wait){if(PAP.open<0)return;var x=PAP.g[PAP.open];x.n=ST.hSel.slice();x.w=0;x.s=0;x.o='man';papKeep();papFoot();clearTimeout(papT);if(x.n.length===6)papT=setTimeout(function(){PAP.open=-1;papKeep();papRender();},wait);}
+function papRender(){
+  if(!PAP)return;var box=el('papSlots'),grid=el('papGrid');
+  var used=PAP.g.filter(function(x){return x.n.length;});
+  if(used.length&&ST.latest&&used.every(function(x){return papSaved(x)&&parseInt(x.s)<=ST.latest.concurso;})){PAP=papBlank(1);papKeep();} // 추첨이 끝난 종이는 비움
+  el('papHold').appendChild(grid);box.innerHTML='';var pages=PAP.g.length/3;
+  PAP.g.forEach(function(x,i){
+    if(pages>1&&i%3===0){var pg=document.createElement('div');pg.className='pap-pg';pg.textContent=t('pp-sheet',{n:i/3+1});box.appendChild(pg);}
+    var nm=document.createElement('b');nm.textContent=t('pp-g',{i:i+1});
+    if(i!==PAP.open&&x.n.length<6){var ln=document.createElement('button');ln.type='button';ln.className='pap-ln';ln.appendChild(nm);var sp=document.createElement('span');sp.textContent=x.n.length?t('pp-part',{k:x.n.length}):t('pp-open');ln.appendChild(sp);ln.onclick=function(){papOpen(i);};box.appendChild(ln);return;}
+    var c=document.createElement('div');c.className='pap-g';var h=document.createElement('div');h.className='pap-h';h.appendChild(nm);c.appendChild(h);box.appendChild(c);
+    if(i===PAP.open){c.classList.add('big');c.appendChild(grid);return;}
+    if(papSaved(x)){var ok=document.createElement('span');ok.className='pap-ok';ok.textContent=t('pp-ok');h.appendChild(ok);}
+    else{var ed=document.createElement('button');ed.type='button';ed.className='btn-s';ed.textContent=t('pp-edit');ed.onclick=function(){papOpen(i);};h.appendChild(ed);}
+    var w=document.createElement('button');w.type='button';w.className='btn-s pap-w'+(x.w?' on':'');w.setAttribute('aria-pressed',x.w?'true':'false');w.textContent=t(x.w?'pp-w1':'pp-w0');h.appendChild(w);if(x.w)c.classList.add('dn');
+    var bd=document.createElement('div');bd.className='pap-b';bd.setAttribute('role','img');bd.setAttribute('aria-label',papKey(x.n));for(var n=1;n<=60;n++){var u=document.createElement('i');u.textContent=pad(n);if(x.n.indexOf(n)>=0)u.className='on';bd.appendChild(u);}
+    c.appendChild(bd);w.onclick=bd.onclick=function(){x.w=x.w?0:1;papKeep();papRender();if(x.w)track('papel_escrito');};
+  });
+  if(pages<PAPEL_MAX){var m=document.createElement('button');m.type='button';m.className='btn-s';m.style.minHeight='44px';m.textContent=t('pp-more',{n:pages+1});m.onclick=function(){var at=PAP.g.length;PAP.g=PAP.g.concat(papBlank(1).g);papOpen(at);track('papel_mais',{n:pages+1});};box.appendChild(m);}
+  var nt=el('papNote');nt.innerHTML='';nt.classList.toggle('off',!PAP.cut&&!papPrev);
+  if(PAP.cut||papPrev){var a=document.createElement('span');a.textContent=[PAP.cut?t('pp-cut',{b:PAP.g.length,n:PAP.cut}):'',papPrev?t('pp-kept'):''].filter(Boolean).join(' ');nt.appendChild(a);if(papPrev){var bk=document.createElement('button');bk.type='button';bk.className='btn-s';bk.textContent=t('pp-back');bk.onclick=function(){PAP=papPrev;papPrev=null;papKeep();papRender();};nt.appendChild(bk);}}
+  papLoadSel();papFoot();papWake();
 }
+function papFoot(){var n=0,sv=0,ms='';PAP.g.forEach(function(x,i){if(x.n.length===6){if(papSaved(x))sv++;else n++;}else if(x.n.length&&!ms)ms=t('pp-miss',{i:i+1,k:6-x.n.length});});
+  var b=el('btnAddH');b.disabled=!n;b.textContent=n?t(n===1?'pp-s1':'pp-sn',{n:n}):t('pp-s0');var all=sv&&!n&&!ms;b.classList.toggle('off',!!all);el('papNew').classList.toggle('off',!all);
+  var m=el('papMiss');m.textContent=ms;m.classList.toggle('off',!ms||(!n&&PAP.g.filter(function(x){return x.n.length;}).length<2));}
+function addHist(){
+  clearTimeout(papT);var conc=parseInt(el('hConc').value)||nextConc(),l=getH(),add=[];
+  PAP.g.forEach(function(x){if(x.n.length!==6||papSaved(x))return;var k=papKey(x.n);x.s=conc;if(papIn(x.n,conc)||add.some(function(a){return papKey(a.nums)===k;}))return;add.push({id:Date.now()+Math.random(),c:conc,nums:k.split(',').map(Number),dt:today(),src:x.o});});
+  setH(add.concat(l));if(PAP.open>=0&&PAP.g[PAP.open].n.length===6)PAP.open=-1;papKeep();el('hConc').value='';renderHist();if(add.length)showRes(el('histList').firstElementChild);
+  toast(add.length?t(add.length===1?'pp-saved1':'pp-savedn',{n:add.length}):t('pp-dup'));track('papel_save',{n:add.length});
+}
+// 만든 번호를 종이 칸에 채워서 열기. 고르던 것이 있으면 되돌아갈 수 있게 둠
+function papFrom(games,src){
+  var g=games.filter(function(x){return x.length===6;}),max=PAPEL_MAX*3,c=nextConc();if(!g.length)return;clearTimeout(papT);
+  papPrev=PAP.g.some(function(x){return x.n.length&&!papSaved(x)&&x.o==='man';})?PAP:null;
+  PAP=papBlank(Math.min(PAPEL_MAX,Math.ceil(g.length/3)));PAP.open=-1;PAP.cut=g.length>max?g.length:0;
+  g.slice(0,max).forEach(function(x,i){var y=PAP.g[i];y.n=x.slice();y.o=src;if(papIn(x,c))y.s=c;});papKeep();papRender();
+  document.querySelector('.tab[data-t="p-hist"]').click();papSee(350);track('papel_abrir',{src:src,n:g.length});
+}
+function papSee(ms){setTimeout(function(){showRes(document.querySelector('#p-hist .ctrl-card'));},ms||0);}
+// 옮겨 적는 동안 화면이 꺼지지 않게(되는 폰만, 길어도 10분)
+function papWake(){
+  if(!navigator.wakeLock)return;var on=document.visibilityState==='visible'&&el('p-hist').classList.contains('on')&&PAP.g.some(function(x){return x.n.length===6&&!x.w;});
+  if(on&&!papLock){papLock='x';navigator.wakeLock.request('screen').then(function(k){if(papLock!=='x'){k.release();return;}papLock=k;k.addEventListener('release',function(){if(papLock===k)papLock=null;});clearTimeout(papLockT);papLockT=setTimeout(papUnlock,600000);}).catch(function(){papLock=null;});}
+  else if(!on)papUnlock();
+}
+function papUnlock(){clearTimeout(papLockT);var k=papLock;papLock=null;if(k&&k.release)k.release().catch(function(){});}
 // 저장한 번호에 새 결과가 나오면 첫 화면 맨 위에 띠 — 다음에 앱을 열었을 때 [기획부 1223, 웹 알림 없는 아이폰 대안]
 function myBand(){
   var b=el('myBand');if(!b)return;var seen=0;try{seen=parseInt(localStorage.getItem('sm_band_seen'))||0;}catch(e){}
@@ -1744,7 +1819,7 @@ function delOne(id){var l=getH(),i=l.findIndex(function(x){return x.id===id;});i
 function delEnd(){clearTimeout(delT);DELS=[];el('undoBar').classList.add('off');document.documentElement.style.removeProperty('--dk-lift');}
 function delUndo(){var l=getH();while(DELS.length){var d=DELS.pop();l.splice(Math.min(d.i,l.length),0,d.it);}setH(l);delEnd();renderHist();toast(t('del-back'));track('delete_undo');}
 function renderHist(){
-  var list=getH(),cont=el('histList');el('p-hist').classList.toggle('has',list.length>0);if(el('p-hist').classList.contains('on'))topSync('p-hist');
+  papRender();var list=getH(),cont=el('histList');el('p-hist').classList.toggle('has',list.length>0);if(el('p-hist').classList.contains('on'))topSync('p-hist');
   if(!list.length){cont.innerHTML='<div class="hist-empty">'+t('hist-empty')+'</div>';return;}
   cont.innerHTML='';
   var latestC=ST.latest?ST.latest.concurso:0;
@@ -1823,7 +1898,7 @@ window.onload=function(){
   buildPlans();
   buildGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);
   buildGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);
-  buildGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);
+  buildGrid('hGrid',ST.hSel,'hCnt','hTgt','',6);PAP=papRead();papRender();el('hGrid').addEventListener('click',function(e){if(e.target.closest('.num-btn'))papPick(600);});document.addEventListener('visibilitychange',papWake);
   var savedLang;try{savedLang=localStorage.getItem('sm_lang');}catch(e){}
   applyLang(savedLang&&LANG[savedLang]?savedLang:(/^zh/i.test(navigator.language||'')?'zh':'pt')); // [KIL 1103] 휴대폰이 중국어면 처음부터 중국어
   if(window.DuriupKit)kitInit();else window.addEventListener('load',kitInit);ST.lastLoad=Date.now();loadDB(false);
@@ -1844,8 +1919,10 @@ window.onload=function(){
   el('sReset').onclick=function(){resetGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);el('simEmpty').classList.remove('hidden');el('simRes').innerHTML='';};
   el('sAuto').onclick=function(){autoGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);};
   el('btnSim').onclick=function(){runSim();showRes(el('simRes'));};
-  el('hReset').onclick=function(){resetGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);};
-  el('hAuto').onclick=function(){autoGrid('hGrid',ST.hSel,'hCnt','hTgt','btnAddH',6);};
+  el('hReset').onclick=function(){resetGrid('hGrid',ST.hSel,'hCnt','hTgt','',6);papPick(0);};
+  el('hAuto').onclick=function(){autoGrid('hGrid',ST.hSel,'hCnt','hTgt','',6);papPick(1300);};
+  el('papNew').onclick=function(){PAP=papBlank(1);papKeep();papRender();papSee();};
+  el('papGo').onclick=function(){papSee();};
   el('btnAddH').onclick=addHist;
   el('btnClrH').onclick=function(){if(confirm(t('confirm-clear'))){delEnd();try{localStorage.removeItem('sm_hist');}catch(e){}renderHist();}};
   el('srch').oninput=function(){ST.page.cur=1;renderTable();};

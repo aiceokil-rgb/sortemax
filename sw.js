@@ -1,7 +1,7 @@
 // 고칠 때마다 아래 v 를 올린다(index.html 의 APP_VERSION · novidades.json 맨 앞 판 · baixar #ver 와 같게). 안 올리면 설치한 사람에게 새 판이 안 감.
 // 화면 파일은 kit 공용 워커(dk-sw)가 "꽂힌 판"에서 꺼낸다 — 새 판은 [업데이트]를 누를 때 들어간다 [KIL 1227]
 importScripts('/kit/dk-sw.js?v=1509');
-var VER = '2.5.38';
+var VER = '2.5.39';
 dkSW({
   app: 'sortemax', v: VER,
   // 페이지가 실제로 부르는 주소 그대로(?v 포함). js 는 빠짐없이

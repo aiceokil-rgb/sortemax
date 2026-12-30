@@ -1,5 +1,27 @@
 [
 {
+ "v": "2.5.39",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Passar os números para o volante de papel era confuso",
+    "es": "Pasar los números al boleto de papel era confuso",
+    "en": "Copying your numbers to the paper slip was confusing",
+    "ko": "고른 번호를 종이에 옮겨 적기가 헷갈렸어요",
+    "zh": "把号码抄到纸质投注单时容易弄混"
+   },
+   "f": {
+    "pt": "Em Meus Jogos, escolha até 3 jogos, copie para o volante e salve tudo de uma vez",
+    "es": "En Mis Juegos, elige hasta 3 juegos, pásalos al boleto y guarda todo de una vez",
+    "en": "In My Games, pick up to 3 games, copy them to the slip and save them all at once",
+    "ko": "\"내 번호\"에서 세 게임까지 고르고, 종이에 옮겨 적고, 한 번에 저장해요",
+    "zh": "在“我的号码”里最多选3注，抄到投注单，再一次保存"
+   }
+  }
+ ]
+},
+{
  "v": "2.5.38",
  "urgent": false,
  "items": [
