@@ -1,4 +1,18 @@
 [
+ {
+  "v": "2.5.41",
+  "urgent": false,
+  "items": [
+   {
+    "p": {"pt": "Em alguns celulares, a tela travava ao abrir e ao rolar", "es": "En algunos celulares, la pantalla se trababa al abrir y al deslizar", "en": "On some phones, the screen stuttered when opening and scrolling", "ko": "어떤 폰에서는 열 때와 굴릴 때 화면이 버벅거렸어요", "zh": "在部分手机上，打开和滑动时画面会卡顿"},
+    "f": {"pt": "Tiramos os efeitos pesados: agora o app ficou mais leve", "es": "Quitamos los efectos pesados: ahora la app es más ligera", "en": "We removed the heavy effects, so the app is lighter now", "ko": "무거운 효과를 빼서 앱이 가벼워졌어요", "zh": "去掉了耗性能的特效，应用更轻快了"}
+   },
+   {
+    "p": {"pt": "O aviso de atualização cobria botões", "es": "El aviso de actualización tapaba botones", "en": "The update notice covered buttons", "ko": "업데이트 알림이 단추를 가렸어요", "zh": "更新提示会挡住按钮"},
+    "f": {"pt": "O aviso agora fica no topo, sem cobrir nada", "es": "El aviso ahora queda arriba, sin tapar nada", "en": "The notice now sits at the top and covers nothing", "ko": "이제 알림이 맨 위에 자리를 잡아 아무것도 가리지 않아요", "zh": "提示现在固定在顶部，不再挡住内容"}
+   }
+  ]
+ },
 {
  "v": "2.5.40",
  "urgent": false,
