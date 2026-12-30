@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>SorteMax Mega · Duriup — Gerador grátis da Mega-Sena</title>
 <meta name="description" content="SorteMax Mega, da Duriup: app grátis de números para a Mega-Sena — gerador de jogos, fechamento matemático, simulador e resultados oficiais. Não é cassino nem site de apostas. Sem cadastro.">
 <meta name="application-name" content="SorteMax Mega">
@@ -403,7 +403,22 @@ footer .warn{color:var(--t3)}
 @media (max-height:540px){.w-chips{display:none}.w-logo{width:56px;height:56px}}
 /* 글자 150%·아주 좁은 폰(폭 276~330): 환영 언어 줄 줄이기 — 옆으로 안 넘치게 [1225] */
 @media (max-width:330px){.w-lang{min-width:30px;padding:0 3px}.w-langs{gap:2px}}
-@media (max-width:350px){.ball{width:38px;height:38px}.gball{width:34px;height:34px;font-size:.88rem}.hdr-logo h1{font-size:1rem}}
+@media (max-width:350px){.ball{--b:calc((100vw - 99px)/6)}.gball{--b:calc((100vw - 119px)/6);font-size:.88rem}.sball{--b:calc((100vw - 123px)/6)}.hball{--b:min(32px,calc((100vw - 118px)/6))}.ball,.gball,.sball,.hball{width:var(--b);height:var(--b)}.hdr-logo h1{font-size:1rem}} /* 여섯 공이 늘 한 줄에 [KIL 1230] */
+/* 글씨를 크게 해 둔 폰(인스타·페북 안 창은 글자만 두 배): 줄을 바꿔 화면 안에. html.bigtx = 글자 1.25배부터(bigTxt) [KIL 1230] */
+#txp{position:absolute;left:-99px;top:0;width:1px;overflow:hidden;visibility:hidden;font-size:16px;line-height:1}
+.w-inner,.w-hero,.w-sub,.w-title{min-width:0}.w-sub,.w-title,.w-free{max-width:100%}.w-sub{max-width:min(340px,100%)}.w-top{flex-wrap:wrap}.w-langs{flex-wrap:wrap;max-width:100%}.w-lang{height:auto;min-height:32px;padding:2px 4px}.w-cta{padding:8px 12px;line-height:1.2}.w-feat{min-width:0;overflow-wrap:anywhere}
+.bigtx .w-top{justify-content:center}.bigtx .w-ver{display:none}.bigtx .w-langs{justify-content:center}.bigtx .w-lang{min-height:44px;min-width:44px;padding:2px 6px}
+.bigtx .w-hero{display:contents}.bigtx .w-hero>*{align-self:center;text-align:center}.bigtx .w-logo{display:none}.bigtx .w-title{margin-top:16px}.bigtx .w-title br{display:none}.bigtx .w-free{border-radius:26px;padding:6px 16px;line-height:1.2;justify-content:center}.bigtx .w-sub{line-height:1.35}.bigtx .w-free>span:first-child{display:none}.bigtx .w-cta{padding:8px 6px;letter-spacing:0;margin:0}
+.bigtx .w-foot{position:static;order:1;margin:14px 0 0;padding:0;background:none}.bigtx .w-chips,.bigtx .w-feats{order:2}.bigtx .w-feats{grid-template-columns:minmax(0,1fr);align-self:stretch}.bigtx .w-feats .w-feat{text-align:left}.bigtx .fb{display:none}
+/* 본 화면: 단추·돈·번호가 안 잘리게 줄바꿈. 번호판 10칸은 그대로 두고 숫자만 칸에 맞춘다(--tz = 글자 배율) */
+.bigtx .hdr{position:static;flex-wrap:wrap}.bigtx .hdr-logo h1,.bigtx .hdr-meta{white-space:normal}.bigtx .hdr-right{margin-left:auto}
+.bigtx :is(.next-draw,.w-hdr,.out-hdr,.out-acts,.mini-card,.row2,.hist-hdr,.hist-ft,.pag,.alert,.pwa-banner,.mail-box,.g-acts,.w-row,.mrow,.pap-h,.pap-note,.title-row,.my-band){flex-wrap:wrap}
+.bigtx :is(.nd-bell,.badge-live,.copy-btn,.btn-s,.pap-h b,.pap-ok,.pap-ln b,#p-vir .tags .tag){white-space:normal}.bigtx .nd-bell{width:100%;min-height:48px}.bigtx .next-draw>div{min-width:0;max-width:100%}.bigtx .c-meta{text-align:left}.bigtx .out-acts{width:100%}.bigtx .out-acts .btn-s,.bigtx .pap-h .btn-s{flex:1 1 auto}.bigtx .pap-h b{flex:1 0 100%}.bigtx .hist-date{margin-left:0}.bigtx .mini-stats{align-items:flex-start}
+.bigtx :is(.plan-list,.opt-grid,.opt-grid.three,.share-acts,.vir-kv,.hist-stats){grid-template-columns:minmax(0,1fr)}.bigtx .link-btn{display:inline-block}.bigtx :is(.card,.modal-box) :is(h3,p,strong){overflow-wrap:anywhere}
+.bigtx :is(.balls-row,.gballs,.sim-balls,.hist-balls,.mini-balls,.tballs,.vbs){display:grid;grid-template-columns:repeat(3,max-content);gap:8px;justify-content:start}.bigtx .balls-row{justify-content:center}.bigtx :is(.ball,.gball,.sball,.hball,.mball,.tball,.vir-row .vbs .mball,.vir-bar .gball){width:50px;height:50px}.bigtx .vir-bar{grid-template-columns:50px 1fr 60px}.bigtx .vir-hero .vh-back{position:static;display:block}.bigtx .vir-hero .vh-badge{margin-top:12px}
+.bigtx .prize-amt{font-size:calc(7.9vw/var(--tz,1));white-space:nowrap}.bigtx .num-btn{font-size:calc(min(18px,4.8vw)/var(--tz,1))}.bigtx .pap-b i{font-size:calc(min(16px,4.4vw)/var(--tz,1));line-height:26px}
+/* 종이에 옮겨 적는 화면에서는 ‹ › 가 번호를 덮어서 숨긴다 [KIL 1230] */
+html.no-nv #dk-nv{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== Especial Mega da Virada (p-vir) [KIL 1204] ===== */
@@ -451,6 +466,7 @@ footer .warn{color:var(--t3)}
 </head>
 <body>
 <!-- ── 첫 화면 ── -->
+<i id="txp" aria-hidden="true">0</i>
 <div class="welcome hidden" id="welcome" role="dialog" aria-modal="true" aria-labelledby="w-title">
   <div class="fb" style="width:46px;height:46px;top:11%;left:5%;font-size:1rem">07</div>
   <div class="fb g" style="width:36px;height:36px;top:21%;right:6%;font-size:.85rem;animation-delay:-3s">23</div>
@@ -771,7 +787,7 @@ footer .warn{color:var(--t3)}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.39'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
+var APP_VERSION='2.5.40'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1195,7 +1211,14 @@ function welcomeInit(){
   el('btnShowWelcome').onclick=showWelcome;
   document.querySelectorAll('.w-lang').forEach(function(b){b.onclick=function(){applyLang(b.dataset.lang);track('lang_switch',{lang:b.dataset.lang});};});
 }
-function showWelcome(){el('welcome').classList.remove('hidden');el('welcome').scrollTop=0;document.body.style.overflow='hidden';}
+// 글자 배율(폰 글자 크기 설정이 안 창에서 글자를 곱함)을 재서 html.bigtx. 제목은 한 낱말이라 못 꺾으니 폭에 맞춘다 [1230]
+function bigTxt(){
+  var p=el('txp'),h=document.documentElement,z=p&&p.offsetHeight/16||1,k=p?Math.max(z,parseFloat(getComputedStyle(h).fontSize)/16||1):1;h.classList.toggle('bigtx',k>=1.25);h.style.setProperty('--tz',z);
+  var w=el('w-title');if(!w||el('welcome').classList.contains('hidden'))return;
+  w.style.zoom='';var c=w.parentElement.parentElement.clientWidth-40;if(w.scrollWidth>c)w.style.zoom=Math.max(.5,c/w.scrollWidth*.98);
+}
+addEventListener('resize',bigTxt);
+function showWelcome(){el('welcome').classList.remove('hidden');bigTxt();el('welcome').scrollTop=0;document.body.style.overflow='hidden';}
 
 function settingsInit(){
 }
@@ -1305,7 +1328,7 @@ function kitInit(){
 var HOWTO=[1,2,3,4,5,6].map(function(n,k){var im={};['pt','es','en','ko','zh'].forEach(function(l){im[l]='howto/'+l+'-'+n+'.webp';});return {img:im,t:HOWTO_T[k].t,d:HOWTO_T[k].d};});
 function dash2Sync(){var d=el('dash'),d2=el('dash2');if(!d||!d2)return;var f=function(){d2.classList.toggle('on',d.classList.contains('on'));};f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['class']});}
 function tabInit(){
-  document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');topSync(tg);if(tg==='p-hist'){renderHist();myBandSeen();}else myBand();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
+  document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;document.documentElement.classList.toggle('no-nv',tg==='p-hist');if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');topSync(tg);if(tg==='p-hist'){renderHist();myBandSeen();}else myBand();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
   // 앱 바로가기·링크로 탭 바로 열기: ?tab=gen|fech|sim|hist|res|cont [1121, Play 1.0.2 바로가기]
   try{var qtab=new URLSearchParams(location.search).get('tab');var qb=qtab&&document.querySelector('.tab[data-t="p-'+qtab.replace(/[^a-z]/g,'')+'"]');if(qb){qb.click();track('shortcut_open',{tab:qtab});}else if(qtab==='vir'){openVir();track('shortcut_open',{tab:qtab});}}catch(e){}
   el('dash').classList.toggle('on',!!document.querySelector('.tab.on[data-t="p-gen"]'));
@@ -1593,7 +1616,7 @@ function renderVir(anim){
 function topSync(tg){var n=el('nextDraw'),di=el('dkInstall');if(n)n.classList.toggle('nd-off',tg==='p-vir'||(tg==='p-hist'&&getH().length>0));if(di)di.hidden=DKI_OFF||tg!=='p-gen';if(PAP)papWake();}/* 특집·내 번호는 그 내용이 맨 위 [검증실 1226] */
 function openVir(){
   document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
-  el('p-vir').classList.add('on');el('dash').classList.remove('on');if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab('p-vir');
+  document.documentElement.classList.remove('no-nv');el('p-vir').classList.add('on');el('dash').classList.remove('on');if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab('p-vir');
   topSync('p-vir');renderVirStatic();virGlobe();window.scrollTo(0,0);track('tab_view',{tab:'p-vir'});
 }
 function virInit(){
@@ -1894,7 +1917,7 @@ function dlTxt(c,fn){var a=document.createElement('a');a.href=URL.createObjectUR
 window.onload=function(){
   var v='v'+APP_VERSION;el('wVer').textContent=v;el('hdrVer').textContent=v;el('ftVer').textContent=v;
   applyTheme(document.documentElement.getAttribute('data-theme'));
-  welcomeInit();settingsInit();shareInit();notifyInit();pwaInit();dash2Sync();tabInit();helpInit();bellInit();el('waCanalRes').onclick=function(){openCanal('resultados');};el('myBand').onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();track('my_band_click');};el('myBandX').onclick=function(e){e.stopPropagation();myBandSeen();};
+  bigTxt();welcomeInit();settingsInit();shareInit();notifyInit();pwaInit();dash2Sync();tabInit();helpInit();bellInit();el('waCanalRes').onclick=function(){openCanal('resultados');};el('myBand').onclick=function(){var tb=document.querySelector('.tab[data-t="p-hist"]');if(tb)tb.click();track('my_band_click');};el('myBandX').onclick=function(e){e.stopPropagation();myBandSeen();};
   buildPlans();
   buildGrid('wGrid',ST.wSel,'wCnt','wTgt','btnFech',wLimitFn);
   buildGrid('sGrid',ST.sSel,'sCnt','sTgt','btnSim',6);

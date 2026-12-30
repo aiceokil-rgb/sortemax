@@ -1,5 +1,43 @@
 [
 {
+ "v": "2.5.40",
+ "urgent": false,
+ "items": [
+  {
+   "p": {
+    "pt": "Com letra grande no celular, a tela ficava cortada",
+    "es": "Con letra grande en el celular, la pantalla se cortaba",
+    "en": "With large text on the phone, the screen was cut off",
+    "ko": "글씨를 크게 해 둔 폰에서 화면이 잘렸어요",
+    "zh": "手机字体调大后，画面会被切掉"
+   },
+   "f": {
+    "pt": "Agora o texto quebra a linha e os botões ficam dentro da tela",
+    "es": "Ahora el texto pasa a otra línea y los botones quedan dentro de la pantalla",
+    "en": "Text now wraps and buttons stay on the screen",
+    "ko": "이제 글이 줄을 바꾸고 단추가 화면 안에 있어요",
+    "zh": "现在文字会换行，按钮都在屏幕内"
+   }
+  },
+  {
+   "p": {
+    "pt": "As setas ‹ › cobriam números na hora de copiar para o volante",
+    "es": "Las flechas ‹ › tapaban números al pasarlos al boleto",
+    "en": "The ‹ › arrows covered numbers while copying to the slip",
+    "ko": "종이에 옮겨 적을 때 ‹ › 가 번호를 가렸어요",
+    "zh": "抄到投注单时，‹ › 会挡住号码"
+   },
+   "f": {
+    "pt": "Em Meus Jogos, as setas não aparecem mais",
+    "es": "En Mis Juegos, las flechas ya no aparecen",
+    "en": "The arrows no longer show in My Games",
+    "ko": "\"내 번호\"에서는 ‹ › 가 나오지 않아요",
+    "zh": "在“我的号码”里不再显示 ‹ ›"
+   }
+  }
+ ]
+},
+{
  "v": "2.5.39",
  "urgent": false,
  "items": [
