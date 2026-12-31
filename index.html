@@ -31,7 +31,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){var t='';try{t=localStorage.getItem('sm_theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]
 </script>
-<script src="/kit/duriup-kit.js?v=1600"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=1700"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -413,6 +413,8 @@ footer .warn{color:var(--t3)}
 .bigtx :is(.plan-list,.opt-grid,.opt-grid.three,.share-acts,.vir-kv,.hist-stats){grid-template-columns:minmax(0,1fr)}.bigtx .link-btn{display:inline-block}.bigtx :is(.card,.modal-box) :is(h3,p,strong){overflow-wrap:anywhere}
 .bigtx :is(.balls-row,.gballs,.sim-balls,.hist-balls,.mini-balls,.tballs,.vbs){display:grid;grid-template-columns:repeat(3,max-content);gap:8px;justify-content:start}.bigtx .balls-row{justify-content:center}.bigtx :is(.ball,.gball,.sball,.hball,.mball,.tball,.vir-row .vbs .mball,.vir-bar .gball){width:50px;height:50px}.bigtx .vir-bar{grid-template-columns:50px 1fr 60px}.bigtx .vir-hero .vh-back{position:static;display:block}.bigtx .vir-hero .vh-badge{margin-top:12px}
 .bigtx .prize-amt{font-size:calc(7.9vw/var(--tz,1));white-space:nowrap}.bigtx .num-btn{font-size:calc(min(18px,4.8vw)/var(--tz,1))}.bigtx .pap-b i{font-size:calc(min(16px,4.4vw)/var(--tz,1));line-height:26px}
+/* 좁은 화면·글자 '아주 크게'(폭 290): 탭 이름이 낱말 가운데서 끊기지 않게, 머리줄은 한 줄로 [1230] */
+@media (max-width:350px){html.dk-dock .tabs.dk-tabs :is(button,a){min-width:0!important;letter-spacing:-.03em;padding-left:0!important;padding-right:0!important;font-size:calc(min(11px,3.12vw)*var(--dk-ft,1))!important}html.dk-dock .tabs.dk-tabs{padding-left:0;padding-right:0}html:not(.bigtx) .hdr{flex-wrap:nowrap!important;gap:4px;padding-left:10px;padding-right:8px}html:not(.bigtx) .hdr-logo{gap:6px;flex:1 1 0}html:not(.bigtx) .hdr-logo>svg{width:30px;height:30px}html:not(.bigtx) .hdr-meta{gap:4px;flex-wrap:nowrap!important}html:not(.bigtx) .hdr-meta>*{flex:none}html:not(.bigtx) .hdr-meta>:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html:not(.bigtx) .hdr-right{gap:4px}html:not(.bigtx) .hdr .icon-btn{padding:0 8px}}
 /* 종이에 옮겨 적는 화면에서는 ‹ › 가 번호를 덮어서 숨긴다 [KIL 1230] */
 html.no-nv #dk-nv{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -783,7 +785,7 @@ html.no-nv #dk-nv{display:none!important}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.41'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
+var APP_VERSION='2.5.42'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};

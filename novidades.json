@@ -1,5 +1,15 @@
 [
  {
+  "v": "2.5.42",
+  "urgent": false,
+  "items": [
+   {
+    "p": {"pt": "Para algumas pessoas, as letras eram pequenas", "es": "Para algunas personas, las letras eran pequeñas", "en": "The text was too small for some people", "ko": "글자가 작아서 보기 힘든 분이 있었어요", "zh": "有些人觉得字太小，看不清"},
+    "f": {"pt": "Em “Mais”, agora dá para escolher o tamanho da letra: normal, grande ou muito grande", "es": "En “Más” ahora puedes elegir el tamaño de letra: normal, grande o muy grande", "en": "In “More” you can now choose the text size: normal, large or extra large", "ko": "이제 “더 보기”에서 글자 크기를 보통·크게·아주 크게로 고를 수 있어요", "zh": "现在可以在“更多”里选择字体大小：标准、大、超大"}
+   }
+  ]
+ },
+ {
   "v": "2.5.41",
   "urgent": false,
   "items": [
