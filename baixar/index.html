@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-<script src="/kit/duriup-kit.js?v=1700"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=1740"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 :root{--bg:#f2f7f4;--card:#ffffff;--t1:#0d1f16;--t2:#476356;--t3:#86a094;--bd:rgba(10,40,25,.10);--green:#00a85a;--green2:#008549;--gT:rgba(0,168,90,.10);--gold:#c88400;--sh:0 10px 30px rgba(16,48,32,.10);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
@@ -137,6 +137,7 @@ footer .ch img{width:28px;height:28px;border-radius:50%;background:#fff}
   .shots figure{flex-basis:240px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:350px){.top{gap:6px}.brand{font-size:.95rem;gap:6px}.langs{padding:2px}.langs{gap:1px}.langs .lang{min-width:29px;padding-left:2px;padding-right:2px}} /* 좁은 폰에서 이름과 언어 단추가 겹치던 것 */
 </style>
 </head>
 <body>
@@ -156,7 +157,7 @@ footer .ch img{width:28px;height:28px;border-radius:50%;background:#fff}
           <button class="btn btn-main" id="installBtn">📲 <span id="installTxt" data-i="install">Instalar grátis</span></button>
           <a class="txt-link" href="/" id="openBtn" data-i="open">Abrir no navegador →</a>
           <a class="btn btn-ghost" href="#" id="playAlt" style="display:none" target="_blank" rel="noopener" data-i="play-alt">Android: baixar na Google Play →</a>
-          <p class="meta"><span data-i="meta">Android · iPhone · Computador</span> · <span id="ver">v2.5.42</span></p>
+          <p class="meta"><span data-i="meta">Android · iPhone · Computador</span> · <span id="ver">v2.5.43</span></p>
         </div>
       </div>
       <div class="phone"><img src="img/tela-1.webp" alt="SorteMax" width="540" height="1169"></div>
@@ -196,7 +197,7 @@ footer .ch img{width:28px;height:28px;border-radius:50%;background:#fff}
     <div class="sam" id="samBox">
       <h3 data-i="sm-t">Usa o Samsung Internet? 🔵</h3>
       <p data-i="sm-p">No Samsung Internet a instalação pode falhar (“Não é possível instalar o app web”) ou o Google Play Protect pode mostrar “App não seguro bloqueado”. Isso é do navegador, não do SorteMax. Use um destes caminhos:</p>
-      <a class="btn-chrome" id="chromeBtn" href="intent://sortemax.duriup.com.br/baixar/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.android.chrome;end" data-i="sm-chrome">Abrir no Chrome e instalar</a>
+      <a class="btn-chrome" id="chromeBtn" href="intent://sortemax.duriup.com.br/baixar/?dkinst=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fsortemax.duriup.com.br%2Fbaixar%2F%3Fdknoc%3D1;end" data-i="sm-chrome">Abrir no Chrome e instalar</a>
       <p style="margin-top:12px"><b data-i="sm-or">Ou, no próprio Samsung Internet:</b></p>
       <ol><li data-i="sm-1">Toque no menu ≡ (canto inferior direito).</li><li data-i="sm-2">Toque em “Adicionar página a”.</li><li data-i="sm-3">Escolha “Tela inicial”. O ícone do SorteMax funciona igual a um app.</li></ol>
     </div>
@@ -450,8 +451,8 @@ var ua=navigator.userAgent||'';
 var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var isAndroid=/Android/i.test(ua);
 var isSamsung=/SamsungBrowser/i.test(ua);
-// 설치 창을 직접 띄울 수 있는 안드로이드 브라우저: 크롬·엣지. 나머지(삼성·샤오미·앱 안 브라우저 등)는 크롬으로 넘긴다
-var canInstallHere=isAndroid&&/Chrome\/\d/.test(ua)&&!/SamsungBrowser|OPR|MiuiBrowser|YaBrowser|Firefox|UCBrowser|HuaweiBrowser|HeyTapBrowser|; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua);
+// 설치 창을 직접 띄울 수 있는 안드로이드 브라우저: 크롬만. 나머지(삼성·엣지·샤오미·앱 안 브라우저 등)는 [KIL 1231] 크롬으로 넘긴다
+var canInstallHere=isAndroid&&/Chrome\/\d/.test(ua)&&!/SamsungBrowser|OPR|OPT\/|EdgA|VivoBrowser|DuckDuckGo|Whale|MiuiBrowser|YaBrowser|Firefox|UCBrowser|HuaweiBrowser|HeyTapBrowser|; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua);
 var needsChrome=isAndroid&&!canInstallHere;
 var qs=new URLSearchParams(location.search);
 // [KIL 1103] Play 정식 공개 날 PLAY_LIVE 를 true 로 바꾸면 안드로이드는 웹 설치 대신 Google Play 로 보낸다(아이폰·컴퓨터는 웹 설치 그대로). ?play=1 로 미리 보기.
@@ -478,7 +479,8 @@ function showOS(os){
   $('#qrBox').style.display=os==='pc'?'flex':'none';
   $('#samBox').classList.toggle('on',!playMode&&os==='android'&&(isSamsung||showSam));
 }
-function hasApp(){return standalone||(window.DuriupKit&&DuriupKit.hasApp&&DuriupKit.hasApp());}
+// 크롬이 아닌 안드로이드 브라우저에서는 '깔림' 표시를 믿지 않는다: Play 프로텍트가 막은 설치에도 표시가 남아 단추가 앱 첫 화면으로 보내 버린다 [KIL 1231]
+function hasApp(){return standalone||!!(window.DuriupKit&&(needsChrome?DuriupKit.inPlayApp():DuriupKit.hasApp()));}
 function updBtn(){
   var t=hasApp()?tr('installed'):playAndroid?tr('play-btn'):isIOS?tr('install-ios'):tr('install');
   document.querySelectorAll('#installTxt,.instTxt').forEach(function(e){e.textContent=t;});
@@ -493,11 +495,13 @@ function install(){
 }
 document.querySelectorAll('.lang').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang);};});
 document.querySelectorAll('.st-tab').forEach(function(b){b.onclick=function(){showOS(b.dataset.os);};});
+if(qs.get('src')){var cb=$('#chromeBtn');cb.href=cb.href.replace('dkinst=1','src='+encodeURIComponent(qs.get('src'))+'&dkinst=1');} // 크롬으로 넘어가도 온 곳 꼬리표가 남게
 $('#installBtn').onclick=install;$('#installBtn2').onclick=install;
 try{var ov=localStorage.getItem('sm_app');if(ov){localStorage.setItem('sm_dk_app',ov);localStorage.removeItem('sm_app');}}catch(e){}
 DuriupKit.init({app:'sortemax',appName:'SorteMax',lang:function(){return cur;},track:function(n,p){ga(n,Object.assign({page:'baixar'},p||{}));},
   storePrefix:'sm_dk_',icon:'/icons/icon-192.png',appStart:'source=pwa',playPackage:'br.com.duriup.sortemax',
-  iosGuide:false,nav:false,houseUrl:''}); // 띠·광고·뒤로 가기는 앱에만, 여기는 설치 창만
+  
+  temDados:function(){try{return JSON.parse(localStorage.getItem('sm_hist')||'[]').length>0||!!localStorage.getItem('sm_papel');}catch(e){return false;}},iosGuide:false,nav:false,houseUrl:''}); // 띠·광고·뒤로 가기는 앱에만, 여기는 설치 창만
 window.addEventListener('appinstalled',function(){setTimeout(updBtn,50);});
 var saved=null;try{saved=localStorage.getItem('sm_lang');}catch(e){}
 var nav=(navigator.language||'pt').slice(0,2).toLowerCase();

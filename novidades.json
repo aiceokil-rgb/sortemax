@@ -1,5 +1,15 @@
 [
  {
+  "v": "2.5.43",
+  "urgent": false,
+  "items": [
+   {
+    "p": {"pt": "Em navegadores como o Samsung Internet, o Android podia bloquear a instalação", "es": "En navegadores como Samsung Internet, Android podía bloquear la instalación", "en": "In browsers like Samsung Internet, Android could block the install", "ko": "삼성 인터넷 같은 브라우저에서는 안드로이드가 설치를 막기도 했어요", "zh": "在三星浏览器等浏览器中，Android 可能会阻止安装"},
+    "f": {"pt": "Agora o botão “Instalar” abre o Chrome e instala por lá", "es": "Ahora el botón “Instalar” abre Chrome y la instala desde ahí", "en": "Now the “Install” button opens Chrome and installs from there", "ko": "이제 “설치”를 누르면 크롬으로 열어서 설치해요", "zh": "现在点“安装”会打开 Chrome 来安装"}
+   }
+  ]
+ },
+ {
   "v": "2.5.42",
   "urgent": false,
   "items": [
