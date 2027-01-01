@@ -31,7 +31,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){var t='';try{t=localStorage.getItem('sm_theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]
 </script>
-<script src="/kit/duriup-kit.js?v=1740"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=1750"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -785,7 +785,7 @@ html.no-nv #dk-nv{display:none!important}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.43'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
+var APP_VERSION='2.5.44'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -1326,10 +1326,13 @@ function kitInit(){
 // 사용법(더 보기 → 도움말 → 사용법): 단계마다 실제 화면 그림(howto/{언어}-{n}.webp) + 짧은 글 [KIL 1213]
 var HOWTO=[1,2,3,4,5,6].map(function(n,k){var im={};['pt','es','en','ko','zh'].forEach(function(l){im[l]='howto/'+l+'-'+n+'.webp';});return {img:im,t:HOWTO_T[k].t,d:HOWTO_T[k].d};});
 function dash2Sync(){var d=el('dash'),d2=el('dash2');if(!d||!d2)return;var f=function(){d2.classList.toggle('on',d.classList.contains('on'));};f();new MutationObserver(f).observe(d,{attributes:true,attributeFilter:['class']});}
+// 결과·볼량 페이지를 보고 뒤로 오면 나가기 전 탭으로 [KIL 0101 검증실]. kit 뒤로 가기가 첫 화면을 먼저 적은 뒤에 불러야 거기서 한 번 더 뒤로 = 첫 화면
+function tabBack(){try{var nv=performance.getEntriesByType('navigation')[0],bt=sessionStorage.getItem('sm_tab');if(!nv||nv.type!=='back_forward'||!bt||bt==='p-gen')return;if(bt==='p-vir'){openVir();return;}var bb=document.querySelector('.tab[data-t="'+bt+'"]');if(bb)bb.click();}catch(e){}}
 function tabInit(){
   document.querySelectorAll('.tab').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});btn.classList.add('on');var tg=btn.dataset.t;document.documentElement.classList.toggle('no-nv',tg==='p-hist');if(window.DuriupKit&&DuriupKit.navTab)DuriupKit.navTab(tg);el(tg).classList.add('on');el('dash').classList.toggle('on',tg==='p-gen');topSync(tg);if(tg==='p-hist'){renderHist();myBandSeen();}else myBand();if(tg==='p-res')renderTable();window.scrollTo({top:0,behavior:'smooth'});track('tab_view',{tab:tg});};});
   // 앱 바로가기·링크로 탭 바로 열기: ?tab=gen|fech|sim|hist|res|cont [1121, Play 1.0.2 바로가기]
   try{var qtab=new URLSearchParams(location.search).get('tab');var qb=qtab&&document.querySelector('.tab[data-t="p-'+qtab.replace(/[^a-z]/g,'')+'"]');if(qb){qb.click();track('shortcut_open',{tab:qtab});}else if(qtab==='vir'){openVir();track('shortcut_open',{tab:qtab});}}catch(e){}
+  window.addEventListener('pagehide',function(){try{sessionStorage.setItem('sm_tab',(document.querySelector('.panel.on')||{}).id||'p-gen');}catch(e){}});
   el('dash').classList.toggle('on',!!document.querySelector('.tab.on[data-t="p-gen"]'));
 }
 function helpInit(){
@@ -1525,7 +1528,7 @@ function renderGen(){
 }
 
 /* ===== Especial Mega da Virada [KIL 1204] — só resultados das Viradas (bloco gerado por scripts/build-virada-data.mjs) ===== */
-/*VIRADA:START*/var VIRADA=[{"c":1035,"y":2008,"d":"31/12/2008","n":[1,11,26,51,59,60],"w":0,"p":0},{"c":1140,"y":2009,"d":"31/12/2009","n":[10,27,40,46,49,58],"w":2,"p":72450747.46},{"c":1245,"y":2010,"d":"31/12/2010","n":[2,10,34,37,43,50],"w":4,"p":48598800.01},{"c":1350,"y":2011,"d":"31/12/2011","n":[3,4,29,36,45,55],"w":5,"p":35523497.52},{"c":1455,"y":2012,"d":"31/12/2012","n":[14,32,33,36,41,52],"w":3,"p":81594699.72},{"c":1560,"y":2013,"d":"31/12/2013","n":[20,30,36,38,47,53],"w":4,"p":56169465.02},{"c":1665,"y":2014,"d":"31/12/2014","n":[1,5,11,16,20,56],"w":4,"p":65823888.16},{"c":1775,"y":2015,"d":"31/12/2015","n":[2,18,31,42,51,56],"w":6,"p":41088919.05},{"c":1890,"y":2016,"d":"31/12/2016","n":[5,11,22,24,51,53],"w":6,"p":36824758.22},{"c":2000,"y":2017,"d":"31/12/2017","n":[3,6,10,17,34,37],"w":17,"p":18042279.04},{"c":2110,"y":2018,"d":"31/12/2018","n":[5,10,12,18,25,33],"w":52,"p":5818007.36},{"c":2220,"y":2019,"d":"31/12/2019","n":[3,35,38,40,57,58],"w":4,"p":76053459.66},{"c":2330,"y":2020,"d":"31/12/2020","n":[17,20,22,35,41,42],"w":2,"p":162625108.22},{"c":2440,"y":2021,"d":"31/12/2021","n":[12,15,23,32,33,46],"w":2,"p":189062363.74},{"c":2550,"y":2022,"d":"31/12/2022","n":[4,5,10,34,58,59],"w":5,"p":108393993.26},{"c":2670,"y":2023,"d":"31/12/2023","n":[21,24,33,41,48,56],"w":5,"p":117778204.25},{"c":2810,"y":2024,"d":"31/12/2024","n":[1,17,19,29,50,57],"w":8,"p":79435770.67},{"c":2955,"y":2025,"d":"01/01/2026","n":[9,13,21,32,33,59],"w":6,"p":181892881.09}];/*VIRADA:END*/
+/*VIRADA:START*/var VIRADA=[{"c":1035,"y":2008,"d":"31/12/2008","n":[1,11,26,51,59,60],"w":0,"p":0},{"c":1140,"y":2009,"d":"31/12/2009","n":[10,27,40,46,49,58],"w":2,"p":72450747.46},{"c":1245,"y":2010,"d":"31/12/2010","n":[2,10,34,37,43,50],"w":4,"p":48598800.01},{"c":1350,"y":2011,"d":"31/12/2011","n":[3,4,29,36,45,55],"w":5,"p":35523497.52},{"c":1455,"y":2012,"d":"31/12/2012","n":[14,32,33,36,41,52],"w":3,"p":81594699.72},{"c":1560,"y":2013,"d":"31/12/2013","n":[20,30,36,38,47,53],"w":4,"p":56169465.02},{"c":1665,"y":2014,"d":"31/12/2014","n":[1,5,11,16,20,56],"w":4,"p":65823888.16},{"c":1775,"y":2015,"d":"31/12/2015","n":[2,18,31,42,51,56],"w":6,"p":41088919.05},{"c":1890,"y":2016,"d":"31/12/2016","n":[5,11,22,24,51,53],"w":6,"p":36824758.22},{"c":2000,"y":2017,"d":"31/12/2017","n":[3,6,10,17,34,37],"w":17,"p":18042279.04},{"c":2110,"y":2018,"d":"31/12/2018","n":[5,10,12,18,25,33],"w":52,"p":5818007.36},{"c":2220,"y":2019,"d":"31/12/2019","n":[3,35,38,40,57,58],"w":4,"p":76053459.66},{"c":2330,"y":2020,"d":"31/12/2020","n":[17,20,22,35,41,42],"w":2,"p":162625108.22},{"c":2440,"y":2021,"d":"31/12/2021","n":[12,15,23,32,33,46],"w":2,"p":189062363.74},{"c":2550,"y":2022,"d":"31/12/2022","n":[4,5,10,34,58,59],"w":5,"p":108393993.26},{"c":2670,"y":2023,"d":"31/12/2023","n":[21,24,33,41,48,56],"w":5,"p":117778204.25},{"c":2810,"y":2024,"d":"31/12/2024","n":[1,17,19,29,50,57],"w":8,"p":79435770.67},{"c":2955,"y":2025,"d":"01/01/2026","n":[9,13,21,32,33,59],"w":6,"p":181892881.09},{"c":3100,"y":2026,"d":"01/01/2027","n":[5,15,35,49,54,59],"w":7,"p":129299651}];/*VIRADA:END*/
 var VMODE='hot',virGames=[],VST=null;
 function virStats(){
   if(VST)return VST;
@@ -1923,7 +1926,7 @@ window.onload=function(){
   buildGrid('hGrid',ST.hSel,'hCnt','hTgt','',6);PAP=papRead();papRender();el('hGrid').addEventListener('click',function(e){if(e.target.closest('.num-btn'))papPick(600);});document.addEventListener('visibilitychange',papWake);
   var savedLang;try{savedLang=localStorage.getItem('sm_lang');}catch(e){}
   applyLang(savedLang&&LANG[savedLang]?savedLang:(/^zh/i.test(navigator.language||'')?'zh':'pt')); // [KIL 1103] 휴대폰이 중국어면 처음부터 중국어
-  if(window.DuriupKit)kitInit();else window.addEventListener('load',kitInit);ST.lastLoad=Date.now();loadDB(false);
+  if(window.DuriupKit)kitInit();else window.addEventListener('load',kitInit);tabBack();ST.lastLoad=Date.now();loadDB(false);
   document.querySelectorAll('input[name="gMode"]').forEach(function(m){m.onchange=function(){document.querySelectorAll('.mode').forEach(function(o){o.classList.remove('on');});m.closest('.mode').classList.add('on');var val=m.value;el('filtBox').classList.toggle('hidden',val!=='smart');el('luckBox').classList.toggle('hidden',val!=='lucky');el('sgQty').classList.toggle('hidden',val==='lucky');};});
   el('qMinus').onclick=function(){var q=parseInt(el('qVal').value);if(q>1)el('qVal').value=q-1;};
   el('qPlus').onclick=function(){var q=parseInt(el('qVal').value);if(q<10)el('qVal').value=q+1;};

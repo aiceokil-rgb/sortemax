@@ -38,7 +38,7 @@ function shell({ path, title, desc, h1, crumb, body, faq, src }) {
 <meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}/baixar/img/og.jpg?v=2">
 <meta name="theme-color" content="#00a85a"><link rel="icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/resultado/r.css"><style>${CSS}</style>
-<script src="/kit/duriup-kit.js?v=24"></script><script>DuriupKit.stats({app:'sortemax'});</script>
+<script src="/paginas-i18n.js?v=1"></script><script src="/kit/duriup-kit.js?v=1750"></script><script>DuriupKit.stats({app:'sortemax'});</script>
 ${ld}
 </head><body>
 <header class="top"><a class="brand" href="/bolao/"><img src="/icons/icon-192.png" alt="" width="34" height="34"><b>SorteMax</b> Virada</a><a class="open" href="/?utm_source=${src}&utm_medium=topo">Abrir o app</a></header>
@@ -88,18 +88,22 @@ const faqB = [
   ['Esta calculadora aumenta a chance de ganhar?', 'Não. Ela só mostra a conta: quantos jogos o dinheiro compra e qual é a chance matemática. Nenhum método garante prêmio.'],
 ];
 const bolaoJs = `<script>
-(function(){var T=${TOTAL},P=${PRICE};function C(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);}
+(function(){var B=window.SMI&&SMI.B,T=${TOTAL},P=${PRICE};function C(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);}
 function $(i){return document.getElementById(i);}function brl(x){return 'R$ '+x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function f(x){return Math.round(x).toLocaleString('pt-BR');}
 function num(s){s=String(s||'').replace(/[^0-9,.]/g,'');if(/,\\d{1,2}$/.test(s))s=s.replace(/\\./g,'').replace(',','.');else s=s.replace(/[.,]/g,'');return parseFloat(s)||0;}
-function go(){var p=Math.max(1,Math.floor(num($('p').value))),v=num($('v').value),n=+$('n').value,pr=num($('pr').value);
+function go(){var p=Math.min(1000,Math.max(1,Math.floor(+$('p').value||1))),v=Math.max(0,+$('v').value||0),n=+$('n').value,pr=num($('pr').value);
  var tot=p*v,price=C(n,6)*P,j=Math.floor(tot/price+1e-9),sobra=tot-j*price;
- $('oT').textContent=brl(tot);$('oJ').textContent=j+' jogo'+(j===1?'':'s')+' de '+n+' números';$('oS').textContent=brl(sobra);
+ $('oT').textContent=brl(tot);var jt=B?B.jogos(j,n):j+' jogo'+(j===1?'':'s')+' de '+n+' números',em=B?B.em:function(x){return '1 em '+x;};$('oJ').textContent=jt;$('oS').textContent=brl(sobra);
  var cs=j*C(n,6),cq=j*C(n,5)*(60-n),cd=j*C(n,4)*C(60-n,2);
- $('oC').textContent=j?'1 em '+f(T/cs):'—';$('oQ').textContent=j?'1 em '+f(T/cq)+' / 1 em '+f(T/cd):'—';
- var por=pr>0?pr/p:0;$('oP').textContent=por?brl(por):'informe o prêmio';
- var msg='🍀 Bolão da Mega da Virada\\n'+p+' pessoas × '+brl(v)+' = '+brl(tot)+'\\n'+j+' jogos de '+n+' números'+(j?' — chance da Sena: 1 em '+f(T/cs):'')+(por?'\\nSe o bolão ganhar sozinho, cada cota recebe '+brl(por):'')+'\\n(cálculo matemático, não é promessa de prêmio)\\n\\nCalcule o seu: ${SITE}/bolao/?src=wa';
+ $('oC').textContent=j?em(f(T/cs)):'—';$('oQ').textContent=j?em(f(T/cq))+' / '+em(f(T/cd)):'—';
+ var por=pr>0?pr/p:0;$('oP').textContent=por?brl(por):B?B.falta:'informe o prêmio';
+ var q='p='+p+'&v='+v+'&n='+n+(pr>0?'&pr='+Math.round(pr):'')+'&dkl='+(window.SMI?SMI.lang:'pt')+'&src=wa';
+ var msg=(B?B.msg({p:p,v:brl(v),tot:brl(tot),jogos:jt,c:j?f(T/cs):'',por:por?brl(por):''}):'🍀 Bolão da Mega da Virada\\n'+p+' pessoas × '+brl(v)+' = '+brl(tot)+'\\n'+j+' jogos de '+n+' números'+(j?' — chance da Sena: 1 em '+f(T/cs):'')+(por?'\\nSe o bolão ganhar sozinho, cada cota recebe '+brl(por):'')+'\\n(cálculo matemático, não é promessa de prêmio)\\n\\nVeja este cálculo e faça o seu: ')+'${SITE}/bolao/?'+q;
  $('wa').href='https://wa.me/?text='+encodeURIComponent(msg);}
+// 받은 링크의 계산 값(사람 수·금액·번호 개수·당첨금)을 그대로 채움 [KIL 0101]
+(function(){var s=new URLSearchParams(location.search),g=function(k,lo,hi){var x=parseFloat(s.get(k));return isFinite(x)&&x>=lo&&x<=hi?x:null;};
+ var p=g('p',1,1000),v=g('v',0,1000000),n=g('n',6,15),r=g('pr',1,1e11);if(p!==null)$('p').value=Math.floor(p);if(v!==null)$('v').value=v;if(n!==null)$('n').value=String(Math.floor(n));if(r!==null)$('pr').value=Math.round(r).toLocaleString('pt-BR');})();
 ['p','v','n','pr'].forEach(function(i){$(i).addEventListener('input',go);});go();
 $('wa').addEventListener('click',function(){try{gtag('event','bolao_whatsapp',{n:$('n').value});}catch(e){}});})();
 </script>`;

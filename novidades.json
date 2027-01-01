@@ -1,5 +1,59 @@
 [
  {
+  "v": "2.5.44",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Ao voltar da página de resultados, o app abria em outra aba",
+     "es": "Al volver de la página de resultados, la app abría otra pestaña",
+     "en": "Coming back from the results page, the app opened a different tab",
+     "ko": "결과 페이지를 보고 뒤로 오면 다른 탭이 열렸어요",
+     "zh": "从开奖结果页返回时,App 打开的是别的标签"
+    },
+    "f": {
+     "pt": "Agora volta para a aba em que você estava",
+     "es": "Ahora vuelve a la pestaña en la que estabas",
+     "en": "Now it returns to the tab you were on",
+     "ko": "이제 보던 탭으로 돌아와요",
+     "zh": "现在会回到你刚才的标签"
+    }
+   },
+   {
+    "p": {
+     "pt": "O cálculo do bolão enviado chegava sem os valores",
+     "es": "El cálculo del bolão enviado llegaba sin los valores",
+     "en": "A shared pool calculation arrived without its values",
+     "ko": "보낸 공동 구매 계산을 열면 값이 비어 있었어요",
+     "zh": "发出的合买计算,打开时没有数值"
+    },
+    "f": {
+     "pt": "Quem abre o link já vê o mesmo cálculo. Resultados e bolão também seguem o seu idioma",
+     "es": "Quien abre el enlace ya ve el mismo cálculo. Resultados y bolão también siguen tu idioma",
+     "en": "Whoever opens the link sees the same calculation. Results and pool pages also follow your language",
+     "ko": "링크를 열면 같은 계산이 보여요. 결과·공동 구매 페이지도 고른 말로 나와요",
+     "zh": "打开链接就能看到同样的计算。结果页和合买页也会用你选的语言"
+    }
+   },
+   {
+    "p": {
+     "pt": "O especial ainda não tinha a Mega da Virada 2026",
+     "es": "El especial aún no tenía la Mega da Virada 2026",
+     "en": "The special did not include the Mega da Virada 2026 yet",
+     "ko": "특집에 2026 메가 다 비라다가 아직 없었어요",
+     "zh": "特别版里还没有 2026 跨年大奖"
+    },
+    "f": {
+     "pt": "O concurso 3100 já está lá",
+     "es": "El sorteo 3100 ya está ahí",
+     "en": "Draw 3100 is now there",
+     "ko": "이제 3100회가 들어 있어요",
+     "zh": "现在已加入第 3100 期"
+    }
+   }
+  ]
+ },
+ {
   "v": "2.5.43",
   "urgent": false,
   "items": [

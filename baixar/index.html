@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-<script src="/kit/duriup-kit.js?v=1740"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=1750"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 :root{--bg:#f2f7f4;--card:#ffffff;--t1:#0d1f16;--t2:#476356;--t3:#86a094;--bd:rgba(10,40,25,.10);--green:#00a85a;--green2:#008549;--gT:rgba(0,168,90,.10);--gold:#c88400;--sh:0 10px 30px rgba(16,48,32,.10);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
@@ -157,7 +157,7 @@ footer .ch img{width:28px;height:28px;border-radius:50%;background:#fff}
           <button class="btn btn-main" id="installBtn">📲 <span id="installTxt" data-i="install">Instalar grátis</span></button>
           <a class="txt-link" href="/" id="openBtn" data-i="open">Abrir no navegador →</a>
           <a class="btn btn-ghost" href="#" id="playAlt" style="display:none" target="_blank" rel="noopener" data-i="play-alt">Android: baixar na Google Play →</a>
-          <p class="meta"><span data-i="meta">Android · iPhone · Computador</span> · <span id="ver">v2.5.43</span></p>
+          <p class="meta"><span data-i="meta">Android · iPhone · Computador</span> · <span id="ver">v2.5.44</span></p>
         </div>
       </div>
       <div class="phone"><img src="img/tela-1.webp" alt="SorteMax" width="540" height="1169"></div>
@@ -468,6 +468,7 @@ function setLang(l){
   document.querySelectorAll('.lang').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l);});
   document.title=tr('title');
   updBtn();
+  var cb=$('#chromeBtn');if(cb)cb.href=cb.href.replace(/(&dkl=\w+)?(#Intent)/,'&dkl='+l+'$2'); // 크롬으로 넘겨도 고른 말 그대로
   if(window.DuriupKit&&DuriupKit.relang)try{DuriupKit.relang();}catch(e){}
   try{localStorage.setItem('sm_lang',l);}catch(e){}
 }
@@ -499,8 +500,7 @@ if(qs.get('src')){var cb=$('#chromeBtn');cb.href=cb.href.replace('dkinst=1','src
 $('#installBtn').onclick=install;$('#installBtn2').onclick=install;
 try{var ov=localStorage.getItem('sm_app');if(ov){localStorage.setItem('sm_dk_app',ov);localStorage.removeItem('sm_app');}}catch(e){}
 DuriupKit.init({app:'sortemax',appName:'SorteMax',lang:function(){return cur;},track:function(n,p){ga(n,Object.assign({page:'baixar'},p||{}));},
-  storePrefix:'sm_dk_',icon:'/icons/icon-192.png',appStart:'source=pwa',playPackage:'br.com.duriup.sortemax',
-  
+  storePrefix:'sm_dk_',icon:'/icons/icon-192.png',appStart:'source=pwa',playPackage:'br.com.duriup.sortemax',setLang:function(l){setLang(l);}, // 다른 브라우저에서 넘어온 말(dkl)을 이어받음 [kit 1.7.5]
   temDados:function(){try{return JSON.parse(localStorage.getItem('sm_hist')||'[]').length>0||!!localStorage.getItem('sm_papel');}catch(e){return false;}},iosGuide:false,nav:false,houseUrl:''}); // 띠·광고·뒤로 가기는 앱에만, 여기는 설치 창만
 window.addEventListener('appinstalled',function(){setTimeout(updBtn,50);});
 var saved=null;try{saved=localStorage.getItem('sm_lang');}catch(e){}

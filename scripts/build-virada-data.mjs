@@ -5,15 +5,17 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const det = JSON.parse(await readFile('data/detalhes.json', 'utf8'));
+const draws = JSON.parse(await readFile('data/megasena.json', 'utf8')).draws; // 추첨 순서(o)가 아직 없는 회차는 번호만 여기서
 const rows = [];
 for (const [c, v] of Object.entries(det)) {
   const [dd, mm, yy] = v.d.split('/').map(Number);
   let y = null;
   if (dd === 31 && mm === 12 && yy >= 2008) y = yy;
   else if (dd === 1 && mm === 1 && yy >= 2009) y = yy - 1;
-  if (y === null || !Array.isArray(v.o) || v.o.length !== 6) continue;
+  const z = Array.isArray(v.o) && v.o.length === 6 ? v.o : draws[c];
+  if (y === null || !Array.isArray(z) || z.length !== 6) continue;
   const sena = v.r && v.r[0] ? v.r[0] : [0, 0];
-  rows.push({ c: Number(c), y, d: v.d, n: v.o.slice().sort((a, b) => a - b), w: sena[0], p: sena[1] });
+  rows.push({ c: Number(c), y, d: v.d, n: z.slice().sort((a, b) => a - b), w: sena[0], p: sena[1] });
 }
 rows.sort((a, b) => a.c - b.c);
 const block = '/*VIRADA:START*/var VIRADA=' + JSON.stringify(rows) + ';/*VIRADA:END*/';
