@@ -1,5 +1,27 @@
 [
  {
+  "v": "2.5.46",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Em alguns celulares, os botões de WhatsApp abriam uma página para baixar o app, mesmo com o WhatsApp Business instalado",
+     "es": "En algunos celulares, los botones de WhatsApp abrían una página para descargar la app, aun con WhatsApp Business instalado",
+     "en": "On some phones, the WhatsApp buttons opened a download page even with WhatsApp Business installed",
+     "ko": "어떤 폰에서는 WhatsApp Business 가 있어도 WhatsApp 단추가 내려받기 페이지로 갔어요",
+     "zh": "在部分手机上,即使装了 WhatsApp Business,点 WhatsApp 按钮也会跳到下载页面"
+    },
+    "f": {
+     "pt": "Agora abre direto no WhatsApp que você tem no celular",
+     "es": "Ahora abre directo en el WhatsApp que tienes en el celular",
+     "en": "It now opens straight in the WhatsApp you have on your phone",
+     "ko": "이제 폰에 있는 WhatsApp 이 바로 열려요",
+     "zh": "现在会直接打开手机里已有的 WhatsApp"
+    }
+   }
+  ]
+ },
+ {
   "v": "2.5.45",
   "urgent": false,
   "items": [

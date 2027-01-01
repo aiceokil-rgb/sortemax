@@ -117,6 +117,7 @@ const CSS = `:root{--bg:#eef4f0;--card:#fff;--t1:#0d1f16;--t2:#476356;--t3:#8aa1
 @media (prefers-color-scheme:dark){:root{--bg:#050c08;--card:#0d1a12;--t1:#e8f3ec;--t2:#a5c2b2;--t3:#6f8c7c;--line:#1d3226}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 a{color:var(--g2)}@media (prefers-color-scheme:dark){a{color:#3fd68a}}
+@media(max-width:340px){.top{padding-left:10px!important;padding-right:10px!important;gap:6px!important}}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--t1);font-size:17px}.brand img{border-radius:50%}
 .open{background:var(--g);color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
