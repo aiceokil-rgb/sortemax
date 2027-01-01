@@ -1,7 +1,7 @@
 // 회차별 결과 페이지(/resultado/NNNN/)와 목록·사이트맵을 만든다. 손으로 고치지 않는다.
 // 실행: node scripts/build-results.mjs  (update-data.yml 이 결과 갱신 뒤 자동 실행)
 // 내용은 data/megasena.json(번호)·data/detalhes.json(날짜·상금)·data/latest.json(다음 회차) 에서만 온다 — 지어낸 값 없음.
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const SITE = 'https://sortemax.duriup.com.br';
 const GA = 'G-7KKRM14D7Y';
@@ -143,19 +143,25 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 footer{font-size:13px;color:var(--t3);padding-top:16px;padding-bottom:30px}
 `;
 
-// 쓰기 (예전 회차 폴더는 그대로 덮어씀)
-await rm('resultado', { recursive: true, force: true });
+// 쓰기 — 지우지 않고 바뀐 파일만 쓴다. 전에는 통째로 지우고 다시 써서, 중간에 끊기면 페이지가 빠졌다 [0101]
+let wrote = 0;
+async function put(f, txt) {
+  let cur = null;
+  try { cur = await readFile(f, 'utf8'); } catch { }
+  if (cur !== null && cur.replace(/\r\n/g, '\n') === txt) return;
+  await writeFile(f, txt); wrote++;
+}
 await mkdir('resultado', { recursive: true });
-await writeFile('resultado/r.css', CSS);
+await put('resultado/r.css', CSS);
 for (const n of nums) {
   await mkdir(`resultado/${n}`, { recursive: true });
-  await writeFile(`resultado/${n}/index.html`, page(n));
+  await put(`resultado/${n}/index.html`, page(n));
 }
 const pages = Math.ceil(nums.length / PER);
 for (let k = 1; k <= pages; k++) {
   const dir = k === 1 ? 'resultado' : `resultado/p/${k}`;
   await mkdir(dir, { recursive: true });
-  await writeFile(`${dir}/index.html`, listPage(k, pages));
+  await put(`${dir}/index.html`, listPage(k, pages));
 }
 
 // 사이트맵: 고정 페이지 + 목록 + 회차 전부
@@ -169,5 +175,5 @@ const urls = [
   ...Array.from({ length: pages - 1 }, (_, i) => [`${SITE}/resultado/p/${i + 2}/`, lastD]),
   ...nums.slice().reverse().map(n => { const d = det[n] && parseD(det[n].d); return [`${SITE}/resultado/${n}/`, d ? iso(d) : lastD]; }),
 ];
-await writeFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n') + `\n</urlset>\n`);
-console.log(`resultado: ${nums.length} concursos, ${pages} páginas de lista, detalhes ${Object.keys(det).length}`);
+await put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n') + `\n</urlset>\n`);
+console.log(`resultado: ${nums.length} concursos, ${pages} páginas de lista, detalhes ${Object.keys(det).length}, escritos ${wrote}`);

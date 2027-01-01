@@ -31,7 +31,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){var t='';try{t=localStorage.getItem('sm_theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]
 </script>
-<script src="/kit/duriup-kit.js?v=1750"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=1760"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -751,7 +751,7 @@ html.no-nv #dk-nv{display:none!important}
     </div>
   </div>
   <footer>
-    <p>&copy; 2026 SorteMax Mega · <span id="ftVer">v0</span></p>
+    <p>&copy; <script>document.write(Math.max(2027,new Date().getFullYear()))</script> SorteMax Mega · <span id="ftVer">v0</span></p>
     <p class="warn" data-i="footer-warn">Sem vínculo com a Caixa Econômica Federal. Aposte com responsabilidade.</p>
     <p><button class="link-btn" id="btnShowWelcome" data-i="ft-welcome">Ver tela inicial</button> · <a class="link-btn" href="/baixar/" data-i="ft-install">Como instalar o app</a> · <a class="link-btn" href="#" data-dk-feedback data-i="ft-fb">Enviar opinião</a> · <a class="link-btn" href="/privacidade/" data-i="ft-priv">Privacidade</a> · <a class="link-btn" href="/resultado/" data-i="ft-res">Resultados de todos os concursos</a> · <a class="link-btn" href="/bolao/" data-i="ft-bolao">Bolão da Mega da Virada</a> · <a class="link-btn sobre-ln" id="ftSobre" href="https://duriup.com.br/apps/sortemax/?src=sortemax-mais" data-i="ft-sobre">Sobre o app</a></p>
   </footer>
@@ -785,7 +785,7 @@ html.no-nv #dk-nv{display:none!important}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.44'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
+var APP_VERSION='2.5.45'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};

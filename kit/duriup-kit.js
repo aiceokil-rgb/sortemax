@@ -34,6 +34,7 @@
  *     1.7.2 [KIL 1231]: 더 보기 아래 표어를 새 표어로 · 탭 칸 안쪽 여백을 빼고 폭을 재서 한글 탭("물어보기")이 안 끊기게.
  *     1.7.4 [KIL 1231 급함]: 크롬이 아닌 안드로이드 브라우저(삼성 인터넷·오페라·엣지·파이어폭스 등)는 설치 창 대신 "크롬에서 열어 설치해요" · 초대 링크용 dk-antes.js 새로.
  *     1.7.5 [KIL 0101]: 처음 온 사람에게 "이번에 바뀐 것" 안 띄움 · 크롬으로 넘길 때 언어(dkl) · 지운 직후 크롬 탭에 "설치 방법"(⋮) · 아이폰 추가 전에 "적어 둔 것은 안 따라가요"
+ *     1.7.6 [KIL 0101 Turno]: dk-antes 로 넘길 때도 언어(dkl) · 아이폰 "아이콘으로 안 따라가요" 줄 끄기 avisoIcone:false
  *     1.7.3 [KIL 1231]: ‹ › 가 더 보기 줄·탭 없는 앱의 단추를 덮지 않게 · init adsExclude:[id] · 글자 크기 물음의 초록 단추는 다른 초록 단추와 같은 글자색(--onAccent, 없으면 흰색).
  *     1.7.0 [KIL 1230, 글자 크게]: 더 보기에 보통·크게·아주 크게(화면 폭을 좁게 알림, DuriupKit.textSize). 폰 글자를 키운 사람에게 한 번 물음.
  *     1.6.0 [KIL 1230, 큰 글씨·큰 화면]: 업데이트 알림은 떠 있지 않고 화면 맨 위에 자리 차지(updates.barMount 로 자리 지정) · ‹ › 는 밑에 누를 것·숫자가 있으면 비킴, 화면에 data-dk-noarrows 가 있거나 DuriupKit.arrows(false) 면 숨김 · 아래 탭·띠는 높이를 고정하지 않음(이름 두 줄, 글씨 상한 탭 1.3배·띠 1.2배) · --dk-tabh·--dk-bottom 은 잰 높이
@@ -242,7 +243,7 @@ function iosGuide(from,k){
   renderInstallBits();return;}
  var gu=guest()?1:0,br=k==='iosbr',v26=k==='ios26'||(k==='ios'&&safariVer()>=26);
  function st(ic,n,b,sm){return '<li><span class="dk-ic'+(ic.length>1?' dk-ic2':'')+'">'+ic.join('')+'</span><div><b>'+n+'. '+esc(ti(b))+'</b><small>'+esc(ti(sm))+'</small></div></li>';}
- var h='<h3>'+esc(ti('gT'))+'</h3><p class="dk-sub">'+esc(ti(gu?'giS':br?'gSb':'gS'))+'</p><p class="dk-sub"><b>'+esc(ti('iO'))+'</b></p><ol class="dk-steps">'+
+ var h='<h3>'+esc(ti('gT'))+'</h3><p class="dk-sub">'+esc(ti(gu?'giS':br?'gSb':'gS'))+'</p>'+(C.avisoIcone===false?'':'<p class="dk-sub"><b>'+esc(ti('iO'))+'</b></p>')+'<ol class="dk-steps">'+
   (gu?st(['<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M16.500 7.500l-3 6-6 3 3-6z"/></svg>'],1,'gi0','gi0b'):'')+ // 1.4.18: 홈 화면 앱 안에서 열린 창(앱 안 사파리)의 공유에는 "홈 화면에 추가"가 없음 [아이폰 iOS 15 실측 1225] → 나침반으로 사파리부터
   (br?st([IC_SHARE],1+gu,'b1','b1b'):v26?st([IC_MORE,IC_SHARE],1+gu,'g1','g1b'):st([IC_SHARE],1+gu,'g1o','g1ob'))+
   st([IC_ADD],2+gu,'g2','g2b')+st([IC_OK],3+gu,v26?'g3':'g3o',br?'b3b':'g3b')+'</ol>'+
@@ -446,7 +447,7 @@ function bindMais(m){
   location.href='mailto:'+C.email+'?subject='+encodeURIComponent(tm('mailSubj',{t:tipo,n:nome}))+'&body='+encodeURIComponent(body);};
 }
 function mountMais(opt){
- setTimeout(dklApply,0);
+ setTimeout(dklApply,0);setTimeout(keepLang,50);
  for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))MC[k]=opt[k];
  if(typeof MC.mount==='string')MC.mount=document.querySelector(MC.mount);
  if(!MC._nw){MC._nw=1;var on=MC.onNotify;MC.onNotify=function(){if(on)try{on();}catch(e){}setTimeout(renderMais,1200);};}
@@ -823,6 +824,7 @@ Object.assign(TI.es,{oK:'Lo que ya hiciste en este navegador no pasa a Chrome.',
 Object.assign(TI.en,{oK:'What you already did in this browser does not move to Chrome.',oP:'If it asks what to open with, tap Chrome.',oT:'Open in Chrome to install',oS:'In this browser Android may block the install.',oNT:'No Chrome? Just use it here',oNo:'No need to install: everything works on this page. For an icon, use the browser menu and add the page to the Home screen.'});
 Object.assign(TI.ko,{oK:'이 브라우저에 적어 둔 것은 크롬으로 따라가지 않아요.',oP:'어느 것으로 열지 물으면 Chrome 을 누르세요.',oT:'크롬에서 열어 설치해요',oS:'이 브라우저에서는 안드로이드가 설치를 막을 수 있어요.',oNT:'크롬이 없으면 여기서 그냥 쓰세요',oNo:'설치하지 않아도 이 화면에서 다 돼요. 아이콘이 필요하면: 메뉴 → “현재 페이지 추가” → “홈 화면”.'});
 Object.assign(TI.zh,{oK:'你在此浏览器中已记录的内容不会带到 Chrome。',oP:'如果询问用什么打开，请选 Chrome。',oT:'用 Chrome 打开来安装',oS:'在此浏览器中，Android 可能会阻止安装。',oNT:'没有 Chrome？直接在这里用',oNo:'不安装也能正常使用。想要图标：在浏览器菜单里把本页添加到主屏幕。'});
+function keepLang(){try{if(C.lang)localStorage.setItem('dk_lang',L());}catch(e){}} // 1.7.6: dk-antes.js 가 크롬으로 넘길 때 읽음
 function dklApply(){var m=/[?&]dkl=(pt|es|en|ko|zh)\b/.exec(entrada()),set=C.setLang||MC.lang&&MC.lang.set;if(!m||!set)return; // 1.7.5: 앞 브라우저에서 고른 언어를 이어받음(한 번)
  try{if(sessionStorage.getItem(C.storePrefix+'dkl'))return;sessionStorage.setItem(C.storePrefix+'dkl','1');}catch(e){return;}
  if(L()!==m[1])set(m[1]);}
@@ -1374,7 +1376,7 @@ function nextShow(n,anchor){if(!anchor.isConnected)return;
  if(fresh)tr('next_show',{to:n.to});}
 try{tsInit();}catch(e){}
 window.DuriupKit={next:next,textSize:function(v){if(v===0||v===1||v===2)tsSet(v,'app');return tsGet();},
- version:'1.7.5',
+ version:'1.7.6',
  update:upOpen,busy:upBusy,
  init:function(opt){
   for(var k in opt)if(Object.prototype.hasOwnProperty.call(opt,k))C[k]=opt[k];
@@ -1387,7 +1389,7 @@ window.DuriupKit={next:next,textSize:function(v){if(v===0||v===1||v===2)tsSet(v,
   if(C.nav!==false)navInit(typeof C.nav==='object'?C.nav:{});
   iosPaint();css();cssInst();loadAds();renderFbButton();appCheck();if(C.updates)upInit();if(!inAppLinks.on){inAppLinks.on=true;inAppLinks();}if(document.body)inkWatch();else document.addEventListener("DOMContentLoaded",inkWatch);if(C.installMount)renderInstallBits();else if(C.install!==false)iosNudge();
   if(/[?&]dknoc=1/.test(entrada())&&envKind()==='other')setTimeout(function(){openInstall('nochrome');},600); // 크롬이 없어 되돌아온 폰
-  setTimeout(dklApply,0);
+  setTimeout(dklApply,0);setTimeout(keepLang,50);
   clearInterval(timer);timer=setInterval(rotate,C.rotateMs);
   document.addEventListener('click',function(e){
    var x=e.target.closest&&e.target.closest('[data-dk-feedback],[data-dk-install],[data-dk-apps]');if(!x)return;
@@ -1401,7 +1403,7 @@ window.DuriupKit={next:next,textSize:function(v){if(v===0||v===1||v===2)tsSet(v,
 layer:function(k,close){for(var i=0;i<OPEN.length;i++)if(OPEN[i].el===k)return;OPEN.push({el:k,close:close});hiUI();},
  layerOff:function(k){for(var i=OPEN.length-1;i>=0;i--)if(OPEN[i].el===k)OPEN.splice(i,1);hiUI();},navReplace:function(t,under){if(!NAV.opt||!NAV.opt.hist)return;NAV.cur=t;if(under&&under!==t){ST=[{t:under,y:0},{t:t,y:0}];PI=1;}else if(ST[PI])ST[PI].t=t;hiUI();},
  arrows:function(w){if(w===false||w===true){NAV.off=!w;dockSync();return;}NAV.opt.arrows=w;hiUI();headFit();},back:function(){return hiBack('btn');},forward:hiFwd,navState:function(){return {st:ST.map(function(x){return x.t;}),i:PI,open:OPEN.length,cw:!!HW,ask:HX,g:HG};},
- relang:function(){if(NAV.opt.hist)hiUI();renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}dockSync();upBar();},
+ relang:function(){keepLang();if(NAV.opt.hist)hiUI();renderStrip();renderFbButton();renderMais();renderHead();var im=C.installMount;if(im&&im.innerHTML){im.innerHTML='';renderInstallBits();}dockSync();upBar();},
  mountMais:mountMais,maisNotifyDone:maisNotifyDone,stats:stats,src:src,navTab:navTab,
  openFeedback:openFeedback,openInstall:openInstall,openApps:openApps,
  isIOS:isIOS,isStandalone:standalone,inApp:inApp,copy:copyT,openLang:openLang,howto:openHowto,exit:askExit,mountHead:mountHead,themeSync:themeSync,inkFix:inkFix,hasApp:hasApp,inPlayApp:inPlayApp,strings:T

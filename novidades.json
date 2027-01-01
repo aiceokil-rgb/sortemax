@@ -1,5 +1,27 @@
 [
  {
+  "v": "2.5.45",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "O rodapé ainda mostrava o ano de 2026",
+     "es": "El pie de página aún mostraba el año 2026",
+     "en": "The footer still showed the year 2026",
+     "ko": "맨 아래 연도가 아직 2026년이었어요",
+     "zh": "页面底部的年份还是 2026"
+    },
+    "f": {
+     "pt": "Agora mostra o ano certo, e as peças internas do app foram atualizadas",
+     "es": "Ahora muestra el año correcto, y se actualizaron los componentes internos de la app",
+     "en": "It now shows the right year, and the app's internal parts were updated",
+     "ko": "올해로 맞게 나오고, 앱 안쪽 부품도 새것으로 바꿨어요",
+     "zh": "现在显示正确的年份,App 内部组件也已更新"
+    }
+   }
+  ]
+ },
+ {
   "v": "2.5.44",
   "urgent": false,
   "items": [
@@ -58,8 +80,20 @@
   "urgent": false,
   "items": [
    {
-    "p": {"pt": "Em navegadores como o Samsung Internet, o Android podia bloquear a instalação", "es": "En navegadores como Samsung Internet, Android podía bloquear la instalación", "en": "In browsers like Samsung Internet, Android could block the install", "ko": "삼성 인터넷 같은 브라우저에서는 안드로이드가 설치를 막기도 했어요", "zh": "在三星浏览器等浏览器中，Android 可能会阻止安装"},
-    "f": {"pt": "Agora o botão “Instalar” abre o Chrome e instala por lá", "es": "Ahora el botón “Instalar” abre Chrome y la instala desde ahí", "en": "Now the “Install” button opens Chrome and installs from there", "ko": "이제 “설치”를 누르면 크롬으로 열어서 설치해요", "zh": "现在点“安装”会打开 Chrome 来安装"}
+    "p": {
+     "pt": "Em navegadores como o Samsung Internet, o Android podia bloquear a instalação",
+     "es": "En navegadores como Samsung Internet, Android podía bloquear la instalación",
+     "en": "In browsers like Samsung Internet, Android could block the install",
+     "ko": "삼성 인터넷 같은 브라우저에서는 안드로이드가 설치를 막기도 했어요",
+     "zh": "在三星浏览器等浏览器中，Android 可能会阻止安装"
+    },
+    "f": {
+     "pt": "Agora o botão “Instalar” abre o Chrome e instala por lá",
+     "es": "Ahora el botón “Instalar” abre Chrome y la instala desde ahí",
+     "en": "Now the “Install” button opens Chrome and installs from there",
+     "ko": "이제 “설치”를 누르면 크롬으로 열어서 설치해요",
+     "zh": "现在点“安装”会打开 Chrome 来安装"
+    }
    }
   ]
  },
@@ -68,8 +102,20 @@
   "urgent": false,
   "items": [
    {
-    "p": {"pt": "Para algumas pessoas, as letras eram pequenas", "es": "Para algunas personas, las letras eran pequeñas", "en": "The text was too small for some people", "ko": "글자가 작아서 보기 힘든 분이 있었어요", "zh": "有些人觉得字太小，看不清"},
-    "f": {"pt": "Em “Mais”, agora dá para escolher o tamanho da letra: normal, grande ou muito grande", "es": "En “Más” ahora puedes elegir el tamaño de letra: normal, grande o muy grande", "en": "In “More” you can now choose the text size: normal, large or extra large", "ko": "이제 “더 보기”에서 글자 크기를 보통·크게·아주 크게로 고를 수 있어요", "zh": "现在可以在“更多”里选择字体大小：标准、大、超大"}
+    "p": {
+     "pt": "Para algumas pessoas, as letras eram pequenas",
+     "es": "Para algunas personas, las letras eran pequeñas",
+     "en": "The text was too small for some people",
+     "ko": "글자가 작아서 보기 힘든 분이 있었어요",
+     "zh": "有些人觉得字太小，看不清"
+    },
+    "f": {
+     "pt": "Em “Mais”, agora dá para escolher o tamanho da letra: normal, grande ou muito grande",
+     "es": "En “Más” ahora puedes elegir el tamaño de letra: normal, grande o muy grande",
+     "en": "In “More” you can now choose the text size: normal, large or extra large",
+     "ko": "이제 “더 보기”에서 글자 크기를 보통·크게·아주 크게로 고를 수 있어요",
+     "zh": "现在可以在“更多”里选择字体大小：标准、大、超大"
+    }
    }
   ]
  },
@@ -78,262 +124,304 @@
   "urgent": false,
   "items": [
    {
-    "p": {"pt": "Em alguns celulares, a tela travava ao abrir e ao rolar", "es": "En algunos celulares, la pantalla se trababa al abrir y al deslizar", "en": "On some phones, the screen stuttered when opening and scrolling", "ko": "어떤 폰에서는 열 때와 굴릴 때 화면이 버벅거렸어요", "zh": "在部分手机上，打开和滑动时画面会卡顿"},
-    "f": {"pt": "Tiramos os efeitos pesados: agora o app ficou mais leve", "es": "Quitamos los efectos pesados: ahora la app es más ligera", "en": "We removed the heavy effects, so the app is lighter now", "ko": "무거운 효과를 빼서 앱이 가벼워졌어요", "zh": "去掉了耗性能的特效，应用更轻快了"}
+    "p": {
+     "pt": "Em alguns celulares, a tela travava ao abrir e ao rolar",
+     "es": "En algunos celulares, la pantalla se trababa al abrir y al deslizar",
+     "en": "On some phones, the screen stuttered when opening and scrolling",
+     "ko": "어떤 폰에서는 열 때와 굴릴 때 화면이 버벅거렸어요",
+     "zh": "在部分手机上，打开和滑动时画面会卡顿"
+    },
+    "f": {
+     "pt": "Tiramos os efeitos pesados: agora o app ficou mais leve",
+     "es": "Quitamos los efectos pesados: ahora la app es más ligera",
+     "en": "We removed the heavy effects, so the app is lighter now",
+     "ko": "무거운 효과를 빼서 앱이 가벼워졌어요",
+     "zh": "去掉了耗性能的特效，应用更轻快了"
+    }
    },
    {
-    "p": {"pt": "O aviso de atualização cobria botões", "es": "El aviso de actualización tapaba botones", "en": "The update notice covered buttons", "ko": "업데이트 알림이 단추를 가렸어요", "zh": "更新提示会挡住按钮"},
-    "f": {"pt": "O aviso agora fica no topo, sem cobrir nada", "es": "El aviso ahora queda arriba, sin tapar nada", "en": "The notice now sits at the top and covers nothing", "ko": "이제 알림이 맨 위에 자리를 잡아 아무것도 가리지 않아요", "zh": "提示现在固定在顶部，不再挡住内容"}
+    "p": {
+     "pt": "O aviso de atualização cobria botões",
+     "es": "El aviso de actualización tapaba botones",
+     "en": "The update notice covered buttons",
+     "ko": "업데이트 알림이 단추를 가렸어요",
+     "zh": "更新提示会挡住按钮"
+    },
+    "f": {
+     "pt": "O aviso agora fica no topo, sem cobrir nada",
+     "es": "El aviso ahora queda arriba, sin tapar nada",
+     "en": "The notice now sits at the top and covers nothing",
+     "ko": "이제 알림이 맨 위에 자리를 잡아 아무것도 가리지 않아요",
+     "zh": "提示现在固定在顶部，不再挡住内容"
+    }
    }
   ]
  },
-{
- "v": "2.5.40",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Com letra grande no celular, a tela ficava cortada",
-    "es": "Con letra grande en el celular, la pantalla se cortaba",
-    "en": "With large text on the phone, the screen was cut off",
-    "ko": "글씨를 크게 해 둔 폰에서 화면이 잘렸어요",
-    "zh": "手机字体调大后，画面会被切掉"
+ {
+  "v": "2.5.40",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Com letra grande no celular, a tela ficava cortada",
+     "es": "Con letra grande en el celular, la pantalla se cortaba",
+     "en": "With large text on the phone, the screen was cut off",
+     "ko": "글씨를 크게 해 둔 폰에서 화면이 잘렸어요",
+     "zh": "手机字体调大后，画面会被切掉"
+    },
+    "f": {
+     "pt": "Agora o texto quebra a linha e os botões ficam dentro da tela",
+     "es": "Ahora el texto pasa a otra línea y los botones quedan dentro de la pantalla",
+     "en": "Text now wraps and buttons stay on the screen",
+     "ko": "이제 글이 줄을 바꾸고 단추가 화면 안에 있어요",
+     "zh": "现在文字会换行，按钮都在屏幕内"
+    }
    },
-   "f": {
-    "pt": "Agora o texto quebra a linha e os botões ficam dentro da tela",
-    "es": "Ahora el texto pasa a otra línea y los botones quedan dentro de la pantalla",
-    "en": "Text now wraps and buttons stay on the screen",
-    "ko": "이제 글이 줄을 바꾸고 단추가 화면 안에 있어요",
-    "zh": "现在文字会换行，按钮都在屏幕内"
+   {
+    "p": {
+     "pt": "As setas ‹ › cobriam números na hora de copiar para o volante",
+     "es": "Las flechas ‹ › tapaban números al pasarlos al boleto",
+     "en": "The ‹ › arrows covered numbers while copying to the slip",
+     "ko": "종이에 옮겨 적을 때 ‹ › 가 번호를 가렸어요",
+     "zh": "抄到投注单时，‹ › 会挡住号码"
+    },
+    "f": {
+     "pt": "Em Meus Jogos, as setas não aparecem mais",
+     "es": "En Mis Juegos, las flechas ya no aparecen",
+     "en": "The arrows no longer show in My Games",
+     "ko": "\"내 번호\"에서는 ‹ › 가 나오지 않아요",
+     "zh": "在“我的号码”里不再显示 ‹ ›"
+    }
    }
-  },
-  {
-   "p": {
-    "pt": "As setas ‹ › cobriam números na hora de copiar para o volante",
-    "es": "Las flechas ‹ › tapaban números al pasarlos al boleto",
-    "en": "The ‹ › arrows covered numbers while copying to the slip",
-    "ko": "종이에 옮겨 적을 때 ‹ › 가 번호를 가렸어요",
-    "zh": "抄到投注单时，‹ › 会挡住号码"
+  ]
+ },
+ {
+  "v": "2.5.39",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Passar os números para o volante de papel era confuso",
+     "es": "Pasar los números al boleto de papel era confuso",
+     "en": "Copying your numbers to the paper slip was confusing",
+     "ko": "고른 번호를 종이에 옮겨 적기가 헷갈렸어요",
+     "zh": "把号码抄到纸质投注单时容易弄混"
+    },
+    "f": {
+     "pt": "Em Meus Jogos, escolha até 3 jogos, copie para o volante e salve tudo de uma vez",
+     "es": "En Mis Juegos, elige hasta 3 juegos, pásalos al boleto y guarda todo de una vez",
+     "en": "In My Games, pick up to 3 games, copy them to the slip and save them all at once",
+     "ko": "\"내 번호\"에서 세 게임까지 고르고, 종이에 옮겨 적고, 한 번에 저장해요",
+     "zh": "在“我的号码”里最多选3注，抄到投注单，再一次保存"
+    }
+   }
+  ]
+ },
+ {
+  "v": "2.5.38",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Os números ficavam em outra posição que no volante de papel",
+     "es": "Los números estaban en otra posición que en el boleto de papel",
+     "en": "Numbers sat in different places than on the paper slip",
+     "ko": "번호 자리가 종이와 달라 옮겨 적을 때 헷갈렸어요",
+     "zh": "号码位置和纸质投注单不一样，抄写时容易弄混"
+    },
+    "f": {
+     "pt": "Agora são 10 por linha, igual ao papel: 01–10, 11–20 … 51–60",
+     "es": "Ahora son 10 por fila, igual que en el papel: 01–10, 11–20 … 51–60",
+     "en": "Now 10 per row, just like the paper: 01–10, 11–20 … 51–60",
+     "ko": "이제 종이처럼 한 줄에 10개예요: 01~10, 11~20 … 51~60",
+     "zh": "现在和纸上一样每行10个：01–10、11–20 … 51–60"
+    }
+   }
+  ]
+ },
+ {
+  "v": "2.5.37",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Depois do sorteio, o app demorava para procurar o resultado",
+     "es": "Después del sorteo, la app tardaba en buscar el resultado",
+     "en": "After a draw, the app was slow to look for the result",
+     "ko": "추첨이 끝나도 결과를 늦게 찾았어요",
+     "zh": "开奖后，应用查找结果较慢"
+    },
+    "f": {
+     "pt": "Agora ele procura logo após o horário do sorteio e mostra \"Aguardando resultado\"",
+     "es": "Ahora busca justo después de la hora del sorteo y muestra \"Esperando resultado\"",
+     "en": "It now checks right after draw time and shows \"Waiting for result\"",
+     "ko": "이제 추첨 시각이 지나면 바로 찾고 \"결과 기다리는 중\"이라고 보여요",
+     "zh": "现在开奖时间一过就查找，并显示“等待开奖结果”"
+    }
    },
-   "f": {
-    "pt": "Em Meus Jogos, as setas não aparecem mais",
-    "es": "En Mis Juegos, las flechas ya no aparecen",
-    "en": "The arrows no longer show in My Games",
-    "ko": "\"내 번호\"에서는 ‹ › 가 나오지 않아요",
-    "zh": "在“我的号码”里不再显示 ‹ ›"
+   {
+    "p": {
+     "pt": "Com os números na tela, já dizia \"saiu o prêmio\" antes da contagem",
+     "es": "Con los números en pantalla, ya decía que hubo ganador antes del conteo",
+     "en": "It said \"jackpot won\" before winners were counted",
+     "ko": "당첨자 집계 전에도 당첨자가 있다고 보였어요",
+     "zh": "统计中奖者之前就显示头奖已开出"
+    },
+    "f": {
+     "pt": "Agora mostra \"Apurando ganhadores\" até a Caixa publicar",
+     "es": "Ahora muestra \"Contando ganadores\" hasta que la Caixa publique",
+     "en": "It now shows \"Counting winners\" until Caixa publishes",
+     "ko": "이제 Caixa 발표 전까지 \"당첨자 집계 중\"이라고 보여요",
+     "zh": "现在在 Caixa 公布前显示“正在统计中奖者”"
+    }
    }
-  }
- ]
-},
-{
- "v": "2.5.39",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Passar os números para o volante de papel era confuso",
-    "es": "Pasar los números al boleto de papel era confuso",
-    "en": "Copying your numbers to the paper slip was confusing",
-    "ko": "고른 번호를 종이에 옮겨 적기가 헷갈렸어요",
-    "zh": "把号码抄到纸质投注单时容易弄混"
+  ]
+ },
+ {
+  "v": "2.5.36",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "No iPhone apareciam avisos que eram só do Android",
+     "es": "En iPhone aparecían avisos que eran solo de Android",
+     "en": "iPhone showed update notes meant only for Android",
+     "ko": "아이폰에 안드로이드 전용 안내가 보였어요",
+     "zh": "iPhone 上会显示仅适用于安卓的说明"
+    },
+    "f": {
+     "pt": "Agora cada aparelho vê só o que é dele",
+     "es": "Ahora cada teléfono ve solo lo suyo",
+     "en": "Each phone now sees only what applies to it",
+     "ko": "이제 내 휴대폰에 맞는 것만 보여요",
+     "zh": "现在每部手机只看到与自己有关的内容"
+    }
    },
-   "f": {
-    "pt": "Em Meus Jogos, escolha até 3 jogos, copie para o volante e salve tudo de uma vez",
-    "es": "En Mis Juegos, elige hasta 3 juegos, pásalos al boleto y guarda todo de una vez",
-    "en": "In My Games, pick up to 3 games, copy them to the slip and save them all at once",
-    "ko": "\"내 번호\"에서 세 게임까지 고르고, 종이에 옮겨 적고, 한 번에 저장해요",
-    "zh": "在“我的号码”里最多选3注，抄到投注单，再一次保存"
+   {
+    "os": "android",
+    "p": {
+     "pt": "Não havia como pedir para testar o app Android antes",
+     "es": "No había cómo pedir probar la app Android antes",
+     "en": "There was no way to ask to try the Android app early",
+     "ko": "안드로이드 앱을 먼저 써 보겠다고 알릴 길이 없었어요",
+     "zh": "以前无法报名抢先试用安卓版应用"
+    },
+    "f": {
+     "pt": "Em “Avisos de novidades” agora dá para marcar que quer testar antes",
+     "es": "En las novedades por correo ya puedes marcar que quieres probarla antes",
+     "en": "News e-mail box now has a tick to try it early",
+     "ko": "새 소식 메일 칸에서 먼저 써 보기를 고를 수 있어요",
+     "zh": "现在可在新消息邮箱处勾选抢先试用"
+    }
    }
-  }
- ]
-},
-{
- "v": "2.5.38",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Os números ficavam em outra posição que no volante de papel",
-    "es": "Los números estaban en otra posición que en el boleto de papel",
-    "en": "Numbers sat in different places than on the paper slip",
-    "ko": "번호 자리가 종이와 달라 옮겨 적을 때 헷갈렸어요",
-    "zh": "号码位置和纸质投注单不一样，抄写时容易弄混"
+  ]
+ },
+ {
+  "v": "2.5.35",
+  "urgent": false,
+  "items": [
+   {
+    "os": "android",
+    "p": {
+     "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
+     "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
+     "en": "Opening the ⋮ menu covered the install hint",
+     "ko": "⋮ 메뉴를 열면 설치 안내 글이 가려졌어요",
+     "zh": "打开 ⋮ 菜单后安装提示被挡住"
+    },
+    "f": {
+     "pt": "A dica agora fica abaixo do menu e continua à vista",
+     "es": "La indicación ahora queda debajo del menú y sigue a la vista",
+     "en": "The hint now sits below the menu and stays visible",
+     "ko": "안내 글을 메뉴 아래에 두어 계속 보여요",
+     "zh": "提示移到菜单下方，一直看得见"
+    }
+   }
+  ]
+ },
+ {
+  "v": "2.5.34",
+  "urgent": false,
+  "items": [
+   {
+    "os": "android",
+    "p": {
+     "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
+     "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
+     "en": "Opened from another app, the Install button only repeated a popup",
+     "ko": "다른 앱 안에서 열면 [설치]를 눌러도 알림창만 되풀이됐어요",
+     "zh": "从其他应用内打开时，点“安装”只是反复弹窗"
+    },
+    "f": {
+     "pt": "Agora uma seta aponta para o menu ⋮ e mostra o que tocar",
+     "es": "Ahora una flecha señala el menú ⋮ y dice qué tocar",
+     "en": "Now an arrow points to the ⋮ menu and shows what to tap",
+     "ko": "이제 화살표가 ⋮ 를 가리키고 누를 이름을 알려줘요",
+     "zh": "现在箭头指向 ⋮ 菜单并告诉你点哪里"
+    }
+   }
+  ]
+ },
+ {
+  "v": "2.5.33",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "Uma caixa vazia aparecia em volta do botão de instalar",
+     "es": "Aparecía un recuadro vacío alrededor del botón de instalar",
+     "en": "An empty box showed around the install button",
+     "ko": "설치 단추 둘레에 빈 테두리 상자가 보였어요",
+     "zh": "安装按钮周围出现空白边框"
+    },
+    "f": {
+     "pt": "Agora só o botão aparece",
+     "es": "Ahora solo se ve el botón",
+     "en": "Now only the button shows",
+     "ko": "이제 단추만 보여요",
+     "zh": "现在只显示按钮"
+    }
+   }
+  ]
+ },
+ {
+  "v": "2.5.32",
+  "urgent": false,
+  "items": [
+   {
+    "p": {
+     "pt": "As setas ‹ › cobriam textos e botões",
+     "es": "Las flechas ‹ › tapaban textos y botones",
+     "en": "The ‹ › arrows covered text and buttons",
+     "ko": "‹ › 화살표가 글과 단추를 가렸어요",
+     "zh": "‹ › 箭头挡住了文字和按钮"
+    },
+    "f": {
+     "pt": "Somem na primeira tela e saem da frente nas outras",
+     "es": "Desaparecen en la primera pantalla y no estorban en las demás",
+     "en": "Hidden on the first screen and out of the way elsewhere",
+     "ko": "첫 화면에서는 숨고, 다른 화면에서는 굴리기 전에 비켜요",
+     "zh": "首页不显示，其他页面不再遮挡"
+    }
    },
-   "f": {
-    "pt": "Agora são 10 por linha, igual ao papel: 01–10, 11–20 … 51–60",
-    "es": "Ahora son 10 por fila, igual que en el papel: 01–10, 11–20 … 51–60",
-    "en": "Now 10 per row, just like the paper: 01–10, 11–20 … 51–60",
-    "ko": "이제 종이처럼 한 줄에 10개예요: 01~10, 11~20 … 51~60",
-    "zh": "现在和纸上一样每行10个：01–10、11–20 … 51–60"
+   {
+    "p": {
+     "pt": "Em telas estreitas, o aviso de instalar ficava alto",
+     "es": "En pantallas estrechas, el aviso de instalar era muy alto",
+     "en": "On narrow phones the install notice was too tall",
+     "ko": "좁은 폰에서 설치 띠가 두 줄로 커졌어요",
+     "zh": "窄屏手机上安装提示太高"
+    },
+    "f": {
+     "pt": "Agora cabe em uma linha",
+     "es": "Ahora cabe en una línea",
+     "en": "Now it fits in one row",
+     "ko": "이제 한 줄이에요",
+     "zh": "现在只占一行"
+    }
    }
-  }
- ]
-},
-{
- "v": "2.5.37",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Depois do sorteio, o app demorava para procurar o resultado",
-    "es": "Después del sorteo, la app tardaba en buscar el resultado",
-    "en": "After a draw, the app was slow to look for the result",
-    "ko": "추첨이 끝나도 결과를 늦게 찾았어요",
-    "zh": "开奖后，应用查找结果较慢"
-   },
-   "f": {
-    "pt": "Agora ele procura logo após o horário do sorteio e mostra \"Aguardando resultado\"",
-    "es": "Ahora busca justo después de la hora del sorteo y muestra \"Esperando resultado\"",
-    "en": "It now checks right after draw time and shows \"Waiting for result\"",
-    "ko": "이제 추첨 시각이 지나면 바로 찾고 \"결과 기다리는 중\"이라고 보여요",
-    "zh": "现在开奖时间一过就查找，并显示“等待开奖结果”"
-   }
-  },
-  {
-   "p": {
-    "pt": "Com os números na tela, já dizia \"saiu o prêmio\" antes da contagem",
-    "es": "Con los números en pantalla, ya decía que hubo ganador antes del conteo",
-    "en": "It said \"jackpot won\" before winners were counted",
-    "ko": "당첨자 집계 전에도 당첨자가 있다고 보였어요",
-    "zh": "统计中奖者之前就显示头奖已开出"
-   },
-   "f": {
-    "pt": "Agora mostra \"Apurando ganhadores\" até a Caixa publicar",
-    "es": "Ahora muestra \"Contando ganadores\" hasta que la Caixa publique",
-    "en": "It now shows \"Counting winners\" until Caixa publishes",
-    "ko": "이제 Caixa 발표 전까지 \"당첨자 집계 중\"이라고 보여요",
-    "zh": "现在在 Caixa 公布前显示“正在统计中奖者”"
-   }
-  }
- ]
-},
-{
- "v": "2.5.36",
- "urgent": false,
- "items": [
-  {"p": {"pt": "No iPhone apareciam avisos que eram só do Android", "es": "En iPhone aparecían avisos que eran solo de Android", "en": "iPhone showed update notes meant only for Android", "ko": "아이폰에 안드로이드 전용 안내가 보였어요", "zh": "iPhone 上会显示仅适用于安卓的说明"}, "f": {"pt": "Agora cada aparelho vê só o que é dele", "es": "Ahora cada teléfono ve solo lo suyo", "en": "Each phone now sees only what applies to it", "ko": "이제 내 휴대폰에 맞는 것만 보여요", "zh": "现在每部手机只看到与自己有关的内容"}},
-  {
-   "os": "android", "p": {
-    "pt": "Não havia como pedir para testar o app Android antes",
-    "es": "No había cómo pedir probar la app Android antes",
-    "en": "There was no way to ask to try the Android app early",
-    "ko": "안드로이드 앱을 먼저 써 보겠다고 알릴 길이 없었어요",
-    "zh": "以前无法报名抢先试用安卓版应用"
-   },
-   "f": {
-    "pt": "Em “Avisos de novidades” agora dá para marcar que quer testar antes",
-    "es": "En las novedades por correo ya puedes marcar que quieres probarla antes",
-    "en": "News e-mail box now has a tick to try it early",
-    "ko": "새 소식 메일 칸에서 먼저 써 보기를 고를 수 있어요",
-    "zh": "现在可在新消息邮箱处勾选抢先试用"
-   }
-  }
- ]
-},
-{
- "v": "2.5.35",
- "urgent": false,
- "items": [
-  {
-   "os": "android", "p": {
-    "pt": "Ao abrir o menu ⋮, a dica de instalação ficava escondida",
-    "es": "Al abrir el menú ⋮, la indicación quedaba tapada",
-    "en": "Opening the ⋮ menu covered the install hint",
-    "ko": "⋮ 메뉴를 열면 설치 안내 글이 가려졌어요",
-    "zh": "打开 ⋮ 菜单后安装提示被挡住"
-   },
-   "f": {
-    "pt": "A dica agora fica abaixo do menu e continua à vista",
-    "es": "La indicación ahora queda debajo del menú y sigue a la vista",
-    "en": "The hint now sits below the menu and stays visible",
-    "ko": "안내 글을 메뉴 아래에 두어 계속 보여요",
-    "zh": "提示移到菜单下方，一直看得见"
-   }
-  }
- ]
-},
-{
- "v": "2.5.34",
- "urgent": false,
- "items": [
-  {
-   "os": "android", "p": {
-    "pt": "Ao abrir de dentro de outro app, o botão Instalar só repetia o aviso",
-    "es": "Al abrir desde otra app, el botón Instalar solo repetía el aviso",
-    "en": "Opened from another app, the Install button only repeated a popup",
-    "ko": "다른 앱 안에서 열면 [설치]를 눌러도 알림창만 되풀이됐어요",
-    "zh": "从其他应用内打开时，点“安装”只是反复弹窗"
-   },
-   "f": {
-    "pt": "Agora uma seta aponta para o menu ⋮ e mostra o que tocar",
-    "es": "Ahora una flecha señala el menú ⋮ y dice qué tocar",
-    "en": "Now an arrow points to the ⋮ menu and shows what to tap",
-    "ko": "이제 화살표가 ⋮ 를 가리키고 누를 이름을 알려줘요",
-    "zh": "现在箭头指向 ⋮ 菜单并告诉你点哪里"
-   }
-  }
- ]
-},
-{
- "v": "2.5.33",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "Uma caixa vazia aparecia em volta do botão de instalar",
-    "es": "Aparecía un recuadro vacío alrededor del botón de instalar",
-    "en": "An empty box showed around the install button",
-    "ko": "설치 단추 둘레에 빈 테두리 상자가 보였어요",
-    "zh": "安装按钮周围出现空白边框"
-   },
-   "f": {
-    "pt": "Agora só o botão aparece",
-    "es": "Ahora solo se ve el botón",
-    "en": "Now only the button shows",
-    "ko": "이제 단추만 보여요",
-    "zh": "现在只显示按钮"
-   }
-  }
- ]
-},
-{
- "v": "2.5.32",
- "urgent": false,
- "items": [
-  {
-   "p": {
-    "pt": "As setas ‹ › cobriam textos e botões",
-    "es": "Las flechas ‹ › tapaban textos y botones",
-    "en": "The ‹ › arrows covered text and buttons",
-    "ko": "‹ › 화살표가 글과 단추를 가렸어요",
-    "zh": "‹ › 箭头挡住了文字和按钮"
-   },
-   "f": {
-    "pt": "Somem na primeira tela e saem da frente nas outras",
-    "es": "Desaparecen en la primera pantalla y no estorban en las demás",
-    "en": "Hidden on the first screen and out of the way elsewhere",
-    "ko": "첫 화면에서는 숨고, 다른 화면에서는 굴리기 전에 비켜요",
-    "zh": "首页不显示，其他页面不再遮挡"
-   }
-  },
-  {
-   "p": {
-    "pt": "Em telas estreitas, o aviso de instalar ficava alto",
-    "es": "En pantallas estrechas, el aviso de instalar era muy alto",
-    "en": "On narrow phones the install notice was too tall",
-    "ko": "좁은 폰에서 설치 띠가 두 줄로 커졌어요",
-    "zh": "窄屏手机上安装提示太高"
-   },
-   "f": {
-    "pt": "Agora cabe em uma linha",
-    "es": "Ahora cabe en una línea",
-    "en": "Now it fits in one row",
-    "ko": "이제 한 줄이에요",
-    "zh": "现在只占一行"
-   }
-  }
- ]
-},
+  ]
+ },
  {
   "v": "2.5.31",
   "urgent": false,
