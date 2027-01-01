@@ -1,37 +1,37 @@
 {
- "concurso": 3099,
- "data": "15/12/2026",
+ "concurso": 3100,
+ "data": "01/01/2027",
  "dezenas": [
-  28,
-  30,
-  33,
-  43,
-  51,
-  57
+  5,
+  15,
+  35,
+  49,
+  54,
+  59
  ],
  "acumulado": false,
  "rateio": [
   {
    "faixa": "6 acertos",
-   "ganhadores": 1,
-   "premio": 15317036.35
+   "ganhadores": 7,
+   "premio": 129299651
   },
   {
    "faixa": "5 acertos",
-   "ganhadores": 18,
-   "premio": 58231.21
+   "ganhadores": 1927,
+   "premio": 20358.9
   },
   {
    "faixa": "4 acertos",
-   "ganhadores": 1883,
-   "premio": 795.2
+   "ganhadores": 137101,
+   "premio": 408.78
   }
  ],
  "proximo": {
-  "concurso": 3100,
-  "data": "01/01/2027",
-  "estimativa": 1000000000
+  "concurso": 3101,
+  "data": "05/01/2027",
+  "estimativa": 3500000
  },
  "fonte": "caixa",
- "verificadoEm": "2026-12-17T01:50:06.074Z"
+ "verificadoEm": "2027-01-01T15:05:34.928Z"
 }
