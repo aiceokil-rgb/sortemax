@@ -2,6 +2,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<!-- 폰 안 자료 사본: 앱 코드보다 먼저(defer·async 없이). data-v = APP_VERSION 과 늘 같게 [KIL 0102] -->
+<script src="/kit/dk-copia.js?v=101" data-app="sortemax" data-v="2.5.47" data-ls="sm_hist,sm_papel" data-n="sm_hist#"></script>
 <title>SorteMax Mega · Duriup — Gerador grátis da Mega-Sena</title>
 <meta name="description" content="SorteMax Mega, da Duriup: app grátis de números para a Mega-Sena — gerador de jogos, fechamento matemático, simulador e resultados oficiais. Não é cassino nem site de apostas. Sem cadastro.">
 <meta name="application-name" content="SorteMax Mega">
@@ -31,7 +33,7 @@
 // 화면이 그려지기 전에 테마를 먼저 적용(깜빡임 방지)
 (function(){var t='';try{t=localStorage.getItem('sm_theme');}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);})(); // 테마 = 밝게·어둡게 두 가지(시스템 없음, 처음만 폰 설정 따라) [KIL 1213]
 </script>
-<script src="/kit/duriup-kit.js?v=1770"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
+<script src="/kit/duriup-kit.js?v=1810"></script><!-- 통계·꼬리표 ?src= 는 공용 kit (먼저 잡으려고 defer 없음) [1128] -->
 <script>DuriupKit.stats({app:'sortemax'});</script>
 <style>
 /* ── 색상: 기본은 밝은 테마, 시스템이 다크면 다크, 사용자가 고르면 그 값 ── */
@@ -785,7 +787,7 @@ html.no-nv #dk-nv{display:none!important}
 
 <script>
 'use strict';
-var APP_VERSION='2.5.46'; // sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
+var APP_VERSION='2.5.47'; // 맨 위 dk-copia 의 data-v · sw.js 의 v · novidades.json 맨 앞 판 · baixar #ver 와 같게
 var CONTACT_EMAIL='contato@duriup.com.br';
 var pad=function(n){return n<10?'0'+n:String(n);};
 var brl=function(v){return isNaN(v)||v===null?'R$ 0,00':'R$ '+Number(v).toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.');};
@@ -825,7 +827,7 @@ pt:{
 'wait':'Aguardando dados...','official':'Resultado oficial:','yours':'Seu jogo:','sena-msg':'Parabéns! Acertou os 6!','quina-msg':'5 acertos — Quina!','quadra-msg':'4 acertos — Quadra!','hits':'{n} acerto(s)','no-hit':'Nenhum acerto desta vez.',
 'need6':'Selecione 6 números.','added':'✅ Adicionado!','hist-empty':'📋 Nenhum jogo registrado.<br>Gere jogos e salve com 💾','del':'Excluir','none':'Nenhum resultado encontrado.','view':'Ver','page':'Pág. {a}/{b}','loading':'Carregando...',
 'date':'Data:','acc':'Acumulado:','yes':'Sim','no':'Não','tier':'Faixa','win-h':'Ganhadores','prize':'Prêmio','mode':'Modo:',
-'fill-all':'Preencha nome e mensagem.','mail-open':'Abrindo seu app de e-mail…','copied':'Copiado! ✅','fill-lucky':'Preencha nome e data.','confirm-clear':'Apagar todos os jogos salvos?','theme-auto':'Tema: sistema','theme-light':'Tema: claro','theme-dark':'Tema: escuro','mail-subj':'[SorteMax] {t} de {n}'
+'fill-all':'Preencha nome e mensagem.','mail-open':'Abrindo seu app de e-mail…','copied':'Copiado! ✅','fill-lucky':'Preencha nome e data.','confirm-clear':'Apagar todos os jogos salvos? As cópias anteriores neste celular também serão apagadas.','theme-auto':'Tema: sistema','theme-light':'Tema: claro','theme-dark':'Tema: escuro','mail-subj':'[SorteMax] {t} de {n}'
 },
 es:{
 'w-free':'100% GRATIS','w-sub':'Genera tus juegos de la Mega-Sena en segundos. Abre y usa — sin registro.','w-chip1':'✓ Sin registro','w-chip2':'✓ Sin login','w-chip3':'✓ Sin e-mail',
@@ -856,7 +858,7 @@ es:{
 'wait':'Esperando datos...','official':'Resultado oficial:','yours':'Tu juego:','sena-msg':'¡Felicidades! ¡Acertaste los 6!','quina-msg':'5 aciertos — ¡Quina!','quadra-msg':'4 aciertos — ¡Quadra!','hits':'{n} acierto(s)','no-hit':'Ningún acierto esta vez.',
 'need6':'Selecciona 6 números.','added':'✅ ¡Agregado!','hist-empty':'📋 Ningún juego registrado.<br>Genera juegos y guárdalos con 💾','del':'Eliminar','none':'No se encontraron resultados.','view':'Ver','page':'Pág. {a}/{b}','loading':'Cargando...',
 'date':'Fecha:','acc':'Acumulado:','yes':'Sí','no':'No','tier':'Categoría','win-h':'Ganadores','prize':'Premio','mode':'Modo:',
-'fill-all':'Completa nombre y mensaje.','mail-open':'Abriendo tu app de e-mail…','copied':'¡Copiado! ✅','fill-lucky':'Completa nombre y fecha.','confirm-clear':'¿Borrar todos los juegos guardados?','theme-auto':'Tema: sistema','theme-light':'Tema: claro','theme-dark':'Tema: oscuro','mail-subj':'[SorteMax] {t} de {n}'
+'fill-all':'Completa nombre y mensaje.','mail-open':'Abriendo tu app de e-mail…','copied':'¡Copiado! ✅','fill-lucky':'Completa nombre y fecha.','confirm-clear':'¿Borrar todos los juegos guardados? También se borran las copias anteriores en este celular.','theme-auto':'Tema: sistema','theme-light':'Tema: claro','theme-dark':'Tema: oscuro','mail-subj':'[SorteMax] {t} de {n}'
 },
 en:{
 'w-free':'100% FREE','w-sub':'Create your Mega-Sena games in seconds. Just open and play — no sign-up.','w-chip1':'✓ No sign-up','w-chip2':'✓ No login','w-chip3':'✓ No e-mail',
@@ -887,7 +889,7 @@ en:{
 'wait':'Waiting for data...','official':'Official result:','yours':'Your game:','sena-msg':'Congratulations! All 6 numbers!','quina-msg':'5 hits — Quina!','quadra-msg':'4 hits — Quadra!','hits':'{n} hit(s)','no-hit':'No hits this time.',
 'need6':'Select 6 numbers.','added':'✅ Added!','hist-empty':'📋 No games saved yet.<br>Generate games and save them with 💾','del':'Delete','none':'No results found.','view':'View','page':'Page {a}/{b}','loading':'Loading...',
 'date':'Date:','acc':'Rollover:','yes':'Yes','no':'No','tier':'Tier','win-h':'Winners','prize':'Prize','mode':'Mode:',
-'fill-all':'Please fill in your name and message.','mail-open':'Opening your e-mail app…','copied':'Copied! ✅','fill-lucky':'Please fill in name and date.','confirm-clear':'Delete all saved games?','theme-auto':'Theme: system','theme-light':'Theme: light','theme-dark':'Theme: dark','mail-subj':'[SorteMax] {t} from {n}'
+'fill-all':'Please fill in your name and message.','mail-open':'Opening your e-mail app…','copied':'Copied! ✅','fill-lucky':'Please fill in name and date.','confirm-clear':'Delete all saved games? Earlier copies on this phone will be deleted too.','theme-auto':'Theme: system','theme-light':'Theme: light','theme-dark':'Theme: dark','mail-subj':'[SorteMax] {t} from {n}'
 },
 ko:{
 'w-free':'100% 무료','w-sub':'메가세나 번호를 몇 초 만에 만들어 보세요. 가입 없이 바로 사용하세요.','w-chip1':'✓ 가입 없음','w-chip2':'✓ 로그인 없음','w-chip3':'✓ 이메일 없음',
@@ -918,7 +920,7 @@ ko:{
 'wait':'데이터를 기다리는 중...','official':'공식 결과:','yours':'내 번호:','sena-msg':'축하합니다! 6개 모두 맞혔어요!','quina-msg':'5개 일치 — Quina!','quadra-msg':'4개 일치 — Quadra!','hits':'{n}개 일치','no-hit':'이번엔 맞힌 번호가 없어요.',
 'need6':'번호 6개를 고르세요.','added':'✅ 추가됨!','hist-empty':'📋 저장된 번호가 없습니다.<br>번호를 만들고 💾 로 저장하세요','del':'삭제','none':'결과가 없습니다.','view':'보기','page':'{a}/{b} 페이지','loading':'불러오는 중...',
 'date':'날짜:','acc':'이월:','yes':'예','no':'아니오','tier':'등수','win-h':'당첨자','prize':'당첨금','mode':'모드:',
-'fill-all':'이름과 메시지를 입력하세요.','mail-open':'메일 앱을 여는 중…','copied':'복사됨! ✅','fill-lucky':'이름과 생년월일을 입력하세요.','confirm-clear':'저장한 번호를 모두 지울까요?','theme-auto':'테마: 시스템','theme-light':'테마: 밝게','theme-dark':'테마: 어둡게','mail-subj':'[SorteMax] {t} - {n}'
+'fill-all':'이름과 메시지를 입력하세요.','mail-open':'메일 앱을 여는 중…','copied':'복사됨! ✅','fill-lucky':'이름과 생년월일을 입력하세요.','confirm-clear':'저장한 번호를 모두 지울까요? 이 폰에 남긴 이전 사본도 함께 지워져요.','theme-auto':'테마: 시스템','theme-light':'테마: 밝게','theme-dark':'테마: 어둡게','mail-subj':'[SorteMax] {t} - {n}'
 }
 };
 // 2.1 추가 문구
@@ -990,7 +992,7 @@ LANG.zh={
 'wait':'等待数据中...','official':'官方结果:','yours':'你的号码:','sena-msg':'恭喜!6 个全中!','quina-msg':'中 5 个 — Quina!','quadra-msg':'中 4 个 — Quadra!','hits':'中 {n} 个','no-hit':'这次没有中。',
 'need6':'请选 6 个号码。','added':'✅ 已添加!','hist-empty':'📋 还没有保存的号码。<br>生成号码后点 💾 保存','del':'删除','none':'没有找到结果。','view':'查看','page':'第 {a}/{b} 页','loading':'加载中...',
 'date':'日期:','acc':'累积:','yes':'是','no':'否','tier':'奖级','win-h':'中奖人数','prize':'奖金','mode':'方式:',
-'fill-all':'请填写名字和留言。','mail-open':'正在打开邮件 App…','copied':'已复制!✅','fill-lucky':'请填写名字和日期。','confirm-clear':'删除所有保存的号码?','theme-auto':'主题:跟随系统','theme-light':'主题:浅色','theme-dark':'主题:深色','mail-subj':'[SorteMax] {t} - {n}',
+'fill-all':'请填写名字和留言。','mail-open':'正在打开邮件 App…','copied':'已复制!✅','fill-lucky':'请填写名字和日期。','confirm-clear':'删除所有保存的号码?这部手机上的旧备份也会一起删除。','theme-auto':'主题:跟随系统','theme-light':'主题:浅色','theme-dark':'主题:深色','mail-subj':'[SorteMax] {t} - {n}',
 'tally':'正在统计中奖者','retry':'重试','ok':'知道了','caixa-site':'在 Caixa 官网查看 ↗','lbl-late':'最久未出','hist-sub':'已分析 {n} 期 (第 1 至 {m} 期)','nd-next':'下一期开奖 · 第 {n} 期','nd-wait':'等待开奖结果','nd-drawn':'开奖日:{d}','nd-est':'预计奖金:{v}','src-caixa':'来源:Caixa (实时)','src-file':'来源:Caixa,经 SorteMax','src-cache':'本设备保存的数据','checked':'更新于 {d}','st-ok':'已是最新','st-stale':'不是最新','no-data':'还没有加载结果',
 'w-off-t':'没有网络连接','w-off-m':'无法获取最新结果。显示上次保存的结果:第 {n} 期 ({d})。','w-off-m2':' 第 {p} 期已经开奖 ({pd}),联网后再看看。','w-nodata-m':'请连接网络来加载 Mega-Sena 结果。本设备还没有保存的结果。','w-err-t':'无法加载结果','w-err-m':'结果服务器没有响应。请几分钟后再试。','w-stale-t':'最新结果还没出来','w-stale-m':'第 {p} 期已经开奖 ({pd}),但结果还没到 App。显示第 {n} 期 ({d})。请几分钟后再试,或到 Caixa 官网查看。',
 'cost':'{n} 注 × {p} = {t}','new-combo':'从未开出','old-combo':'已经开出过','saved-for':'已保存为第 {n} 期','opt-plan':'{n} 个号码 → {k} — {g} 注 · {c}','guar':'如果开出的 6 个号码都在你的 {n} 个号码里,这 {g} 注是按数学方式排好的,让至少一注能达到 {k}。(数学计算,不是中奖承诺。)','guar-cost':'费用:{g} × {p} = {t}','guar-odds':'开出的 6 个号码都在你的 {n} 个号码里的机会:{x} 分之 1。',
@@ -1305,6 +1307,7 @@ function kitInit(){
     storePrefix:'sm_dk_',installMount:'#dkInstall',icon:'icons/icon-192.png',appStart:'source=pwa',playPackage:'br.com.duriup.sortemax',
     temDados:function(){try{return JSON.parse(localStorage.getItem('sm_hist')||'[]').length>0||!!localStorage.getItem('sm_papel');}catch(e){return false;}}, // 삼성 인터넷 등 → 크롬으로 넘길 때 "저장한 번호는 안 따라가요"를 함께 보임 [KIL 1231]
     // kit 1.5: 아래 탭 56px·홍보 띠·‹ ›·업데이트 창은 kit 가 그린다. 첫 소개 화면에서는 띠를 숨기고 업데이트 창도 기다림 [KIL 1227]
+    copia:{label:function(n,l){return ({pt:n===1?'1 jogo salvo':n+' jogos salvos',es:n===1?'1 juego guardado':n+' juegos guardados',en:n===1?'1 saved game':n+' saved games',ko:'저장한 번호 '+n+'개',zh:'已保存 '+n+' 注'})[l]||n+' jogos salvos';}},
     tabs:'.tabs',dockHide:welcomeOn,
     updates:{notes:'/novidades.json',barMount:'.wrap',busy:function(){return welcomeOn()||!!VG.spin;}},
     // 뒤로 가기 = 바로 전 단계: 열린 창(회차 보기·설정·경고·kit 창)을 닫고, 없으면 전 탭으로 [KIL 1130]
@@ -1949,7 +1952,7 @@ window.onload=function(){
   el('papNew').onclick=function(){PAP=papBlank(1);papKeep();papRender();papSee();};
   el('papGo').onclick=function(){papSee();};
   el('btnAddH').onclick=addHist;
-  el('btnClrH').onclick=function(){if(confirm(t('confirm-clear'))){delEnd();try{localStorage.removeItem('sm_hist');}catch(e){}renderHist();}};
+  el('btnClrH').onclick=async function(){if(confirm(t('confirm-clear'))){delEnd();try{localStorage.removeItem('sm_hist');}catch(e){}renderHist();if(window.DuriupCopia)await DuriupCopia.wipe();}}; // 사본에도 안 남게 [KIL 0102]
   el('srch').oninput=function(){ST.page.cur=1;renderTable();};
   el('btnPrev').onclick=function(){if(ST.page.cur>1){ST.page.cur--;renderTable();}};
   el('btnNext').onclick=function(){if(ST.page.cur<ST.page.tot){ST.page.cur++;renderTable();}};
